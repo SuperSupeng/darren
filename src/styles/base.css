@@ -5,23 +5,21 @@ html {
 }
 
 body {
-  background:
-    linear-gradient(180deg, rgba(251, 248, 241, 0.9), rgba(241, 234, 220, 0.96)),
-    var(--background);
-  color: var(--foreground);
+  background: var(--lm-paper);
+  color: var(--lm-ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   line-height: 1.7;
   letter-spacing: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--zen-gold);
-  color: var(--paper-100);
+  background: var(--lm-brand);
+  color: var(--lm-brand-ink);
 }
 
 :focus-visible {
-  outline: 3px solid #9b6e2f;
+  outline: 2px solid var(--lm-accent);
   outline-offset: 3px;
 }
 
@@ -31,13 +29,13 @@ body {
   top: 0.75rem;
   left: 0.75rem;
   padding: 0.7rem 1rem;
-  border: 1px solid rgba(251, 248, 241, 0.28);
-  border-radius: 999px;
-  background: #171a14;
-  color: var(--paper-100);
+  border: 1px solid var(--lm-tea-border);
+  border-radius: var(--radius-sm);
+  background: var(--lm-brand);
+  color: var(--lm-brand-ink);
   font-size: 0.875rem;
   transform: translateY(-180%);
-  transition: transform 0.2s ease;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .skip-link:focus {
@@ -55,7 +53,7 @@ body {
 h1, h2, h3 {
   font-weight: 500;
   letter-spacing: 0;
-  line-height: 1.2;
+  line-height: 1.22;
   text-wrap: balance;
 }
 
@@ -70,16 +68,16 @@ h1, h2, h3 {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--paper-200);
+  background: var(--lm-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--paper-400);
-  border-radius: 4px;
+  background: var(--lm-line-strong);
+  border-radius: var(--radius-sm);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-500);
+  background: var(--lm-ink-subtle);
 }
 
 @media (prefers-reduced-motion: reduce) {
