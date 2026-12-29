@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
-import Logo from '@/components/Logo';
+import Signature from './Signature';
+import './masthead.css';
 import HeaderContact from './HeaderContact';
 import type { Locale } from '@/i18n/config';
 import { useStudioSettings } from './StudioSettings';
@@ -21,6 +22,8 @@ export default function SpatialHeader({ blogLocalesBySlug }: { blogLocalesBySlug
   const zh = locale === 'zh';
   const pathname = usePathname();
   const { lighting, setLighting } = useStudioSettings();
+  const home = pathname === '/';
+  const [onSky, setOnSky] = useState(true);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -40,6 +43,22 @@ export default function SpatialHeader({ blogLocalesBySlug }: { blogLocalesBySlug
   const hrefFor = (href: string) => `${href}${lighting === 'evening' ? '?light=evening' : ''}`;
 
   useEffect(() => {
+    if (!home) return;
+    const sync = () => {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      const sky = document.querySelector('.summit-sequence')?.getBoundingClientRect();
+      setOnSky((sky ? sky.bottom > window.innerHeight - 20 : window.scrollY < 32) || atEnd);
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, [home]);
+
+  useEffect(() => {
     const frame = requestAnimationFrame(() => setOpen(false));
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
@@ -56,11 +75,12 @@ export default function SpatialHeader({ blogLocalesBySlug }: { blogLocalesBySlug
     return () => { window.removeEventListener('keydown', escape); document.removeEventListener('pointerdown', outside); };
   }, [open]);
 
-  return <header ref={headerRef} className="spatial-header">
+  return <header ref={headerRef} onBlur={event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }} className="spatial-header" data-home={home} data-sky={home && onSky && !open}>
     <div className="spatial-header-row">
       <Link className="spatial-brand" href={hrefFor('/')} aria-label={zh ? 'Darren Su 首页' : 'Darren Su home'} onClick={() => setOpen(false)}>
-        <span className="spatial-brand-mark" aria-hidden="true"><Logo size={36} /></span>
-        <span>Darren<span className="spatial-brand-dot">.</span>Su</span>
+        <Signature />
       </Link>
       <nav className="spatial-desktop-nav" aria-label={zh ? '主要导航' : 'Main navigation'}>
         {roomLinks.map(link => <Link key={link.href} href={hrefFor(link.href)} aria-current={current(link.href) ? 'page' : undefined}>{zh ? link.zh : link.en}</Link>)}

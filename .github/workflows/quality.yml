@@ -36,5 +36,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high --registry=https://registry.npmjs.org
+
       - name: Verify code, fonts, build, and served content
         run: npm run check

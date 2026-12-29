@@ -68,7 +68,7 @@ test('every crawler rule protects API routes and preserves the existing public c
 
 test('the sitemap contains every real localized page once and only advertises existing alternate URLs', () => {
   const expected = new Set();
-  const basePaths = ['', '/projects', '/services', '/consulting', '/about', '/blog', '/podcast'];
+  const basePaths = ['', '/projects', '/services', '/consulting', '/about', '/blog', '/podcast', '/studio'];
   for (const locale of locales) {
     for (const route of basePaths) expected.add(`${siteUrl}/${locale}${route}`);
     const postFiles = fs.readdirSync(new URL(`../content/blog/${locale}/`, import.meta.url))
@@ -94,7 +94,7 @@ test('the sitemap contains every real localized page once and only advertises ex
     const url = new URL(entry.url);
     assert.equal(url.search, '', 'Lighting and other display preferences must not create indexable URLs');
     assert.equal(url.hash, '', 'Fragments must not create separate sitemap entries');
-    assert.ok(!url.pathname.split('/').includes('studio'), 'The experimental studio route must stay out of the sitemap');
+    assert.ok(!url.search, 'Do not index interactive states separately');
     assert.ok(!['/work', '/build', '/field-notes', '/elsewhere'].includes(url.pathname.replace(/^\/(en|zh)/, '')), `${entry.url} is a retired index and must not be a primary sitemap entry`);
     const languageUrls = entry.alternates?.languages;
     assert.ok(languageUrls, `${entry.url} must describe its actual language versions`);
@@ -175,7 +175,7 @@ test('llms.txt uses the current IA, canonical identity, and confirmed public pro
   assert.ok(!body.includes('GoChina'));
   assert.ok(!body.includes('Builder-Monk'));
   for (const locale of locales) {
-    for (const route of ['', '/blog', '/podcast', '/projects', '/about', '/services', '/consulting']) {
+    for (const route of ['', '/blog', '/podcast', '/studio', '/projects', '/about', '/services', '/consulting']) {
       assert.ok(body.includes(`${siteUrl}/${locale}${route}`), `llms.txt must list ${locale}${route || '/'}`);
     }
     assert.ok(!body.includes(`](${siteUrl}/${locale}/work)`));
@@ -610,5 +610,28 @@ test('JSON-LD remains valid JSON without allowing content to close its script el
     assert.deepEqual(JSON.parse(script.textContent), data, 'Escaping must preserve the original structured content');
   } finally {
     dom.window.close();
+  }
+});
+
+test('agent catalog pairs every article and case with a readable source and a canonical page', async () => {
+  const { GET } = require('../src/app/catalog.json/route.ts');
+  const catalog = await GET().json();
+  assert.deepEqual(catalog.languages.map(language => language.locale), [...locales]);
+  const pages = new Set(sitemap().map(item => item.url));
+  for (const group of catalog.languages) {
+    const { locale } = group;
+    assert.equal(group.articles.length, getAllPosts(locale).length);
+    assert.equal(group.projects.length, getPortfolio(locale).work.length);
+    for (const href of [group.home, ...Object.values(group.pages), ...group.topics.map(item => item.url)]) {
+      assert.ok(pages.has(href), href);
+    }
+    for (const entry of [...group.articles, ...group.projects]) {
+      assert.ok(pages.has(entry.url) && entry.title && entry.summary);
+      assert.equal(entry.markdown, entry.url + '/source.md');
+    }
+    const post = getAllPosts(locale).find(post => post.slug === 'changzhi-small-city-ai');
+    const body = articleMarkdown(post, locale);
+    assert.ok(!body.includes(':::douyin') && body.includes('https://open.douyin.com/player/video'));
+    assert.ok(body.includes(siteUrl + '/blog/changzhi/cover.jpg'));
   }
 });

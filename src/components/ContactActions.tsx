@@ -29,7 +29,8 @@ export default function ContactActions({
     ? { email: '给我写邮件', copy: '复制邮箱', copied: '邮箱已复制', failed: '请复制下方邮箱地址', address: '邮箱地址，可手动复制' }
     : { email: 'Email me', copy: 'Copy email', copied: 'Email copied', failed: 'Please copy the address below', address: 'Email address for manual copying' };
 
-  const copyEmail = async () => {
+  const copyEmail = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    const button = event.currentTarget;
     let didCopy = false;
 
     try {
@@ -42,12 +43,14 @@ export default function ContactActions({
       input.style.position = 'fixed';
       input.style.opacity = '0';
       try {
-        document.body.appendChild(input);
+        if (!button.isConnected) return;
+        button.parentElement?.appendChild(input);
         input.select();
         didCopy = document.execCommand('copy');
       } catch {
         didCopy = false;
       } finally {
+        button.focus({ preventScroll: true });
         input.remove();
       }
     }
@@ -72,10 +75,10 @@ export default function ContactActions({
   }, []);
 
   const emailClass = variant === 'dark'
-    ? 'btn btn-inverse'
+    ? 'btn bg-paper-100 text-ink-950 shadow-none hover:bg-paper-200'
     : variant === 'quiet'
       ? 'quiet-contact-email'
-      : 'btn';
+      : 'btn bg-ink-950 text-paper-100 shadow-none hover:bg-ink-800';
   const copyClass = variant === 'dark'
     ? 'quiet-link-inverse'
     : variant === 'quiet'

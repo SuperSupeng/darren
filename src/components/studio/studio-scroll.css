@@ -1,0 +1,169 @@
+/* All scenes use the browser's native scrolling and a static fallback. */
+.summit-camera { position: absolute; inset: 0; }
+.studio-profile { position: relative; }
+.studio-portrait > svg {
+  position: absolute; top: 100%; right: 2%; height: 12%; width: auto;
+  color: #192c42; rotate: -4deg;
+}
+.studio-flight, .studio-reel { display: none; }
+.studio-case-number { color: var(--space-accent); }
+.spatial-header[data-home="true"][data-sky="false"]::after {
+  content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--space-accent);
+  transform: scaleX(var(--page-progress, 0)); transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-experience[data-scroll-mode] { position: relative; overflow: clip; }
+  [data-scroll-mode] .summit-sequence::after { display: block; content: ''; height: 72svh; }
+  [data-scroll-mode] .studio-stage { position: sticky; top: 0; }
+  [data-scroll-mode] .summit-camera {
+    transform: translate3d(0, calc(var(--release) * 22%), 0) scale(calc(1 + var(--pan) * .56 + var(--release) * .24));
+    transform-origin: 85% 61%;
+  }
+  [data-scroll-mode] .summit-door { scale: calc(1 - var(--pan) * .3); }
+  [data-scroll-mode] .summit-type {
+    transform: translate3d(calc(var(--pan) * -15vw), calc(var(--pan) * -19vh), 0) scale(calc(1 + .32 * var(--pan)));
+    opacity: calc(1 - var(--pan) * 1.56);
+  }
+  [data-scroll-mode] .studio-stage[data-departed] :is(.summit-type, .glider):not(:focus-within) { visibility: hidden; }
+  [data-scroll-mode] .summit-type:focus-within { opacity: 1; transform: none; }
+  [data-scroll-mode] .glider:focus-within { transform: none; }
+  [data-scroll-mode] .glider {
+    transform: translate3d(calc(56vw * var(--takeoff)), calc(38vh * var(--takeoff)), 0)
+      rotate(calc(62deg * var(--takeoff))) scale(calc(1 + .36 * var(--takeoff)));
+  }
+  [data-scroll-mode] .glider-trail { opacity: calc(1 - var(--takeoff) * 4); }
+  [data-scroll-mode] .glider:has([data-flying="true"]) .glider-trail { opacity: 0; }
+  [data-scroll-mode] .studio-flight {
+    position: absolute; display: block; pointer-events: none;
+    top: 0; left: 0; width: 100%; z-index: 2;
+    color: var(--space-accent); overflow: hidden; opacity: clamp(0, var(--travel, 0) * 24, 1);
+  }
+  .flight-mask-stroke { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--travel)); }
+  [data-scroll-mode] .studio-portrait {
+    transform: perspective(1000px) translate3d(calc((var(--land) - 1) * 13vw), calc((1 - var(--land)) * 14vh + var(--leave) * 9vh), 0)
+      rotateY(calc((1 - var(--land)) * 46deg)) rotate(calc((var(--land) - 1) * 22deg + var(--leave) * 8deg)) scale(calc(.68 + var(--land) * .32));
+    transform-origin: bottom center;
+  }
+  [data-scroll-mode] .studio-bio {
+    transform: translate3d(0, calc(65px * (1 - var(--land))), 0);
+    opacity: calc(.42 + .58 * var(--land));
+  }
+  [data-scroll-mode] :is(.studio-purpose-heading, .studio-purpose-note, .studio-inquiry, .studio-purpose-services a) {
+    /* Animate children only so the measured anchor stays fixed. */
+    opacity: calc(.48 + .52 * var(--rise-in, 1));
+  }
+  [data-scroll-mode] .studio-purpose a:focus-visible { opacity: 1; }
+}
+[data-scroll-mode="reel"] .studio-projects {
+  display: grid; grid-template-columns: 52% 41%; gap: 7%; align-items: start;
+}
+[data-scroll-mode="reel"] .studio-reel {
+  display: block; position: sticky;
+  --shot-height: min(55svh, 34vw, 470px);
+  top: calc(50svh - var(--shot-height) / 2 + 15px);
+}
+.studio-reel-shots { height: var(--shot-height); position: relative; overflow: hidden; border-radius: 12px; isolation: isolate; }
+.studio-reel .studio-shot {
+  position: absolute; inset: 0; overflow: hidden;
+  clip-path: circle(calc(var(--reveal, 0) * 120%) at 75% 85%);
+  pointer-events: none;
+}
+.studio-reel .studio-shot[data-current] { pointer-events: auto; }
+.studio-shot .studio-purpose-photo {
+  height: 100%; width: 100%; border-radius: 0;
+  transform: translate3d(0,calc((1 - var(--reveal, 0) - var(--exit, 0)) * 8%),0)
+    scale(calc(1 + (1 - var(--reveal, 0) + var(--exit, 0)) * .17));
+}
+
+
+.studio-shot .studio-orbits span { font-size: 56cqh; }
+.studio-reel-index { display: flex; gap: 16px; margin-top: 16px; }
+.studio-reel-index a {
+  display: flex; align-items: center; min-height: 44px; flex: 1; gap: 12px;
+  color: var(--space-muted); font: 13px/1 var(--font-geist-mono), monospace;
+}
+.studio-reel-index a::after {
+  content: ''; height: 2px; flex: 1; background: var(--space-line);
+  transition: background .32s;
+}
+.studio-reel-index a:is([aria-current="true"], :hover) { color: var(--space-ink); }
+.studio-reel-index a:is([aria-current="true"], :hover)::after { background: #ea6739; }
+[data-scroll-mode="reel"] .studio-purpose-cases { display: block; }
+[data-scroll-mode="reel"] .studio-purpose-cases > .studio-purpose-case {
+  display: grid; align-content: center; grid-template-columns: 1fr; min-height: max(345px, 53svh);
+  padding: 42px 0; scroll-margin-top: max(0px, calc(23.5svh - 56px));
+}
+[data-scroll-mode="reel"] .studio-purpose-case + .studio-purpose-case { border-top: 1px solid var(--space-line); }
+[data-scroll-mode="reel"] .studio-purpose-case > .studio-purpose-photo { display: none; }
+[data-scroll-mode="reel"] .studio-purpose-case .studio-project-caption { padding: 0; }
+[data-scroll-mode="reel"] .studio-project-caption h3 {
+  font-size: clamp(28px, 2.6vw, 45px); margin: 20px 0; line-height: 1.35;
+  text-wrap: balance; word-break: keep-all;
+}
+[data-scroll-mode="reel"] .studio-project-caption svg {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--space-line); padding: 11px;
+  transition: color .35s, background-color .35s, rotate .4s;
+}
+[data-scroll-mode="reel"] .studio-purpose-case:is([data-current],:hover,:focus-visible) svg {
+  background: var(--space-ink); color: var(--space-paper);
+}
+[data-scroll-mode="reel"] .studio-purpose-case:hover svg { rotate: 45deg; }
+[data-scroll-mode="reel"] .studio-purpose-case p:last-child { font-size: clamp(16px,1.32vw,20px); }
+@media (max-width: 720px) {
+  [data-scroll-mode] .summit-sequence::after { height: 58svh; }
+  [data-scroll-mode] .summit-camera { transform-origin: 55% 87%; }
+  [data-scroll-mode] .studio-portrait { transform-origin: center; }
+  .studio-profile { overflow: visible; }
+  .studio-experience { overflow-x: clip; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-mode] .studio-purpose > section { border-top-color: transparent; }
+  [data-scroll-mode] .studio-purpose-heading > div {
+    translate: calc(-8vw * (1 - var(--rise-in))) 0;
+  }
+  [data-scroll-mode] .studio-purpose-heading h2 {
+    clip-path: inset(0 0 calc((1 - var(--rise-in)) * 100%) 0);
+    transform-origin: left; transform: translateY(calc(38px * (1 - var(--rise-in))));
+  }
+  [data-scroll-mode] .studio-purpose-heading > a { translate: calc(5vw * (1 - var(--rise-in))) 0; }
+  [data-scroll-mode] .studio-portrait > svg:last-child path, .home-ending .farewell-copy > a path {
+    stroke-dasharray: 260; stroke-dashoffset: calc(260 * (1 - var(--land, var(--end-title, 1))));
+  }
+  [data-scroll-mode] .studio-purpose-note .studio-purpose-photo {
+    transform: perspective(500px) rotateY(calc(65deg * (1 - var(--rise-in))))
+      rotate(calc(-9deg * (1 - var(--rise-in)))) scale(calc(.78 + var(--rise-in) * .22));
+    transform-origin: left center;
+  }
+  [data-scroll-mode] .studio-purpose-note img {
+    transform: scale(1.15) translateY(calc((.5 - var(--through)) * 12%));
+  }
+  [data-scroll-mode] .studio-purpose-note > div:last-child,
+  [data-scroll-mode] .studio-purpose-services a > div {
+    translate: calc((1 - var(--rise-in)) * 4.5vw) calc((1 - var(--rise-in)) * 18px);
+  }
+  [data-scroll-mode] .studio-purpose-services a > svg:last-child {
+    rotate: calc(90deg * (1 - var(--rise-in)));
+    scale: calc(.7 + var(--rise-in) * .3);
+  }
+
+
+  [data-scroll-mode] .studio-orbits i { rotate: calc((.45 - var(--pass, .45)) * 150deg); }
+  [data-scroll-mode] .studio-project-caption {
+    opacity: calc(.45 + var(--arrive, 1) * .55);
+    translate: calc((1 - var(--arrive)) * 6vw) calc(46px * (1 - var(--arrive)));
+  }
+  [data-scroll-mode="reel"] .studio-shot img {
+    transform: scale(1.085) translateY(calc((.5 - var(--pass, .5)) * 8%));
+  }
+  [data-scroll-mode="reel"] .studio-reel-index a::after {
+    background: linear-gradient(to right, #ea6739 calc(100% * var(--fill, 0)), var(--space-line) 0);
+  }
+
+  [data-scroll-mode="flow"] .studio-purpose-case > .studio-purpose-photo > :is(img,div) {
+    transform: scale(calc(1.27 - .24 * var(--arrive, 1))) translateY(calc((.5 - var(--pass, .5)) * 3%));
+  }
+
+  [data-scroll-mode] .summit-scroll { opacity: calc(1 - 4 * var(--pan)); }
+  [data-scroll-mode] .summit-scroll:focus-visible { opacity: 1; }
+}

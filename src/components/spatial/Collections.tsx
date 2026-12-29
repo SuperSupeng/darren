@@ -1,8 +1,9 @@
+import { ChapterArt } from '@/components/spatial/ChapterArt';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import './collections.css';
 
-type CollectionZone = 'work' | 'build' | 'notes';
+type CollectionZone = 'work' | 'podcast' | 'notes';
 
 export function CollectionHero({ zone, title, lead, description, children }: {
   zone: CollectionZone;
@@ -19,6 +20,7 @@ export function CollectionHero({ zone, title, lead, description, children }: {
         {description ? <p className="collection-description">{description}</p> : null}
         {children}
       </div>
+      <ChapterArt kind={zone} />
     </header>
   );
 }

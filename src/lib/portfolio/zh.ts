@@ -40,7 +40,7 @@ export const chinesePortfolio: PortfolioContent = {
       caseStudy: {
         context: '这是一个与微信小程序联合推进的两城开发者项目。目标是让开发者在现场获得有用的内容，也能和同行交流。',
         responsibilities: ['协调项目进度与两地协作', '与团队一起策划活动内容', '邀请开发者，组织成都和上海两场活动'],
-        outcome: '成都和上海两场工坊均已举办，单场约 100 人参与。',
+        outcome: '两地的开发者可以在工坊里了解微信小程序，也有时间和当地同行交流。',
         reflection: '一场有用的开发者活动，应该先把参与者要带走什么说清楚，再决定内容与规模。',
       },
     },
@@ -85,7 +85,7 @@ export const chinesePortfolio: PortfolioContent = {
       title: '31 个 Agent 的数字组织实践',
       seoTitle: '31 个 Agent 的数字组织实践：Agent 怎样分工、哪里会出错',
       seoKeywords: ['多 Agent 分工', 'AI Agent 分享', '数字组织', '31 个 Agent', '44 个自动任务', '把任务交给 AI 后的管理方式'],
-      heroSummary: '我把日常运行的 31 个 Agent 组织成一个工作系统，记录它们怎样协作、哪里会出错，以及我怎样重新理解管理。',
+      heroSummary: '2026 年 4 月，我写下了当时使用的 31 个 Agent 怎样分工、哪里会出错，以及我从中学到的管理方法。',
       year: '2026',
       location: '中国及海外科技活动',
       role: '作者、分享嘉宾',
@@ -98,7 +98,7 @@ export const chinesePortfolio: PortfolioContent = {
       caseStudy: {
         context: '一篇关于 31 个 Agent 工作系统的文章发布后，不同的企业、大会与社区开始邀请我把这套实践讲清楚。',
         responsibilities: ['说明 Agent 如何分工、同步信息，以及哪些环节容易出错', '根据不同听众调整分享结构', '结合日常任务，说明把工作交给 AI 后怎样管理'],
-        outcome: '我把日常使用的 31 个 Agent、44 个自动任务及协作规则整理成公开长文。文章带来分享与合作邀请，也让这套工作系统在交流中继续迭代。',
+        outcome: '2026 年 4 月，我写了一篇长文，记录当时使用的 31 个 Agent、44 个定时任务和协作规则。后来，我根据分享时大家提出的问题继续调整分工。',
         reflection: '对 Agent 的分享最有价值的部分，往往不是工具清单，而是任务怎样被理解、授权和检查。',
         materials: [
           {
@@ -125,7 +125,7 @@ export const chinesePortfolio: PortfolioContent = {
       caseStudy: {
         context: '四座城市的开发者群体与合作社区各不相同，但整个系列需要保持一致的主题与质量。',
         responsibilities: ['发起四城系列并负责整体策划', '与北京、上海、杭州、深圳当地社区协作', '推进参与者招募与现场执行'],
-        outcome: '四场活动共触达近 1,000 位开发者。',
+        outcome: '每座城市的报名人数都超过 200 人。四城合计近 1,000 人指的是活动触达人数，实际到场人数需要另算。',
         reflection: '多城项目需要共同的目标和安排，也要让当地组织者根据各自社区的情况调整。',
         materials: [
           {
@@ -155,7 +155,7 @@ export const chinesePortfolio: PortfolioContent = {
       caseStudy: {
         context: '很多 AI 学习者和开发者不在一线城市，但他们同样需要在本地见面、交流和动手创作的机会。',
         responsibilities: ['发起 AI+X 创造节，确定共同的项目安排', '与各地组织者协作推进', '协调 40 座城市的活动安排'],
-        outcome: '全国 40 座城市在同一时期开展了活动。',
+        outcome: '各地组织者在同一时期办起了创造节，让学习者就近找到可以一起做项目的伙伴。',
         reflection: '40 座城市有共同的目标，各地组织者也需要根据当地情况安排活动。',
       },
     },
@@ -174,7 +174,7 @@ export const chinesePortfolio: PortfolioContent = {
       caseStudy: {
         context: '这场 WAIC 官方夜场由 WAIC UP MORE、阿里云与我们共同组织，希望参会者在大会期间有机会在晚间进一步交流。',
         responsibilities: ['共同发起并推进整体项目', '策划活动内容、邀请嘉宾', '协调活动当晚的执行'],
-        outcome: '约 100 位 AI 开发者、创业者与生态伙伴到场。',
+        outcome: '我和 WAIC UP MORE、阿里云一起办了这场夜间交流，让开发者、创业者和社区伙伴把白天大会上的讨论延续到晚上。',
         reflection: '夜场的议程需要留出交流时间，让参与者有机会把关心的问题聊下去。',
       },
     },
@@ -186,17 +186,17 @@ export const chinesePortfolio: PortfolioContent = {
       year: '2026',
       location: '南京',
       role: '发起人、项目负责人',
-      summary: '我邀请以色列 AI 创业者 Nitzan 和 Yoel 来中国。我们组织了一场小型产品 Workshop，让他们直接和开发者及潜在用户坐在一起，听大家实际使用产品之后怎么说。',
+      summary: '我邀请以色列 AI 创业者 Nitzan 和 Yoel 来中国。我们组织了一场小型产品体验会，让他们直接和开发者及潜在用户坐在一起，听大家实际使用产品之后怎么说。',
       result: '2026 年 7 月，南京，约 50 人到现场动手实操',
       image: '/images/work/05.jpg',
       imageAlt: 'Rumata Startup Co-creation 产品工作坊现场合影',
       imageClassName: 'object-cover object-center',
       caseStudy: {
-        context: '以色列 AI 创业者 Nitzan 和 Yoel 希望了解中国开发者与潜在用户怎样使用 Rumata。这次 Workshop 希望让他们直接听到试用反馈。',
+        context: '以色列 AI 创业者 Nitzan 和 Yoel 希望了解中国开发者与潜在用户怎样使用 Rumata。这次体验会 希望让他们直接听到试用反馈。',
         responsibilities: ['邀请 Nitzan 和 Yoel 来中国，并与创始人确认这一轮的测试目标', '邀请愿意试用产品的开发者和潜在用户', '安排产品体验、提问与反馈，让创始人直接听取使用感受'],
-        outcome: '约 50 人参与 Workshop。开发者与潜在用户实际体验了产品，并与创始人面对面交流，团队完成了第一轮产品反馈收集。',
+        outcome: '开发者与潜在用户实际体验了产品，并与创始人面对面交流，团队完成了第一轮产品反馈收集。',
         outcomeNote: '这份记录只包括产品体验和首轮反馈，暂未记录后续的产品调整与使用情况。',
-        reflection: '设计这类 Workshop 时，我会先确认团队想验证什么，再考虑邀请谁。把时间留给实际使用，创始人才能听见用户怎样理解产品、在哪里需要解释；这些反馈的价值，需要由团队后续的判断和行动继续验证。',
+        reflection: '设计这类体验会时，我会先确认团队想验证什么，再考虑邀请谁。把时间留给实际使用，创始人才能听见用户怎样理解产品、在哪里需要解释；这些反馈的价值，需要由团队后续的判断和行动继续验证。',
       },
     },
     {

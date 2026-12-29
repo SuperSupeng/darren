@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import JsonLd from '@/components/JsonLd';
 import { CollectionHero, CollectionNext } from '@/components/spatial/Collections';
-import { createPageMetadata, absoluteLocalizedUrl } from '@/lib/seo';
+import { createPageMetadata, podcastStructuredData } from '@/lib/seo';
 import { getSiteContent } from '@/lib/siteContent';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,17 +23,11 @@ export default async function PodcastPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <JsonLd data={{
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: site.podcast.hero.title,
-        description: site.podcast.hero.subtitle,
-        url: absoluteLocalizedUrl(locale, '/podcast'),
-      }} />
+      <JsonLd data={podcastStructuredData(locale)} />
       <main id="main-content" tabIndex={-1} className="collection-page collection-notes collection-podcast">
         <div className="collection-container">
           <CollectionHero
-            zone="notes"
+            zone="podcast"
             title={locale === 'zh' ? '播客' : 'Podcast'}
             lead={site.podcast.hero.title}
             description={site.podcast.hero.subtitle}

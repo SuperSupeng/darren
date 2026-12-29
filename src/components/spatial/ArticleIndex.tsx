@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import type { BlogPost } from '@/lib/blog';
-import { getSeriesCopy } from '@/lib/series';
 import ArticleDate from '@/components/blog/ArticleDate';
 
 export function ArticleIndex({
@@ -21,33 +20,17 @@ export function ArticleIndex({
 
   return (
     <div className="article-directory">
-      {posts.map(post => {
-        const hasRealCover = Boolean(post.image?.url && post.image.url !== '/og-image.png');
-        const isDiagram = post.image.url.includes('expertise-assets') || post.image.url.includes('digital-organization');
-        const seriesName = post.series ? getSeriesCopy(post.series, locale).name : null;
-
-        return (
-          <article key={post.slug}>
-            <Link className={`article-directory-link${hasRealCover ? '' : ' is-typographic'}`} href={`/blog/${post.slug}`}>
-              <div className="article-directory-copy">
-                <p className="article-directory-meta">
-                  <ArticleDate post={post} locale={locale} />
-                  <span>{post.readingTime} {locale === 'zh' ? '分钟阅读' : 'min read'}</span>
-                  {seriesName ? <span className="article-directory-series">{seriesName}</span> : null}
-                </p>
-                <h3>{post.title}</h3>
-                <p className="article-directory-description">{post.description}</p>
-                <span className="article-directory-read">{readLabel} <span aria-hidden="true">→</span></span>
-              </div>
-              {hasRealCover ? (
-                <div className={`article-directory-image${isDiagram ? ' is-diagram' : ''}`}>
-                  <Image src={post.image.url} alt="" fill sizes="(max-width: 600px) 96px, 192px" />
-                </div>
-              ) : null}
-            </Link>
-          </article>
-        );
-      })}
+      {posts.map(post => <article key={post.slug}>
+        <Link className="article-directory-link" href={`/blog/${post.slug}`}>
+          <div className="article-directory-copy">
+            <p className="article-directory-meta"><ArticleDate post={post} locale={locale} /><span>{post.readingTime} {locale === 'zh' ? '分钟阅读' : 'min read'}</span></p>
+            <h3>{post.title}</h3>
+            <p className="article-directory-description">{post.description}</p>
+            <span className="article-directory-read">{readLabel} <span aria-hidden="true">→</span></span>
+          </div>
+          <div className="article-directory-image"><Image src={post.image.url} alt="" fill sizes="(max-width: 760px) 90vw, 290px" /></div>
+        </Link>
+      </article>)}
     </div>
   );
 }

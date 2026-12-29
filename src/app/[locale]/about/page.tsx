@@ -1,3 +1,5 @@
+import { PortraitArt } from '@/components/studio/PaperArt';
+import '@/components/studio/field-notes.css';
 import Image from 'next/image';
 import AboutParagraph from '@/components/AboutParagraph';
 import { getAboutCopy, getAboutInlineLinks } from '@/lib/about';
@@ -38,9 +40,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <ProfileRoles roles={getAboutRoles(locale)} />
           </div>
           <div className="about-reading-stage">
-            <figure className="about-reading-portrait">
-              <Image src="/photo.jpg" alt="Darren Su / 苏鹏" fill sizes="(max-width: 600px) 112px, 148px" loading="eager" className="object-cover" />
-            </figure>
+            <figure className="studio-portrait"><PortraitArt /></figure>
           </div>
         </header>
 
@@ -64,7 +64,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="about-reading-prose">
               {copy.making.map((paragraph, index) => <AboutParagraph key={paragraph} text={paragraph} links={inlineLinks.making} className={index === 0 ? 'about-reading-lead' : undefined} />)}
               <div className="about-reading-links">
-                <Link href="/projects" className="about-reading-link">{copy.productsLink}<span aria-hidden="true">↗</span></Link>
+                <Link href="/projects#product-workbench" className="about-reading-link">{copy.productsLink}<span aria-hidden="true">↗</span></Link>
                 <Link href="/blog/managing-31-ai-employees" className="about-reading-link">{copy.agentLink}<span aria-hidden="true">↗</span></Link>
               </div>
             </div>

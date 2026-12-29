@@ -1,3 +1,4 @@
+import { ChapterArt } from '@/components/spatial/ChapterArt';
 import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
@@ -58,6 +59,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ locale:
       <JsonLd data={seriesStructuredData(slug, locale)} />
       <main id="main-content" tabIndex={-1} className="collection-page collection-notes">
         <div className="collection-container">
+          <Link className="collection-text-link" href="/blog">← {locale === 'zh' ? '全部文章' : 'All articles'}</Link>
           <header className="series-heading">
             <h1>{copy.name}</h1>
             <p className="series-intro">
@@ -68,6 +70,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ locale:
                 </Fragment>
               ))}
             </p>
+            <ChapterArt kind="series" />
           </header>
           {posts.length === 0 ? (
             <p className="collection-description series-empty">{locale === 'zh' ? '暂无' : 'Nothing yet'}</p>

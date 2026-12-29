@@ -40,7 +40,7 @@ export const englishPortfolio: PortfolioContent = {
       caseStudy: {
         context: 'This was a two-city developer program organized with WeChat Mini Programs. The aim was to give developers useful content and a setting where they could exchange ideas with peers.',
         responsibilities: ['Kept the two-city program moving on one shared timeline', 'Co-designed the workshop content with the team', 'Invited developers and organized the Chengdu and Shanghai sessions'],
-        outcome: 'Both workshops took place, with around 100 participants at each session.',
+        outcome: 'Developers in both cities explored WeChat Mini Programs and met peers from their local communities.',
         reflection: 'A useful developer event starts by defining what participants should leave with, then choosing the content and scale that support that outcome.',
       },
     },
@@ -86,7 +86,7 @@ export const englishPortfolio: PortfolioContent = {
       title: 'A Digital Organization with 31 Agents',
       seoTitle: 'A Digital Organization with 31 Agents: How Agents Divide Tasks and Where They Fail',
       seoKeywords: ['multi-agent system', 'AI agent talk', 'digital organization', '31 agents', '44 automated tasks', 'managing work delegated to AI'],
-      heroSummary: 'I organized 31 agents into a working system and documented how they collaborate, where they fail, and what the experience taught me about management.',
+      heroSummary: 'In April 2026 I wrote about how I organized 31 agents into a working system and documented how they collaborate, where they fail, and what the experience taught me about management.',
       year: '2026',
       location: 'Technology events in China and abroad',
       role: 'Author and invited speaker',
@@ -99,7 +99,7 @@ export const englishPortfolio: PortfolioContent = {
       caseStudy: {
         context: 'After an essay about my 31-agent work system was published, companies, conferences, and communities began inviting me to explain the practice in person.',
         responsibilities: ['Mapped the agents\' roles, information flow, and common failure points', 'Adapted the talk for different audiences and settings', 'Used day-to-day tasks to explain how I manage work delegated to AI'],
-        outcome: 'I published an essay documenting the 31 agents, 44 automated tasks, and collaboration rules I use in daily work. It led to talks and collaboration invitations, while the questions from those rooms helped the system keep evolving.',
+        outcome: 'In April 2026, I documented the 31 agents, 44 scheduled tasks and collaboration rules I was using at the time. Questions from the talks helped me refine how I divided the work.',
         reflection: 'The most useful part of an agent talk is rarely a tool list. It is the design of how work is understood, delegated, checked, and improved.',
         materials: [
           {
@@ -126,7 +126,7 @@ export const englishPortfolio: PortfolioContent = {
       caseStudy: {
         context: 'The developers and local partners differed in each city, while all four events needed a consistent theme and standard of organization.',
         responsibilities: ['Initiated the series and led the overall program', 'Worked with local communities in Beijing, Shanghai, Hangzhou, and Shenzhen', 'Coordinated participant outreach and event operations'],
-        outcome: 'The four-city series reached nearly 1,000 developers.',
+        outcome: 'Over 200 people registered in each city. The figure of nearly 1,000 refers to the total reach of the series. Attendance was counted separately.',
         reflection: 'A multi-city program needs a shared plan, with room for local organizers to adapt it to their own communities.',
         materials: [
           {
@@ -156,7 +156,7 @@ export const englishPortfolio: PortfolioContent = {
       caseStudy: {
         context: 'Many AI learners and developers live outside the largest technology hubs. They still need local opportunities to meet, exchange ideas, and build together.',
         responsibilities: ['Initiated the AI+X Creation Festival and agreed on a shared plan', 'Worked with local organizers to move each city forward', 'Coordinated one nationwide program across 40 cities'],
-        outcome: 'Local events took place in 40 cities during the same period.',
+        outcome: 'Local organizers ran the festival in parallel, giving learners a chance to meet collaborators close to home.',
         reflection: 'Across 40 cities, organizers need a shared purpose and room to adapt events to local needs.',
       },
     },
@@ -175,7 +175,7 @@ export const englishPortfolio: PortfolioContent = {
       caseStudy: {
         context: 'This official WAIC evening event, organized with WAIC UP MORE and Alibaba Cloud, created a smaller setting for deeper conversation during a large conference week.',
         responsibilities: ['Co-initiated the event and led the overall program', 'Shaped the content and invited speakers', 'Coordinated the event on the night'],
-        outcome: 'Around 100 AI developers, founders, and ecosystem partners attended.',
+        outcome: 'With WAIC UP MORE and Alibaba Cloud, we gave developers, founders and community partners a place to continue the conference discussions into the evening.',
         reflection: 'An evening event needs time outside the agenda so participants can continue discussing the questions that matter to them.',
       },
     },
@@ -195,7 +195,7 @@ export const englishPortfolio: PortfolioContent = {
       caseStudy: {
         context: 'Israeli AI founders Nitzan and Yoel wanted to understand how developers and potential users in China would use Rumata. The workshop gave them a chance to hear directly from people trying the product.',
         responsibilities: ['Invited Nitzan and Yoel to China and clarified what this round needed to test with the founders', 'Brought together developers and potential users around hands-on product use', 'Designed a workshop around trying the product, asking questions, and sharing feedback directly with the founders'],
-        outcome: 'Around 50 people joined the workshop. Developers and potential users tried the product and spoke directly with its founders, completing the team’s first round of product feedback collection.',
+        outcome: 'Developers and potential users tried the product and spoke directly with its founders, completing the team’s first round of product feedback collection.',
         outcomeNote: 'This record covers hands-on use and initial feedback collection. Follow-up product changes and usage outcomes are not yet documented here.',
         reflection: 'For this kind of workshop, I start with what the team wants to test before deciding whom to invite. Time spent using the product helps founders hear how people understand it and where they need an explanation. The value of that feedback still depends on the team’s subsequent decisions and actions.',
       },

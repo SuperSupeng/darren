@@ -35,7 +35,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <JsonLd data={homeStructuredData(locale)} />
-      <StudioExperience locale={locale} intro={site.home.intro} detail={site.home.detail} roles={getPersonOccupations(locale)}>
+      <StudioExperience locale={locale} intro={site.home.intro} roles={getPersonOccupations(locale)}>
         <StudioPurpose locale={locale} />
       </StudioExperience>
     </>

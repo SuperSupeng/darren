@@ -17,11 +17,16 @@ export function absoluteMarkdownLinks(content: string, canonical: string) {
       return line;
     }
     if (fence) return line;
+    const video = line.match(/^:::douyin\s+(https:\/\/open\.douyin\.com\/\S+)\s+(\/\S+)\s+(.+)$/);
+    if (video) {
+      const [, player, poster, title] = video;
+      return '[' + title + '](' + player + ')\n\n![' + title + '](' + new URL(poster, canonical).href + ')';
+    }
     return line.split(/(`+[^`]*`+)/g).map((part) => {
       if (part.startsWith('`')) return part;
       return part.replace(/(!?\[[^\]]*\]\()([/#][^\s)]*)(\))/g, (_, start: string, href: string, end: string) => {
         const target = new URL(href, canonical);
-        if (target.origin === new URL(canonical).origin && /^\/(?:blog|work)\/[^/.]+$|^\/(?:about|services|build|blog|work|projects|podcast|field-notes)$/.test(target.pathname)) {
+        if (target.origin === new URL(canonical).origin && /^\/(?:blog|work)\/[^/.]+$|^\/(?:about|consulting|studio|services|build|blog|work|projects|podcast|field-notes)$/.test(target.pathname)) {
           const locale = new URL(canonical).pathname.split('/')[1];
           target.pathname = `/${locale}${target.pathname}`;
         }
@@ -51,7 +56,7 @@ export function articleMarkdown(post: BlogPost, locale: string) {
       ...(post.seriesGroup ? { seriesGroup: post.seriesGroup } : {}),
     }),
     `# ${post.title}`,
-    post.description,
+    ...(['changzhi-small-city-ai', 'jindongnan-travel-notes'].includes(post.slug) ? [] : [post.description]),
     absoluteMarkdownLinks(post.content.trim(), canonical),
     '',
   ].join('\n\n');

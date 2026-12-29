@@ -1,0 +1,57 @@
+/* Shared navigation is overlaid on the landscape only at the top of Home. */
+.spatial-site .spatial-header {
+  --nav-color: var(--space-ink);
+  --nav-contrast: var(--space-paper);
+  --nav-underline: var(--space-accent);
+  color: var(--nav-color);
+}
+.spatial-header[data-home="true"] { margin-bottom: calc(-1 * var(--spatial-header-height) - 1px); }
+.spatial-site .spatial-header[data-sky="true"] {
+  --nav-color: #fff;
+  --nav-contrast: #152e37;
+  --nav-underline: #fff;
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.spatial-site .spatial-header-row { max-width: none; padding: 0 4.1vw; }
+.spatial-header .spatial-brand { color: var(--nav-color); }
+.spatial-brand svg { width: clamp(90px, 8.2vw, 128px); height: auto; }
+.spatial-header .spatial-desktop-nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(28px, 2.7vw, 50px); }
+.spatial-site .spatial-header .spatial-desktop-nav a { color: var(--nav-color); font-weight: 500; font-size: 15px; }
+.spatial-header .spatial-desktop-nav a::after { background: var(--nav-underline); bottom: 6px; height: 1.5px; }
+.spatial-header .spatial-desktop-language { order: -1; color: var(--space-ink); }
+.spatial-header .spatial-desktop-language > div > button { color: var(--nav-color); font-size: 14px; gap: 6px; }
+.spatial-header .spatial-desktop-language > div > button svg { color: currentColor; }
+.spatial-header .spatial-desktop-language > div > button svg:first-child { display: block; width: 17px; height: 17px; }
+.spatial-site .spatial-header .spatial-contact-trigger {
+  min-height: 40px; padding: 0 20px; font-weight: 500; font-size: 14px;
+  border: 1px solid color-mix(in srgb, var(--nav-color) 56%, transparent);
+  color: var(--nav-color); border-radius: 40px;
+}
+.spatial-site .spatial-header .spatial-contact-trigger:is(:hover, :focus-visible),
+.spatial-site .spatial-header .spatial-header-contact[open] .spatial-contact-trigger { background: var(--nav-color); color: var(--nav-contrast); }
+.spatial-site .spatial-header .spatial-contact-panel { border-radius: 18px; }
+.spatial-header[data-sky="true"] .spatial-header-row :focus-visible { outline-color: var(--nav-color); }
+.spatial-header[data-sky="true"] .spatial-contact-panel :focus-visible { outline-color: var(--space-accent); }
+.spatial-site .spatial-footer .btn { border-radius: 40px; }
+.spatial-site .spatial-footer-intro h2 { font: italic 400 clamp(40px, 5vw, 78px)/1 var(--font-display,serif); letter-spacing: -.065em; }
+@media(min-width:961px) {
+  .spatial-site .spatial-header-actions { gap: 26px; }
+  .spatial-site .spatial-header-row { height: 88px; }
+  .spatial-site .spatial-header { --spatial-header-height: 88px; }
+}
+@media(max-width:960px) {
+  .spatial-site .spatial-header-row { padding: 0 5.5vw; }
+  .spatial-site .spatial-header .spatial-contact-trigger { min-height: 36px; padding: 0 14px; font-size: 13px; }
+  .spatial-site .spatial-menu-toggle span { display: none; }
+  .spatial-site .spatial-menu-toggle { width: 44px; }
+  .spatial-site .spatial-menu-toggle svg { width: 25px; height: 25px; }
+}
+@media(scripting:none) {
+  .spatial-header[data-home="true"] { margin-bottom: 0; }
+  .spatial-site .spatial-header[data-sky="true"] { background: #124f94; }
+}
+
+/* Switch foreground and background together as the camera leaves the sky. */
+.spatial-site[data-motion-paused="false"] .spatial-header[data-home="true"] { transition: none; }

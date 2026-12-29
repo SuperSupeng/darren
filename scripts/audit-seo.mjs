@@ -148,7 +148,7 @@ for (const [canonical, { document, languages, nodes }] of pages) {
     if (target.origin !== new URL(canonical).origin || !/^\/(en|zh)(\/|$)/.test(target.pathname)) continue;
     if (sources.has(`${target.origin}${target.pathname}`)) continue;
     const destination = pages.get(`${target.origin}${target.pathname}`);
-    check(Boolean(destination), `${canonical}: internal link missing from sitemap: ${target.pathname}`);
+    check(Boolean(destination), `${canonical}: internal link has no checked destination: ${target.pathname}`);
     if (destination && target.hash) {
       const fragment = decodeURIComponent(target.hash.slice(1));
       // The homepage router uses these hashes to select a room view, not scroll to an element.
@@ -210,7 +210,7 @@ for (const locale of ['en', 'zh']) {
   check(document.querySelector('link[rel="canonical"]')?.href === expected, `${locale}: visual preferences changed canonical URL`);
 }
 
-for (const path of ['/zh/studio', '/en/studio', '/zh/blog/not-a-real-article', '/en/work/not-a-real-case', '/zh/blog/not-a-real-article/source.md', '/en/work/not-a-real-case/source.md']) {
+for (const path of ['/zh/blog/not-a-real-article', '/en/work/not-a-real-case', '/zh/blog/not-a-real-article/source.md', '/en/work/not-a-real-case/source.md']) {
   const response = await request(path);
   const document = new JSDOM(await response.text()).window.document;
   check(/noindex/.test(`${document.querySelector('meta[name="robots"]')?.content ?? ''} ${response.headers.get('x-robots-tag') ?? ''}`), `${path}: should be noindex`);
@@ -225,17 +225,31 @@ for (const userAgent of ['Googlebot', 'bingbot', 'OAI-SearchBot']) {
   check(Boolean(document.head.querySelector('link[rel="canonical"]')), `${userAgent}: canonical missing from head`);
 }
 
-for (const path of ['/robots.txt', '/llms.txt', '/rss.xml']) {
+for (const path of ['/robots.txt', '/llms.txt', '/rss.xml', '/catalog.json']) {
   const response = await request(path);
   const body = await response.text();
   check(response.status === 200 && body.length > 100, `${path}: discovery document unavailable`);
+  if (path === '/catalog.json') {
+    const catalog = JSON.parse(body);
+    const listed = new Set();
+    for (const language of catalog.languages) {
+      for (const url of [language.home, ...Object.values(language.pages), ...language.topics.map(topic => topic.url)]) {
+        check(pages.has(url), 'Catalog lists a non-canonical page ' + url);
+      }
+      for (const item of [...language.articles, ...language.projects]) {
+        check(sources.get(item.markdown) === item.url, 'Invalid source for ' + item.url);
+        listed.add(item.markdown);
+      }
+    }
+    for (const source of sources.keys()) check(listed.has(source), 'Missing from catalog ' + source);
+  }
   if (path === '/llms.txt') {
     const listedUrls = new Set([...body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map(([, href]) => href));
     for (const sourceUrl of sources.keys()) {
       check(listedUrls.has(sourceUrl), `${path}: missing full-text source: ${sourceUrl}`);
     }
     for (const [, href] of body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
-      check(pages.has(href) || sources.has(href) || href === `${new URL([...pages.keys()][0]).origin}/rss.xml`, `${path}: listed resource is not a known canonical page or reading format: ${href}`);
+      check(pages.has(href) || sources.has(href) || ['/rss.xml', '/catalog.json', '/sitemap.xml'].some(file => href === new URL(file, [...pages.keys()][0]).href), `${path}: listed resource is not a known canonical page or reading format: ${href}`);
     }
   }
   if (path === '/rss.xml') {

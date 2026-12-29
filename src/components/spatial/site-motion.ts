@@ -1,10 +1,12 @@
 // Animate small content blocks, never the reading sheet, sticky layouts, or a canvas.
 const revealSelector = [
-  '.studio-intro > *', '.studio-purpose-heading', '.studio-purpose-case', '.studio-purpose-invitation-copy', '.studio-purpose-services',
+  '.studio-bio', '.studio-portrait', '.studio-purpose-heading', '.studio-purpose-case', '.studio-inquiry', '.studio-journal', '.studio-purpose-services',
   '.collection-hero-copy > *', '.collection-section-heading', '.collection-metrics > *', '.collection-note-strip',
   '.collection-work-card', '.collection-work-group-intro', '.collection-work-row', '.collection-collaborate',
   '.collection-product-display', '.collection-product-body', '.collection-system-body', '.collection-principles > *',
   '.collection-journal-masthead', '.collection-latest-story', '.collection-note-entry', '.collection-next > div:last-of-type',
+  '.work-directory-case', '.work-directory-product', '.article-directory-link', '.about-reading-photo',
+  '.consulting-direction', '.collaboration-reading-heading', '.chapter-subject', '.about-reading-chapter > header > h2',
   '.case-cover-copy > *', '.case-cover-photo', '.case-chapter', '.case-next',
   '.interior-profile-copy > *', '.interior-section-heading', '.interior-chapters > *', '.interior-invitation > div',
   '.interior-services-hero > div > *', '.interior-service-heading', '.interior-service-details', '.interior-inquiry',
@@ -26,7 +28,11 @@ export function observeSiteMotion(root: HTMLElement, revealed: WeakSet<Element>)
   const reveal = (element: HTMLElement, delay: number) => {
     // Focus and deep links must never wait for motion or move while being used.
     if (element.contains(document.activeElement) || element.matches(':target') || element.querySelector(':target')) return;
-    const animation = element.animate([
+    const illustrated = element.matches('.work-directory-case, .article-directory-link, .chapter-subject, .about-reading-photo, .collaboration-reading-heading, .work-directory-product, .consulting-direction');
+    const animation = illustrated ? element.animate([
+      { opacity: .45, translate: '0 22px' },
+      { opacity: 1, translate: '0 0' },
+    ], {duration: 620, delay, easing: 'cubic-bezier(.17,.76,.28,1)', fill: 'backwards'}) : element.animate([
       { opacity: .8 },
       { opacity: 1 },
     ], { duration: 180, delay, easing: 'ease-out', fill: 'backwards' });
@@ -57,7 +63,7 @@ export function observeSiteMotion(root: HTMLElement, revealed: WeakSet<Element>)
       if (element.getBoundingClientRect().bottom < 0) continue;
       observer.observe(element);
     }
-    for (const stage of scope.querySelectorAll<HTMLElement>('.studio-stage')) {
+    for (const stage of scope.querySelectorAll<HTMLElement>('.studio-stage, .studio-purpose-podcast, .studio-orbits')) {
       if (stages.has(stage)) continue;
       stages.add(stage);
       stage.dataset.motionVisible = 'false';

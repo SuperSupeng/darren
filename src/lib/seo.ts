@@ -382,6 +382,45 @@ export function homeStructuredData(locale: string) {
   };
 }
 
+export function studioStructuredData(locale: string) {
+  const name = locale === 'zh' ? '云间造物所' : 'Mountain Studio';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personNode(locale),
+      {
+        '@type': 'WebPage',
+        name,
+        url: absoluteLocalizedUrl(locale, '/studio'),
+        inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        creator: { '@id': `${siteUrl}/#person` },
+      },
+      breadcrumbNode(locale, '/studio', name),
+    ],
+  };
+}
+
+export function podcastStructuredData(locale: string) {
+  const { podcast } = getSiteContent(locale);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personNode(locale),
+      {
+        '@type': 'PodcastSeries',
+        name: podcast.hero.title,
+        description: podcast.hero.subtitle,
+        url: absoluteLocalizedUrl(locale, '/podcast'),
+        sameAs: podcast.listenUrl,
+        inLanguage: 'zh-CN',
+        creator: { '@id': `${siteUrl}/#person` },
+      },
+      breadcrumbNode(locale, '/podcast', locale === 'zh' ? '播客' : 'Podcast'),
+    ],
+  };
+}
+
 export function aboutStructuredData(locale: string) {
   const name = locale === 'zh' ? '关于 Darren Su / 苏鹏' : 'About Darren Su / 苏鹏';
   return {
@@ -667,6 +706,13 @@ export function seriesStructuredData(slug: SeriesSlug, locale: string) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          ...breadcrumbNode(locale, '/blog', locale === 'zh' ? '文章' : 'Writing').itemListElement,
+          { '@type': 'ListItem', position: 3, name: copy.name, item: url },
+        ],
+      },
       {
         '@type': 'CollectionPage',
         '@id': `${url}#page`,

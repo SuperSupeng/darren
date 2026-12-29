@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { locale as getRootLocale } from 'next/root-params';
-import RoomPortal from '@/components/spatial/RoomPortal';
+import { ChapterArt } from '@/components/spatial/ChapterArt';
 
 export default async function NotFound() {
   const locale = await getRootLocale();
@@ -36,7 +36,7 @@ export default async function NotFound() {
           {copy.home} →
         </Link>
       </div>
-      <RoomPortal locale={locale} zone="notes" />
+      <ChapterArt kind="work" />
     </main>
   );
 }

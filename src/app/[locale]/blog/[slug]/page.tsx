@@ -1,3 +1,4 @@
+import { getSeriesCopy } from '@/lib/series';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
 import { getTranslations } from 'next-intl/server';
@@ -70,7 +71,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
       <JsonLd data={articleStructuredData(post, locale)} />
       <main id="main-content" tabIndex={-1} className="interior-page reading-page">
         <div className="interior-wrap">
-          <div className="interior-back-link"><Link href={listHref} className="interior-text-link">← {backLabel}</Link></div>
+          <nav className="interior-back-link" aria-label={locale === 'zh' ? '文章导航' : 'Article navigation'}>
+            <Link href={listHref} className="interior-text-link">← {backLabel}</Link>
+            {post.series && <Link className="interior-text-link" href={`/blog/topic/${post.series}`}>{getSeriesCopy(post.series, locale).name}</Link>}
+          </nav>
           <div className="reading-layout">
             <article className="reading-sheet">
               <header className="reading-header">

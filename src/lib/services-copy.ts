@@ -33,8 +33,8 @@ export const serviceOffers = {
     zh: {
       title: '中国 AI 走访与交流',
       paragraphs: [
-        '海外投资人和创始人想来中国了解 AI 行业，我可以按你想了解的问题，安排 AI 公司、开源社区和高校的走访，并陪同交流。',
-        '如果想接触中国开发者和潜在用户，也可以一起办产品 Workshop 或交流会。我参与确定活动目标、邀请参与者和组织现场，也和国内企业合作办活动。',
+        '如果你是来中国了解 AI 行业的投资人或创业者，我可以围绕你关心的问题，安排走访 AI 公司、开源社区和高校，并陪同交流。',
+        '如果想接触中国开发者和潜在用户，也可以一起办产品体验会 或交流会。我参与确定活动目标、邀请参与者和组织现场，也和国内企业合作办活动。',
         '涉及引荐时，我会先确认双方都有交流意愿，不出售联系人名单。',
       ],
     },
@@ -98,6 +98,6 @@ export const talkList = {
   ],
 } as const;
 
-export const homepageServiceLine = '我主要做 AI 原生组织转型咨询，帮你梳理分工、流程和管理问题。也提供 AI 搜索（GEO）和产品市场策略（GTM）咨询。';
+export const homepageServiceLine = '如果团队用了 AI，负责人却越来越忙，我们可以挑一件反复做的工作，看看谁在等谁、哪一步需要人来判断。我也提供 AI 搜索（GEO）和产品市场策略（GTM）咨询。';
 
-export const homepageOneLiner = 'I study how AI changes people and organizations, and document in public how humans and agents run a company together. I started in engineering; now I build products, organize communities, and explore how people live across borders.';
+export const homepageOneLiner = 'I started in engineering. Now I build products and organize developer communities. I tried running my own work with 31 AI agents and found I was still the busiest person on the team.';

@@ -63,3 +63,6 @@ next-env.d.ts
 .DS_Store
 .AppleDouble
 .LSOverride
+
+# Uncompressed source artwork for the website
+/generated_images/

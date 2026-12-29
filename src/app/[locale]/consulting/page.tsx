@@ -1,3 +1,4 @@
+import { ChapterArt } from '@/components/spatial/ChapterArt';
 import { notFound } from 'next/navigation';
 import ContactActions from '@/components/ContactActions';
 import JsonLd from '@/components/JsonLd';
@@ -84,6 +85,7 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
             <nav className="consulting-index" aria-label={locale === 'zh' ? '咨询方向' : 'Consulting topics'}>
               {copy.directions.map(item => <a href={`#${item.id}`} key={item.id}>{item.navLabel} <span aria-hidden="true">↓</span></a>)}
             </nav>
+            <ChapterArt kind="consulting" />
           </header>
           <div className="consulting-directions">
             {copy.directions.map((item, index) => <section key={item.id} id={item.id} className={`consulting-direction${index === 0 ? ' consulting-primary' : ''}`} aria-labelledby={`${item.id}-title`}>
@@ -96,6 +98,7 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
               </dl>
               <p className="consulting-scope"><span>{copy.page.boundaryLabel}：</span>{item.boundary}</p>
               <a className="consulting-topic-contact" href={getConsultingInquiry(locale, item.title).href}>{locale === 'zh' ? '就这个问题联系我' : 'Email me about this'} <span aria-hidden="true">→</span></a>
+              {index === 0 && <Link className="consulting-reading-link" href="/studio#agents" prefetch={false}>{locale === 'zh' ? '先试一次人机分工，带走一份任务说明' : 'Try the exercise and take away a task brief'} <span aria-hidden="true">↗</span></Link>}
               {index === 0 ? <Link className="consulting-reading-link" href={`/work/${practice.id}`}>{copy.page.relatedLink} <span aria-hidden="true">↗</span></Link> : null}
             </section>)}
           </div>

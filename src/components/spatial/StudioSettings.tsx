@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { usePathname } from '@/i18n/navigation';
+import { openingLight } from '@/lib/studio-location';
 import type { StudioLighting } from '@/components/studio/types';
 import SpatialMotion from './SpatialMotion';
 
@@ -43,20 +44,22 @@ export function StudioSettings({ children }: { children: ReactNode }) {
       const explicit = url.searchParams.get('light');
       let nextLighting = lighting;
       if (!initialized.current) {
+        let saved = null;
         try {
-          nextLighting = window.localStorage.getItem(LIGHT_KEY) === 'evening' ? 'evening' : 'day';
+          saved = window.localStorage.getItem(LIGHT_KEY);
           updateStill(window.localStorage.getItem(STILL_KEY) === 'true');
-        } catch { /* Keep the server-rendered defaults. */ }
+        } catch { /* Use the local clock without persistent storage. */ }
+        nextLighting = openingLight(new Date().getHours(), saved, pathname === '/');
         initialized.current = true;
       }
       if (explicit === 'day' || explicit === 'evening') {
         nextLighting = explicit;
-        try { window.localStorage.setItem(LIGHT_KEY, explicit); } catch { /* The URL still carries this preference. */ }
+        // A shared link can select this visit's starting point. Only the
+        // controls should override a visitor's saved preference.
       }
       updateLighting(nextLighting);
       // Server-rendered content links keep simple paths; make the resulting view shareable.
-      if (nextLighting === 'evening') url.searchParams.set('light', 'evening');
-      else url.searchParams.delete('light');
+      if (nextLighting === 'evening' && pathname !== '/') url.searchParams.set('light', 'evening');
       if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
     };
     const frame = requestAnimationFrame(restore);

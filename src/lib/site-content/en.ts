@@ -1,7 +1,7 @@
 export const englishContent = {
   home: {
-    intro: "I study how AI changes people and organizations, and document in public how humans and agents run a company together. I started in engineering; now I build products, organize communities, and explore how people live across borders.",
-    detail: "My consulting focuses on how teams divide and manage work with AI. I also advise on AI search visibility (GEO) and go-to-market strategy (GTM).",
+    intro: "I started in engineering. Now I build products and organize developer communities. I tried running my own work with 31 AI agents and found I was still the busiest person on the team.",
+    detail: "If AI has made your team busier, bring one recurring task. We can trace who waits for whom and which decisions need a person. I also offer consulting on AI search (GEO) and go-to-market strategy (GTM).",
   },
   labels: {
     productLab: {

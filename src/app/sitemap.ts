@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/blog',
     '/podcast',
+    '/studio',
   ];
 
   const sitemap: MetadataRoute.Sitemap = [];

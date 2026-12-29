@@ -41,7 +41,9 @@ export default function HeaderContact({ locale, menuOpen, onOpen }: { locale: st
     };
   }, []);
 
-  return <details ref={detailsRef} className="spatial-header-contact" onToggle={event => { if (event.currentTarget.open) onOpen(); }}>
+  return <details ref={detailsRef} onBlur={event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+  }} className="spatial-header-contact" onToggle={event => { if (event.currentTarget.open) onOpen(); }}>
     <summary ref={summaryRef} className="spatial-contact-trigger" aria-label={zh ? '联系 Darren' : 'Contact Darren'}>
       <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5" /><path d="m3 5 7 6 7-6" /></svg>
       <span>{zh ? '联系我' : 'Contact'}</span>
@@ -50,7 +52,7 @@ export default function HeaderContact({ locale, menuOpen, onOpen }: { locale: st
       <h2>{zh ? '联系 Darren' : 'Contact Darren'}</h2>
       <p>{zh ? '咨询、分享邀请，或是交流彼此的经历，都可以给我写信。' : 'Email me about consulting, a speaking invitation, or an experience you would like to share.'}</p>
       <ContactActions locale={locale} context="header-contact" variant="quiet" className="spatial-contact-options" />
-      <p><Link href="/consulting">{pointer.link} →</Link></p>
+      <p><Link href="/consulting" onClick={() => detailsRef.current?.removeAttribute('open')}>{pointer.link} →</Link></p>
     </div>
   </details>;
 }

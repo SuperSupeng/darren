@@ -6,6 +6,13 @@ export type StudioLocation = {
   lighting: StudioLighting;
 };
 
+// Only apply the clock at entry. Scrolling and crossing midnight must not
+// change the chosen theme while someone is reading.
+export function openingLight(hour: number, saved: string | null, atHome: boolean): StudioLighting {
+  if (saved === 'day' || saved === 'evening') return saved;
+  return atHome && (hour >= 18 || hour < 6) ? 'evening' : 'day';
+}
+
 export function getStudioLocation(url: URL): StudioLocation {
   const hash = url.hash.slice(1);
 

@@ -105,21 +105,16 @@ test('retired businesses stay off the showcase and 观木 remains live', () => {
   assert.equal(socialLinks.some((item) => item.label === '视频号' && !item.href), true);
 });
 
-test('English homepage H1 keeps a space across the line break and English About translates ActionTech', () => {
-  const studioSource = fs.readFileSync(new URL('../src/components/studio/StudioExperience.tsx', import.meta.url), 'utf8');
-  const h1Match = studioSource.match(/<h1>\{zh\s*\?\s*<>[\s\S]*?<\/>\s*:\s*<>([\s\S]*?)<\/>\}<\/h1>/);
-  assert.ok(h1Match, 'Expected bilingual H1 in StudioExperience.tsx');
-  const dom = new JSDOM(`<!doctype html><html><body><h1>${h1Match[1]}</h1></body></html>`);
-  try {
-    const plainText = dom.window.document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim();
-    assert.ok(!plainText.toLowerCase().includes('teamwork'), `English homepage H1 must not concatenate words across <br />: ${plainText}`);
-    assert.ok(plainText.includes('team work'), `English homepage H1 must preserve space between team and work: ${plainText}`);
-    assert.equal(plainText, 'How should your team work with AI?');
-  } finally {
-    dom.window.close();
-  }
-
-  assert.ok(getAboutCopy('en').engineering.includes('Former head of the AI Innovation Division at ActionTech (爱可生).'));
+test('the homepage separates the two parts of the name and About identifies the author in both languages', () => {
+  const source = fs.readFileSync(new URL('../src/components/studio/Summit.tsx', import.meta.url), 'utf8');
+  const h1 = source.match(/<h1>([\s\S]*?)<\/h1>/);
+  assert.ok(h1);
+  const dom = new JSDOM('<h1>' + h1[1].replaceAll("{' '}",' ') + '</h1>');
+  assert.equal(dom.window.document.querySelector('h1').textContent.replace(/\s+/g,' ').trim(), 'Darren Su 苏鹏');
+  dom.window.close();
+  assert.match(getAboutCopy('en').engineering.join(' '), /ActionTech \(爱可生\)/);
+  assert.match(getAboutCopy('zh').title, /苏鹏/);
+  assert.match(getAboutCopy('zh').intro, /Darren/);
 });
 
 test('positioning copy does not reintroduce removed commercial or place names', () => {

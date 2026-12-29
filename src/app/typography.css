@@ -1,7 +1,64 @@
-/* English needs proportional Latin punctuation, not Noto Serif SC's em-wide quotes.
-   Resolve aliases on body, where next/font defines its variables. */
-html[lang="en"] body.site-serif-local {
-  --font-site-serif: var(--font-english-serif), Georgia, 'Darren Noto Serif SC', serif;
+/* Local WOFF2. Copyright and OFL 1.1 notices are distributed in /fonts/. */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 350 650;
+  font-display: swap;
+  src: url("./fonts/latin/newsreader.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("./fonts/latin/newsreader-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/latin/geist.woff2") format("woff2");
+}
+
+/* CJK punctuation comes from the same family as the adjacent Chinese glyphs. */
+body.site-serif-local {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-site-serif: "Darren Noto Serif SC", "Noto Serif SC", "Songti SC", serif;
+  --font-site-sans: "Geist", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-geist-sans: var(--font-site-sans);
   --font-noto-serif: var(--font-site-serif);
-  --font-geist-sans: var(--font-site-sans), ui-sans-serif, system-ui, sans-serif;
+  font-kerning: normal;
+}
+html[lang="en"] body.site-serif-local {
+  --font-site-serif: "Newsreader", "Darren Noto Serif SC", Georgia, serif;
+  --font-noto-serif: var(--font-site-serif);
+}
+.site-serif-local :is(.interior-page, .collection-page, .studio-experience) :is(p, li, dd) {
+  text-wrap: pretty;
+}
+.site-serif-local .reading-page .reading-prose {
+  font-family: var(--font-site-sans);
+  letter-spacing: .008em;
+  line-height: 1.95;
+}
+.site-serif-local .reading-page:lang(en) .reading-prose {
+  font-family: var(--font-site-serif);
+  line-height: 1.66;
+  letter-spacing: .004em;
+  font-size: clamp(19px, 1.7vw, 22px);
+}
+.site-serif-local .reading-page .reading-prose p { line-height: inherit; font-family: inherit; }
+.site-serif-local :is(.collection-page, .interior-page, .studio-experience) :is(h1,h2,h3):lang(zh) {
+  font-weight: 520;
+  letter-spacing: -.02em;
+}
+.site-serif-local .studio-experience .summit-type h1 {
+  font-family: var(--font-display);
+  font-weight: 450;
+  letter-spacing: -.055em;
+  font-variant-ligatures: common-ligatures;
+}
+.site-serif-local .summit-type .name-seal { letter-spacing: normal; }
+@media(max-width:760px) {
+  .site-serif-local .reading-page .reading-prose:lang(zh) { letter-spacing: .012em; line-height: 1.9; }
 }

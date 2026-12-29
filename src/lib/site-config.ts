@@ -97,7 +97,7 @@ export const navigationLinks = [
 ] as const;
 
 export const collaborateHref = '/consulting';
-export const footerLinks = [...navigationLinks, { href: '/podcast', zh: '播客', en: 'Podcast' }] as const;
+export const footerLinks = [...navigationLinks, { href: '/studio', zh: '云间造物所', en: 'Studio' }, { href: '/services', zh: '讲座与交流', en: 'Talks & visits' }, { href: '/podcast', zh: '播客', en: 'Podcast' }] as const;
 
 export const studioZoneHrefs = {
   work: '/projects#work-archive',

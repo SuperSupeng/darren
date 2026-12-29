@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ChapterArt } from '@/components/spatial/ChapterArt';
 import './globals.css';
+import './fonts/noto-serif-sc/fonts.css';
+import './typography.css';
+import '@/components/spatial/inner-journey.css';
 import '@/components/spatial/spatial.css';
 
 async function getErrorLocale() {
@@ -41,7 +44,7 @@ export default async function GlobalNotFound() {
 
   return (
     <html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
-      <body className="antialiased">
+      <body className="site-serif-local antialiased">
         <div className="spatial-site">
         <main id="main-content" className="spatial-not-found">
           <div>
@@ -53,7 +56,7 @@ export default async function GlobalNotFound() {
               <Link href={locale === 'zh' ? '/en' : '/zh'} prefetch={false} lang={locale === 'zh' ? 'en' : 'zh-CN'}>{copy.alternate} →</Link>
             </nav>
           </div>
-          <figure className="room-portal"><div className="room-portal-view"><Image src="/images/studio-daylight-preview.png" fill loading="eager" sizes="(max-width: 600px) 88vw, 550px" alt="" className="room-portal-poster" /></div><figcaption>{locale === 'zh' ? '前往首页，查看工作案例、产品与文章。' : 'Visit the home page for work, products, and writing.'}</figcaption></figure>
+          <ChapterArt kind="work" />
         </main>
         </div>
       </body>

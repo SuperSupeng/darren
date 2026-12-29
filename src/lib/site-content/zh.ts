@@ -5,7 +5,7 @@ import type { LocalizedContent } from './types';
 export const chineseContent: LocalizedContent = {
   ...englishContent,
   home: {
-    intro: "我关注 AI 时代的人与组织，也在公开实验人与智能助手如何共同运转一家公司。做过工程研发，现在建产品、做社区，也走在不同地方记录人的活法。",
+    intro: "我做产品，也组织开发者社区。我关注 AI 时代的人与组织，先拿自己的工作做实验。我试着让 31 个 AI 助手一起做调研、写内容、运营网站。结果，最忙的人还是我。",
     detail: homepageServiceLine,
   },
   labels: {
@@ -88,13 +88,13 @@ export const chineseContent: LocalizedContent = {
       eyebrow: "播客",
       title: "《重新组织》",
       subtitle:
-        "和创业者、企业主聊 AI，也聊他们怎么做事、带团队。",
+        "和创业者聊 AI 进了公司以后，工作怎么变，团队怎么带。",
     },
     listen: "关于这档节目",
     listenUrl: "https://www.xiaoyuzhoufm.com/podcast/6aacb9b82527cf1af35662c9",
     listenCta: "在小宇宙收听",
     summary:
-      "我平时经常和创业者、企业主聊天。《重新组织》把这些话题带进播客：AI 改变了哪些工作，做决定时遇到过什么困难，人又是怎样从经历中学到东西的。",
+      "一件事交给 AI 之后，谁来判断结果好不好？一家公司开始用 AI，带团队的人又要学会什么？在《重新组织》里，我和嘉宾从他们亲历的选择聊起。",
   },
   projects: {
     hero: {

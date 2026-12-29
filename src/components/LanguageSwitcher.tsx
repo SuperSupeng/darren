@@ -96,10 +96,10 @@ export default function LanguageSwitcher({
   if (availableLocales.length <= 1) {
     return (
       <span
-        className={`inline-flex min-h-11 items-center rounded-[4px] border px-3 py-2 text-sm ${
+        className={`inline-flex min-h-11 items-center rounded-full border px-3 py-2 text-sm ${
           inverse
-            ? 'border-paper-100/20 bg-paper-100/6 text-paper-100/80'
-            : 'border-ink-700/15 bg-paper-100/70 text-ink-700'
+            ? 'border-paper-100/18 bg-paper-100/6 text-paper-100/72'
+            : 'border-ink-700/10 bg-paper-100/42 text-ink-700/90'
         }`}
         aria-label={`${currentLocale.nativeName}. ${t('onlyAvailable')}`}
         title={t('onlyAvailable')}
@@ -110,16 +110,18 @@ export default function LanguageSwitcher({
   }
 
   return (
-    <div className={embedded ? 'relative w-full' : 'relative'} ref={dropdownRef} onKeyDown={handleKeyDown}>
+    <div className={embedded ? 'relative w-full' : 'relative'} ref={dropdownRef} onBlur={event => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+    }} onKeyDown={handleKeyDown}>
       {/* Trigger Button */}
       <button
         type="button"
         ref={triggerRef}
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex min-h-11 items-center gap-2 rounded-[4px] border px-3 py-2 text-sm transition-colors duration-200 ${embedded ? 'w-full justify-between' : ''} ${
+        className={`flex min-h-11 items-center gap-2 rounded-full border px-3 py-2 text-sm transition-colors duration-300 ${embedded ? 'w-full justify-between' : ''} ${
           inverse
             ? 'border-paper-100/24 bg-paper-100/8 text-paper-100 hover:border-paper-100/42 hover:bg-paper-100/16'
-            : 'border-ink-700/15 bg-paper-100/60 text-ink-700 hover:border-ink-700/30 hover:bg-paper-100'
+            : 'border-ink-700/10 bg-paper-100/52 text-ink-700 hover:border-ink-700/18 hover:bg-paper-100/78'
         }`}
         aria-label={`${t('select')}: ${currentLocale.nativeName}`}
         aria-expanded={isOpen}
@@ -153,7 +155,7 @@ export default function LanguageSwitcher({
 
       {/* Dropdown */}
       {isOpen && (
-        <div id={optionsId} className={`${embedded ? 'relative mt-2 w-full' : 'absolute right-0 mt-2 w-56'} z-50 overflow-hidden rounded-[6px] border border-ink-700/15 bg-paper-100 shadow-lg shadow-ink-950/8`}>
+        <div id={optionsId} className={`${embedded ? 'relative mt-2 w-full' : 'absolute right-0 mt-2 w-56'} z-50 overflow-hidden rounded-[10px] border border-ink-700/12 bg-paper-100 shadow-lg shadow-ink-950/8`}>
           <div className="py-1" role="group" aria-label={t('select')}>
               {visibleLocales.map((loc) => {
                 const meta = localeNames[loc];

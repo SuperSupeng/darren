@@ -1,3 +1,4 @@
+import { ChapterArt } from '@/components/spatial/ChapterArt';
 import { Link } from '@/i18n/navigation';
 import { getPortfolio, getWorkById } from '@/lib/portfolio';
 import { getExperienceArchive } from '@/lib/experience-archive';
@@ -56,6 +57,7 @@ export default function ServicesClient({ locale }: { locale: string }) {
           <h1>{copy.title}</h1>
           <p>{language === 'zh' ? '我会结合做产品、用 Agent 和组织社区的经历，做分享、带工作坊，也陪海外团队走访中国 AI 公司和社区。企业管理和市场策略方面的问题，可以通过咨询来讨论。' : 'I draw on my work with products, agents, and communities for talks and workshops. I also accompany overseas teams visiting AI companies and communities in China. For questions about management or market strategy, I offer consulting.'}</p>
           <Link className="collaboration-reading-link" href="/consulting">{language === 'zh' ? '了解咨询方向 ↗' : 'Explore consulting ↗'}</Link>
+          <ChapterArt kind="services" />
         </header>
         <nav id="collaboration-options" className="collaboration-reading-index" aria-label={copy.directions}>
           {collaborations.map((path) => <a href={`#${path.id}`} key={path.id}>{path.title}<span aria-hidden="true">↓</span></a>)}
