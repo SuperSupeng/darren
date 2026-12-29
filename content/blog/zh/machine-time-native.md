@@ -4,6 +4,7 @@ date: 2026-11-12
 originalUrl: https://mp.weixin.qq.com/s/CfoyMU7X7EfiIe6_U2Fw3Q
 description: AI 很喜欢按照人类团队的工作节奏，给自己安排任务。当工作主要由 AI 执行时，就应该按照 AI 的真实执行能力来规划任务，而不是默认沿用人类团队的工作时间表。
 tags: [AI Agent, Machine-Time Native, 任务规划]
+series: "people-and-orgs"
 section: writing
 ---
 

@@ -49,21 +49,26 @@ test('responsive article images retain text, anchors, alt text and reserved dime
   }
 });
 
-test('the Changzhi page embeds only the logged-out Douyin player', () => {
-  const post = getAllPosts('zh').find((item) => item.slug === 'changzhi-small-city-ai');
-  const dom = new JSDOM(renderMarkdown(post.content, post.title, 'zh'));
-  try {
-    const frame = dom.window.document.querySelector('iframe');
-    assert.equal(frame.getAttribute('src'), 'https://open.douyin.com/player/video?vid=7693160082292477235&autoplay=0&width=100vw&height=100vh');
-    assert.equal(frame.getAttribute('title'), post.title);
-    assert.equal(frame.getAttribute('loading'), 'lazy');
-    assert.equal(frame.closest('.douyin-frame').style.backgroundImage, 'url("/blog/changzhi/cover.jpg")');
-    assert.equal(dom.window.document.querySelectorAll('iframe').length, 1);
-    assert.ok(dom.window.document.body.textContent.includes('小城市做 AI，可以从哪里开始？'));
-    assert.ok(!dom.window.document.body.textContent.includes('视频字幕'));
-    assert.ok(!post.content.includes('这几天其实一直都在山西'));
-  } finally {
-    dom.window.close();
+test('the Changzhi page embeds only the logged-out Douyin player in both languages', () => {
+  for (const [locale, expectedSnippet] of [
+    ['zh', '小城市做 AI，可以从哪里开始？'],
+    ['en', 'Where can a small city start with AI?'],
+  ]) {
+    const post = getAllPosts(locale).find((item) => item.slug === 'changzhi-small-city-ai');
+    const dom = new JSDOM(renderMarkdown(post.content, post.title, locale));
+    try {
+      const frame = dom.window.document.querySelector('iframe');
+      assert.equal(frame.getAttribute('src'), 'https://open.douyin.com/player/video?vid=7693160082292477235&autoplay=0&width=100vw&height=100vh');
+      assert.equal(frame.getAttribute('title'), post.title);
+      assert.equal(frame.getAttribute('loading'), 'lazy');
+      assert.equal(frame.closest('.douyin-frame').style.backgroundImage, 'url("/blog/changzhi/cover.jpg")');
+      assert.equal(dom.window.document.querySelectorAll('iframe').length, 1);
+      assert.ok(dom.window.document.body.textContent.includes(expectedSnippet));
+      assert.ok(!dom.window.document.body.textContent.includes('视频字幕'));
+      assert.ok(!post.content.includes('这几天其实一直都在山西'));
+    } finally {
+      dom.window.close();
+    }
   }
 });
 

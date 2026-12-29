@@ -47,7 +47,7 @@ const aboutCopy = {
     engineeringTitle: 'Beginning in engineering',
     engineering: [
       'In 2021, I interned on TiCDC development at PingCAP. Later, I worked on AI infrastructure, vector databases, and AI products. ',
-      'Former head of the AI Innovation Division at 爱可生.',
+      'Former head of the AI Innovation Division at ActionTech (爱可生).',
       'I also organize product workshops where developers try a product and share their feedback with its founders. Alongside writing code, I watch how people use products and talk with them about what they need.',
     ],
     communityTitle: 'From learning together to organizing together',

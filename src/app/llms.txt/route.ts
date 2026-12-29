@@ -93,7 +93,7 @@ export function GET() {
     `- Roles (EN): ${getPersonJobTitle('en')}`,
     `- Roles (ZH): ${getPersonJobTitle('zh')}`,
     '- Podcast: 《重新组织》 / Re:Organize · Host',
-    '- Site purpose: bilingual personal site: independent consulting, writing and podcast, practical work, and about',
+    '- Site purpose: bilingual personal site documenting AI-native organizations in public, independent consulting, writing and podcast, practical work, and about',
     `Canonical website: ${siteUrl}`,
     `Primary contact: ${contactEmail}`,
     '',
