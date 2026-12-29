@@ -27,6 +27,7 @@ export type StudioItem = {
   href: string;
   external?: boolean;
   meta?: string;
+  seriesLabel?: string;
 };
 
 export type StudioContent = Record<Exclude<StudioZone, 'overview'>, StudioItem[]>;

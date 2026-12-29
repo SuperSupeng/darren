@@ -3,6 +3,7 @@ import 'server-only';
 import type { StudioContent } from '@/components/studio/types';
 import { getAllPosts } from '@/lib/blog';
 import { getFeaturedWork } from '@/lib/portfolio';
+import { getSeriesCopy } from '@/lib/series';
 import { getSiteContent } from '@/lib/siteContent';
 
 // Editorial selections stay fixed when translations or archive entries are added.
@@ -46,6 +47,7 @@ export function getStudioContent(locale: string): StudioContent {
       image: post.image.url,
       href: `/blog/${post.slug}`,
       meta: [post.date ?? post.dateNote ?? post.archiveYear, `${post.readingTime} ${site.labels.fieldNotes.minRead}`].filter(Boolean).join(' · '),
+      seriesLabel: post.series ? getSeriesCopy(post.series, locale).name : undefined,
     })),
   };
 }

@@ -72,10 +72,10 @@ export default function ContactActions({
   }, []);
 
   const emailClass = variant === 'dark'
-    ? 'btn bg-paper-100 text-ink-950 shadow-none hover:bg-paper-200'
+    ? 'btn btn-inverse'
     : variant === 'quiet'
       ? 'quiet-contact-email'
-      : 'btn bg-ink-950 text-paper-100 shadow-none hover:bg-ink-800';
+      : 'btn';
   const copyClass = variant === 'dark'
     ? 'quiet-link-inverse'
     : variant === 'quiet'

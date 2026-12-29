@@ -1,30 +1,67 @@
-/* Shared palette and Tailwind aliases. Spatial views override the palette locally. */
+/* Longjing Monograph Design Tokens & Tailwind theme aliases. */
 
 :root {
   --font-geist-sans: var(--font-site-sans, ui-sans-serif), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --font-noto-serif: var(--font-site-serif, Georgia), "Noto Serif SC", "Songti SC", Georgia, serif;
 
-  /* Ink / Pine */
-  --ink-950: #1f211a;
-  --ink-900: #292b22;
-  --ink-800: #37392e;
-  --ink-700: #4a4d3f;
-  --ink-600: #676a59;
-  --ink-500: #8a8d78;
+  /* Core Longjing Monograph palette (Daylight / Xuan Paper) */
+  --lm-paper: #F5F3EC;
+  --lm-surface: #FCFBF7;
+  --lm-surface-subtle: #EFECE3;
+  --lm-ink: #162019;
+  --lm-ink-secondary: #4C5850;
+  --lm-ink-subtle: #5F6B62;
+  --lm-brand: #1C3728;
+  --lm-brand-hover: #14291E;
+  --lm-brand-ink: #F7F5EE;
+  --lm-accent: #9F492E;
+  --lm-accent-soft: rgba(159, 73, 46, 0.1);
+  --lm-line: #DFDBD0;
+  --lm-line-strong: #C9C3B4;
+  --lm-shadow: rgba(22, 32, 25, 0.08);
+  --lm-shadow-strong: rgba(22, 32, 25, 0.14);
 
-  /* Warm Stone / Paper */
-  --paper-100: #fbf8f1;
-  --paper-200: #f1eadc;
-  --paper-300: #dfd4bf;
-  --paper-400: #b9aa91;
+  /* Deep Tea Ink immersive band (Home showcase & dark feature bands) */
+  --lm-tea-bg: #17261C;
+  --lm-tea-card: #203326;
+  --lm-tea-card-hover: #263D2E;
+  --lm-tea-border: #2E4636;
+  --lm-tea-ink: #F7F5EE;
+  --lm-tea-muted: #C2CEC5;
+  --lm-tea-gold: #DFB484;
+  --lm-tea-bar: rgba(21, 35, 26, 0.80);
 
-  /* Chinese Chan Accents */
-  --zen-gold: #8a7147;
-  --zen-gold-light: #c7b48d;
-  --zen-gold-dim: #665335;
-  --zen-bamboo: #6f7967;
-  --zen-stone: #8d8a7b;
+  /* Radius system (4px canonical baseline) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+
+  /* Ink / Pine scale */
+  --ink-950: var(--lm-ink);
+  --ink-900: #1C3728;
+  --ink-800: #243C2E;
+  --ink-700: var(--lm-ink-secondary);
+  --ink-600: var(--lm-ink-subtle);
+  --ink-500: #727E75;
+
+  /* Warm Paper scale */
+  --paper-100: var(--lm-surface);
+  --paper-200: var(--lm-paper);
+  --paper-300: var(--lm-surface-subtle);
+  --paper-400: var(--lm-line-strong);
+
+  /* Editorial accents */
+  --zen-gold: var(--lm-accent);
+  --zen-gold-light: #DFB484;
+  --zen-gold-dim: #7F3923;
+  --zen-bamboo: var(--lm-brand);
+  --zen-stone: var(--lm-ink-subtle);
 
   /* Legacy utility aliases kept for older message payloads/components. */
   --geek-cyan: var(--zen-gold);
@@ -33,24 +70,26 @@
   --geek-green: var(--zen-bamboo);
   --geek-blue: var(--zen-stone);
 
-  /* Glow Colors */
-  --glow-gold: rgba(154, 116, 66, 0.12);
-  --glow-cyan: rgba(154, 116, 66, 0.08);
-  --glow-purple: rgba(142, 154, 131, 0.18);
+  /* Subtle glows */
+  --glow-gold: rgba(159, 73, 46, 0.1);
+  --glow-cyan: rgba(28, 55, 40, 0.08);
+  --glow-purple: rgba(28, 55, 40, 0.14);
 
-  /* Semantic */
-  --background: var(--paper-200);
-  --foreground: var(--ink-950);
-  --muted: var(--ink-600);
-  --muted-foreground: var(--paper-400);
-  --accent: var(--zen-gold);
-  --accent-foreground: var(--ink-900);
+  /* Semantic aliases */
+  --background: var(--lm-paper);
+  --foreground: var(--lm-ink);
+  --muted: var(--lm-ink-secondary);
+  --muted-foreground: var(--lm-ink-subtle);
+  --accent: var(--lm-accent);
+  --accent-foreground: var(--lm-brand-ink);
 
-  /* Spacing */
-  --section-padding: clamp(4.5rem, 8vw, 8rem);
-  --container-max: 1240px;
-  --academy-line: rgba(31, 33, 26, 0.1);
-  --academy-line-strong: rgba(31, 33, 26, 0.18);
+  /* Layout & Spacing */
+  --section-padding: clamp(4rem, 7vw, 6.5rem);
+  --container-max: 1200px;
+  --academy-line: var(--lm-line);
+  --academy-line-strong: var(--lm-line-strong);
+
+  color-scheme: light;
 }
 
 @theme inline {

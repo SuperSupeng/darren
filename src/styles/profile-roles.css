@@ -1,17 +1,42 @@
 .profile-roles {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  align-items: center;
+  gap: 6px 10px;
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
-  color: var(--space-ink);
+  color: var(--space-muted);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.65;
 }
 
-.profile-roles li { min-width: 0; overflow-wrap: anywhere; }
-.profile-roles a { text-decoration: underline; text-underline-offset: 4px; }
-.profile-roles a:hover { text-decoration-thickness: 2px; }
-.profile-roles a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.studio-intro .profile-roles { color: var(--studio-ink); }
+.profile-roles li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-roles li:not(:last-child)::after {
+  content: '·';
+  color: currentColor;
+  opacity: 0.5;
+}
+
+.profile-roles a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.profile-roles a:hover {
+  color: var(--space-accent);
+}
+
+.profile-roles a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
