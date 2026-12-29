@@ -1,6 +1,6 @@
 export const englishContent = {
   home: {
-    intro: "I’m interested in how AI changes work and organizations. I started in engineering; now I build products, organize communities, and use agents in my own work.",
+    intro: "I study how AI changes people and organizations, and document in public how humans and agents run a company together. I started in engineering; now I build products, organize communities, and explore how people live across borders.",
     detail: "My consulting focuses on how teams divide and manage work with AI. I also advise on AI search visibility (GEO) and go-to-market strategy (GTM).",
   },
   labels: {
@@ -81,7 +81,7 @@ export const englishContent = {
   podcast: {
     hero: {
       eyebrow: "Podcast",
-      title: "《重新组织》",
+      title: "Re:Organize",
       subtitle:
         "Conversations with founders and business owners about AI, how they work, and how they run their teams.",
     },

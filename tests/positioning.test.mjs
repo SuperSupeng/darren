@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { JSDOM } from 'jsdom';
 
 const require = createRequire(import.meta.url);
 const { getAboutCopy } = require('../src/lib/about.ts');
@@ -102,6 +103,23 @@ test('retired businesses stay off the showcase and 观木 remains live', () => {
   assert.equal(fs.readFileSync(new URL('../src/lib/site-content/zh.ts', import.meta.url), 'utf8').includes('Intern Planet'), false);
   assert.equal(fs.readFileSync(new URL('../src/components/studio/StudioScene.tsx', import.meta.url), 'utf8').includes('matchpoint.png'), false);
   assert.equal(socialLinks.some((item) => item.label === '视频号' && !item.href), true);
+});
+
+test('English homepage H1 keeps a space across the line break and English About translates ActionTech', () => {
+  const studioSource = fs.readFileSync(new URL('../src/components/studio/StudioExperience.tsx', import.meta.url), 'utf8');
+  const h1Match = studioSource.match(/<h1>\{zh\s*\?\s*<>[\s\S]*?<\/>\s*:\s*<>([\s\S]*?)<\/>\}<\/h1>/);
+  assert.ok(h1Match, 'Expected bilingual H1 in StudioExperience.tsx');
+  const dom = new JSDOM(`<!doctype html><html><body><h1>${h1Match[1]}</h1></body></html>`);
+  try {
+    const plainText = dom.window.document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim();
+    assert.ok(!plainText.toLowerCase().includes('teamwork'), `English homepage H1 must not concatenate words across <br />: ${plainText}`);
+    assert.ok(plainText.includes('team work'), `English homepage H1 must preserve space between team and work: ${plainText}`);
+    assert.equal(plainText, 'How should your team work with AI?');
+  } finally {
+    dom.window.close();
+  }
+
+  assert.ok(getAboutCopy('en').engineering.includes('Former head of the AI Innovation Division at ActionTech (爱可生).'));
 });
 
 test('positioning copy does not reintroduce removed commercial or place names', () => {

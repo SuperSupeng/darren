@@ -5,7 +5,7 @@ import type { LocalizedContent } from './types';
 export const chineseContent: LocalizedContent = {
   ...englishContent,
   home: {
-    intro: "我关注 AI 时代的人与组织。做过工程研发，现在做产品、参与社区，也把 Agent 用在自己的日常工作里。",
+    intro: "我关注 AI 时代的人与组织，也在公开实验人与智能助手如何共同运转一家公司。做过工程研发，现在建产品、做社区，也走在不同地方记录人的活法。",
     detail: homepageServiceLine,
   },
   labels: {

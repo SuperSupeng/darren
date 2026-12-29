@@ -100,4 +100,4 @@ export const talkList = {
 
 export const homepageServiceLine = '我主要做 AI 原生组织转型咨询，帮你梳理分工、流程和管理问题。也提供 AI 搜索（GEO）和产品市场策略（GTM）咨询。';
 
-export const homepageOneLiner = 'I’m interested in how AI changes work and organizations. I started in engineering; now I build products, organize communities, and use agents in my own work.';
+export const homepageOneLiner = 'I study how AI changes people and organizations, and document in public how humans and agents run a company together. I started in engineering; now I build products, organize communities, and explore how people live across borders.';

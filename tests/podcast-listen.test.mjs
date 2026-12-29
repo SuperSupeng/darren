@@ -13,7 +13,6 @@ const pendingCopy = /confirmed|unconfirmed|listenPending|一经核对|确认后�
 test('podcast hub links to the confirmed Xiaoyuzhou listen page', () => {
   for (const content of [englishContent, chineseContent]) {
     assert.equal(content.podcast.listenUrl, listenUrl);
-    assert.equal(content.podcast.hero.title, '《重新组织》');
     assert.equal('listenPending' in content.podcast, false);
     const copy = [
       content.podcast.summary,
@@ -24,6 +23,8 @@ test('podcast hub links to the confirmed Xiaoyuzhou listen page', () => {
     assert.equal(pendingCopy.test(copy), false);
   }
 
+  assert.equal(englishContent.podcast.hero.title, 'Re:Organize');
+  assert.equal(chineseContent.podcast.hero.title, '《重新组织》');
   assert.equal(englishContent.podcast.listenCta, 'Listen on Xiaoyuzhou');
   assert.equal(chineseContent.podcast.listenCta, '在小宇宙收听');
 

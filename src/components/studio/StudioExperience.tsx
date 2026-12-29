@@ -80,8 +80,8 @@ export default function StudioExperience({ locale, intro, detail, roles, childre
   return <main id="main-content" tabIndex={-1} className="studio-experience" data-lighting={lighting} lang={locale}>
     <header className="studio-stage">
       <div className="studio-intro">
-        <p className="studio-kicker">{zh ? 'Darren Su / 苏鹏 · 个人咨询顾问' : 'Darren Su · Independent consultant'}</p>
-        <h1>{zh ? <>AI 进入工作后，<br />团队该怎么变？</> : <>How should your team<br />work with AI?</>}</h1>
+        <p className="studio-kicker">{zh ? 'Darren Su / 苏鹏 · AI 原生组织实践者与顾问' : 'Darren Su · Builder & AI-native Org Advisor'}</p>
+        <h1>{zh ? <>AI 进入工作后，<br />团队该怎么变？</> : <>How should your team <br />work with AI?</>}</h1>
         {detail ? <p className="studio-intro-offer">{detail}</p> : null}
         <nav className="studio-hero-actions" aria-label={zh ? '从这里开始' : 'Start here'}>
           <Link className="studio-enter" href={hrefFor(collaborateHref)}>{zh ? '了解咨询内容' : 'Explore consulting'}<span aria-hidden="true">→</span></Link>

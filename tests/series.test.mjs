@@ -18,6 +18,7 @@ const {
 const sitemap = require('../src/app/sitemap.ts').default;
 
 const classified = {
+  'machine-time-native': 'people-and-orgs',
   'managing-31-ai-employees': 'people-and-orgs',
   'changzhi-small-city-ai': 'china-ai-on-the-ground',
   'superai-china-ecosystem-visit': 'china-ai-on-the-ground',
@@ -75,13 +76,20 @@ test('only clear fits receive a series, and Chinese-only posts stay off the Engl
       else assert.equal(post.series, undefined, post.slug);
     }
   }
-  assert.deepEqual(getPostsBySeries('zh', 'people-and-orgs').map((post) => post.slug), ['managing-31-ai-employees']);
-  assert.deepEqual(getPostsBySeries('en', 'people-and-orgs').map((post) => post.slug), ['managing-31-ai-employees']);
+  assert.deepEqual(getPostsBySeries('zh', 'people-and-orgs').map((post) => post.slug), [
+    'machine-time-native',
+    'managing-31-ai-employees',
+  ]);
+  assert.deepEqual(getPostsBySeries('en', 'people-and-orgs').map((post) => post.slug), [
+    'machine-time-native',
+    'managing-31-ai-employees',
+  ]);
   assert.deepEqual(getPostsBySeries('zh', 'china-ai-on-the-ground').map((post) => post.slug), [
     'changzhi-small-city-ai',
     'superai-china-ecosystem-visit',
   ]);
   assert.deepEqual(getPostsBySeries('en', 'china-ai-on-the-ground').map((post) => post.slug), [
+    'changzhi-small-city-ai',
     'superai-china-ecosystem-visit',
   ]);
   assert.deepEqual(getPostsBySeries('zh', 'practice').map((post) => post.slug), [
@@ -108,8 +116,9 @@ test('series pages publish CollectionPage and ItemList data for the posts that e
     `${siteUrl}/zh/blog/2025-year-in-review`,
   ]);
   const china = seriesStructuredData('china-ai-on-the-ground', 'en')['@graph'].find((node) => node['@type'] === 'ItemList');
-  assert.equal(china.numberOfItems, 1);
+  assert.equal(china.numberOfItems, 2);
   assert.deepEqual(china.itemListElement.map((item) => item.url), [
+    `${siteUrl}/en/blog/changzhi-small-city-ai`,
     `${siteUrl}/en/blog/superai-china-ecosystem-visit`,
   ]);
   for (const slug of seriesSlugs) {

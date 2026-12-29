@@ -522,7 +522,7 @@ test('llms.txt and RSS keep visible titles, and every topic URL is in the sitema
       assert.ok(topics.includes(url), `Topics must list ${url}`);
     }
   }
-  assert.equal(urls.length, 37);
+  assert.equal(urls.length, 40);
   for (const url of urls) assert.ok(sitemapUrls.has(url), `${url} must already be in the sitemap`);
   const xml = await (await rssGET()).text();
   for (const locale of locales) {
@@ -554,28 +554,38 @@ test('article and case pages still bind the visible title, summary, and tags', (
   assert.match(casePage, /<p className="interior-lead">\{work\.summary\}<\/p>/);
 });
 
-test('the Changzhi video page publishes one VideoObject and stays Chinese-only', () => {
-  assert.equal(getAllPosts('en').some((post) => post.slug === 'changzhi-small-city-ai' || post.slug === 'jindongnan-travel-notes'), false);
-  const post = getAllPosts('zh').find((item) => item.slug === 'changzhi-small-city-ai');
-  const graph = articleStructuredData(post, 'zh')['@graph'];
-  const video = graph.find((node) => node['@type'] === 'VideoObject');
-  const article = graph.find((node) => node['@type'] === 'BlogPosting');
-  assert.equal(video.name, '在长治，我看到了小城市做AI的机会');
-  assert.equal(video.description, post.description);
-  assert.equal(video.thumbnailUrl, `${siteUrl}/blog/changzhi/cover.jpg`);
-  assert.equal(video.uploadDate, '2026-10-05T20:30:22+08:00');
-  assert.equal(video.duration, 'PT5M51S');
-  assert.equal(video.embedUrl, 'https://open.douyin.com/player/video?vid=7693160082292477235&autoplay=0');
-  assert.equal(video.url, 'https://www.douyin.com/video/7693160082292477235');
-  assert.deepEqual(video.author, { '@id': `${siteUrl}/#person` });
-  assert.equal(article.headline, post.title);
-  assert.equal(article.description, post.description);
-  assert.equal(article.datePublished, '2026-10-05');
-  assert.ok(!Object.hasOwn(article, 'dateModified'));
-  assert.ok(!post.seoKeywords.includes('县城'));
-  const entry = sitemap().find((item) => item.url === `${siteUrl}/zh/blog/changzhi-small-city-ai`);
-  assert.deepEqual(entry.alternates.languages, { zh: `${siteUrl}/zh/blog/changzhi-small-city-ai` });
-  assert.ok(!Object.hasOwn(entry, 'lastModified'));
+test('the Changzhi video page publishes one VideoObject in both languages while travel notes stay Chinese-only', () => {
+  assert.equal(getAllPosts('en').some((post) => post.slug === 'jindongnan-travel-notes'), false);
+  for (const [locale, expectedName] of [
+    ['zh', '在长治，我看到了小城市做AI的机会'],
+    ['en', 'In Changzhi, I Saw What AI Opportunities Look Like in a Small City'],
+  ]) {
+    const post = getAllPosts(locale).find((item) => item.slug === 'changzhi-small-city-ai');
+    assert.ok(post, `${locale}/changzhi-small-city-ai must be published`);
+    const graph = articleStructuredData(post, locale)['@graph'];
+    const video = graph.find((node) => node['@type'] === 'VideoObject');
+    const article = graph.find((node) => node['@type'] === 'BlogPosting');
+    assert.equal(video.name, expectedName);
+    assert.equal(video.description, post.description);
+    assert.equal(video.thumbnailUrl, `${siteUrl}/blog/changzhi/cover.jpg`);
+    assert.equal(video.uploadDate, '2026-10-05T20:30:22+08:00');
+    assert.equal(video.duration, 'PT5M51S');
+    assert.equal(video.embedUrl, 'https://open.douyin.com/player/video?vid=7693160082292477235&autoplay=0');
+    assert.equal(video.url, 'https://www.douyin.com/video/7693160082292477235');
+    assert.deepEqual(video.author, { '@id': `${siteUrl}/#person` });
+    assert.equal(article.headline, post.title);
+    assert.equal(article.description, post.description);
+    assert.equal(article.datePublished, '2026-10-05');
+    assert.ok(!Object.hasOwn(article, 'dateModified'));
+    if (locale === 'zh') assert.ok(!post.seoKeywords.includes('县城'));
+    const entry = sitemap().find((item) => item.url === `${siteUrl}/${locale}/blog/changzhi-small-city-ai`);
+    assert.deepEqual(entry.alternates.languages, {
+      en: `${siteUrl}/en/blog/changzhi-small-city-ai`,
+      zh: `${siteUrl}/zh/blog/changzhi-small-city-ai`,
+      'x-default': `${siteUrl}/en/blog/changzhi-small-city-ai`,
+    });
+    assert.ok(!Object.hasOwn(entry, 'lastModified'));
+  }
   const travel = sitemap().find((item) => item.url === `${siteUrl}/zh/blog/jindongnan-travel-notes`);
   assert.deepEqual(travel.alternates.languages, { zh: `${siteUrl}/zh/blog/jindongnan-travel-notes` });
   assert.ok(!Object.hasOwn(travel, 'lastModified'));
