@@ -38,8 +38,8 @@
   },
   "blog": {
     "meta": {
-      "title": "文章",
-      "description": "关于 AI、Agent、开发者社区、产品和日常实践的长文。"
+      "title": "文章与播客",
+      "description": "苏鹏（Darren Su）的文章与播客《重新组织》。阅读 AI 时代的人与组织、创业与商业、走访与观察、技术笔记和生活随笔。"
     },
     "backToList": "全部文章",
     "minRead": "分钟",

@@ -53,6 +53,7 @@ const pageKeywords: Record<Locale, Record<KeywordGroup, string[]>> = {
       'Datawhale city ecosystem',
     ],
     blog: [
+      'Re:Organize podcast',
       'AI agent writing',
       'developer ecosystems',
       'multi-agent organization',
@@ -102,6 +103,7 @@ const pageKeywords: Record<Locale, Record<KeywordGroup, string[]>> = {
       'Datawhale 城市生态',
     ],
     blog: [
+      '重新组织播客',
       'AI Agent 文章',
       '多 Agent 数字组织',
       '产品创造',
@@ -463,21 +465,26 @@ export function studioStructuredData(locale: string) {
   };
 }
 
-export function podcastStructuredData(locale: string) {
+function podcastNode(locale: string) {
   const { podcast } = getSiteContent(locale);
+  return {
+    '@type': 'PodcastSeries',
+    '@id': siteUrl + '/zh/podcast#series',
+    name: podcast.hero.title,
+    description: podcast.hero.subtitle,
+    url: absoluteLocalizedUrl(locale, '/podcast'),
+    sameAs: podcast.listenUrl,
+    inLanguage: 'zh-CN',
+    creator: { '@id': siteUrl + '/#person' },
+  };
+}
+
+export function podcastStructuredData(locale: string) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
       personNode(locale),
-      {
-        '@type': 'PodcastSeries',
-        name: podcast.hero.title,
-        description: podcast.hero.subtitle,
-        url: absoluteLocalizedUrl(locale, '/podcast'),
-        sameAs: podcast.listenUrl,
-        inLanguage: 'zh-CN',
-        creator: { '@id': `${siteUrl}/#person` },
-      },
+      podcastNode(locale),
       breadcrumbNode(locale, '/podcast', locale === 'zh' ? '播客' : 'Podcast'),
     ],
   };
@@ -803,7 +810,7 @@ export function seriesStructuredData(slug: SeriesSlug, locale: string) {
 
 export function blogStructuredData(posts: BlogPost[], locale: string) {
   const url = absoluteLocalizedUrl(locale, '/blog');
-  const name = locale === 'zh' ? 'Darren Su 的文章' : 'Darren Su Writing';
+  const name = locale === 'zh' ? '文章与播客' : 'Writing & podcast';
 
   return {
     '@context': 'https://schema.org',
@@ -826,6 +833,7 @@ export function blogStructuredData(posts: BlogPost[], locale: string) {
           author: articleAuthors(post, locale),
         })),
       },
+      podcastNode(locale),
       personNode(locale),
       breadcrumbNode(locale, '/blog', name),
     ],
