@@ -7,7 +7,7 @@
     "home": "首页",
     "writing": "文章",
     "podcast": "播客",
-    "projects": "案例与产品",
+    "projects": "作品与实践",
     "about": "关于",
     "contact": "联系我",
     "openMenu": "打开菜单",
@@ -53,8 +53,8 @@
   },
   "projects": {
     "meta": {
-      "title": "案例与产品",
-      "description": "Darren Su / 苏鹏做的产品和参与的项目：GlobalTechEvents、Datawhale AI+X Events、观木，以及多 Agent 使用记录和社区活动案例。"
+      "title": "作品与实践",
+      "description": "苏鹏（Darren Su）的作品集，收录 GlobalTechEvents、逛见 CES 2027、muShenzhen AI Town、泡泡镇与观木，以及 AI 原生组织实验和跨国合作项目。"
     }
   },
   "build": {

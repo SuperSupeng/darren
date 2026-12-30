@@ -60,7 +60,7 @@ export default async function WorkCasePage({
   const inquiry = getWorkInquiry(locale, work.id);
   const copy = locale === 'zh'
     ? {
-        back: '返回案例与产品',
+        back: '返回作品与实践',
         role: '我的角色',
         result: '规模与结果',
         context: '项目背景',
@@ -99,7 +99,7 @@ export default async function WorkCasePage({
         <div className="interior-wrap">
           <header className="case-cover">
             <div className="interior-back-link">
-              <Link href="/projects" className="interior-text-link">← {copy.back}</Link>
+              <Link href="/projects#index" className="interior-text-link">← {copy.back}</Link>
             </div>
             <div className="case-cover-grid">
               <div className="case-cover-copy">

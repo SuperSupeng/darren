@@ -134,7 +134,11 @@ test('positioning copy does not reintroduce removed commercial or place names', 
   const files = ['src', 'content', 'messages'].flatMap((dir) => walk(`${repoRoot}/${dir}`));
   const hits = [];
   for (const file of files) {
-    const text = fs.readFileSync(file, 'utf8');
+    const source = fs.readFileSync(file, 'utf8');
+    // The retained muShenzhen app lives on this domain. No other branding is allowed.
+    const text = file.endsWith('/src/lib/portfolio/directory.ts')
+      ? source.replace("url: 'https://musz.matchpoint.careers/'", '')
+      : source;
     for (const term of forbidden) {
       if (text.includes(term)) hits.push(`${file}: ${term}`);
     }

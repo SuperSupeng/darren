@@ -1,3 +1,4 @@
+import { getDirectory } from '@/lib/portfolio/directory';
 import { consultingCopy } from '@/lib/consulting-copy';
 import { locales } from '@/i18n/config';
 import { getAllPosts, getPostsBySeries } from '@/lib/blog';
@@ -150,6 +151,12 @@ export function GET() {
     `- ${serviceOffers.talks.en.title}`,
     `- [讲座与交流](${siteUrl}/zh/services)`,
     `- [Talks and exchanges](${siteUrl}/en/services)`,
+    '',
+    '## Products and pixel towns / 产品与像素小镇',
+    '',
+    ...locales.flatMap(locale => getDirectory(locale).filter(entry => entry.url).map(entry =>
+      `- [${entry.name}](${siteUrl}/${locale}${entry.path}) · ${entry.role} · ${entry.intro}`
+    )),
     '',
     topicIndex,
     '',

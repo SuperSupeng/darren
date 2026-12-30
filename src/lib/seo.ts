@@ -1,3 +1,4 @@
+import { getDirectory, type Entry } from './portfolio/directory';
 import { consultingCopy, consultingFees } from './consulting-copy';
 import { getAboutCopy } from './about';
 import { getCollaborationCopy } from './collaboration-copy';
@@ -194,7 +195,7 @@ export function getProjectsPageKeywords(locale: string) {
   const additions = safeLocale === 'zh'
     ? ['AI 原生工作系统', '多 Agent 系统']
     : ['AI-native work system', 'multi-agent system'];
-  return [...getPageKeywords(safeLocale, 'work'), 'GlobalTechEvents', 'Datawhale AI+X Events', '观木', ...additions];
+  return [...getPageKeywords(safeLocale, 'work'), 'GlobalTechEvents', 'Datawhale AI+X Events', '观木', 'AislePing', 'CES 2027', 'muShenzhen AI Town', 'PopTown', ...additions];
 }
 
 const areaServed = ['China'];
@@ -571,7 +572,7 @@ export function workStructuredData(locale: string) {
 
 export function workCaseStructuredData(work: PortfolioWork, locale: string) {
   const url = absoluteLocalizedUrl(locale, `/work/${work.id}`);
-  const workIndexName = locale === 'zh' ? '实践' : 'Practice';
+  const workIndexName = locale === 'zh' ? '作品与实践' : 'Portfolio';
 
   return {
     '@context': 'https://schema.org',
@@ -831,12 +832,24 @@ export function blogStructuredData(posts: BlogPost[], locale: string) {
   };
 }
 
-export function projectsStructuredData(locale: string) {
-  const site = getSiteContent(locale);
-  const { work } = getPortfolio(locale);
-  const name = locale === 'zh' ? '实践' : 'Practice';
-  const digitalOrganization = site.products.digitalOrganization;
+function directoryItem(entry: Entry, locale: string) {
+  const url = absoluteLocalizedUrl(locale, entry.path);
+  const author = { '@id': siteUrl + '/#person' };
+  return {
+    '@type': 'CreativeWork',
+    '@id': url + '#project',
+    url,
+    name: entry.name,
+    description: entry.intro,
+    creator: entry.collaborator ? [author, { '@type': 'Person', name: entry.collaborator }] : author,
+    image: siteUrl + entry.image,
+    inLanguage: locale,
+    sameAs: entry.url,
+  };
+}
 
+export function projectsStructuredData(locale: string) {
+  const name = locale === 'zh' ? '作品与实践' : 'Portfolio';
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -844,50 +857,37 @@ export function projectsStructuredData(locale: string) {
         '@type': 'ItemList',
         name,
         url: absoluteLocalizedUrl(locale, '/projects'),
-        itemListElement: [
-          ...site.products.items.map((project, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            item: {
-              '@type': 'CreativeWork',
-              name: project.name,
-              description: project.description,
-              url:
-                project.status === 'stopped' || project.status === '已停止'
-                  ? undefined
-                  : project.url,
-              creator: { '@id': `${siteUrl}/#person` },
-              keywords: project.tags.join(', '),
-            },
-          })),
-          {
-            '@type': 'ListItem',
-            position: site.products.items.length + 1,
-            item: {
-              '@type': 'CreativeWork',
-              name: digitalOrganization.title,
-              description: digitalOrganization.description,
-              url: digitalOrganization.href
-                ? absoluteLocalizedUrl(locale, digitalOrganization.href)
-                : absoluteLocalizedUrl(locale, '/projects'),
-              creator: { '@id': `${siteUrl}/#person` },
-            },
-          },
-          ...work.map((item, index) => ({
-            '@type': 'ListItem',
-            position: site.products.items.length + 2 + index,
-            item: {
-              '@type': 'CreativeWork',
-              name: item.title,
-              description: item.summary,
-              creator: { '@id': `${siteUrl}/#person` },
-              url: absoluteLocalizedUrl(locale, `/work/${item.id}`),
-            },
-          })),
-        ],
+        itemListElement: getDirectory(locale).map((entry, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: directoryItem(entry, locale),
+        })),
       },
       personNode(locale),
       breadcrumbNode(locale, '/projects', name),
+    ],
+  };
+}
+
+export function productStructuredData(entry: Entry, locale: string) {
+  const crumbs = breadcrumbNode(locale, '/projects', locale === 'zh' ? '作品与实践' : 'Portfolio');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      directoryItem(entry, locale),
+      personNode(locale),
+      {
+        ...crumbs,
+        itemListElement: [
+          ...crumbs.itemListElement,
+          {
+            '@type': 'ListItem',
+            position: crumbs.itemListElement.length + 1,
+            name: entry.name,
+            item: absoluteLocalizedUrl(locale, entry.path),
+          },
+        ],
+      },
     ],
   };
 }

@@ -1,3 +1,4 @@
+import { productIds } from '@/lib/portfolio/directory';
 import { MetadataRoute } from 'next';
 import { defaultLocale, locales } from '@/i18n/config';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseRoutes = [
     '',
     '/projects',
+    ...productIds.map(id => '/projects/' + id),
     '/services',
     '/consulting',
     '/collaborate',

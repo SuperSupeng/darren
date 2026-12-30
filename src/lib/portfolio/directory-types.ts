@@ -1,0 +1,30 @@
+export const townIds = ['aisleping', 'mushenzhen', 'poptown'] as const;
+export const productIds = ['globaltechevents', ...townIds, 'guanmu', 'datawhale-aix-events'] as const;
+export const groups = ['all', 'products', 'organizations', 'global', 'developers'] as const;
+export type Group = (typeof groups)[number];
+export type Town = (typeof townIds)[number];
+export type ProductId = (typeof productIds)[number];
+
+export type Entry = {
+  id: string;
+  name: string;
+  group: Exclude<Group, 'all'>;
+  role: string;
+  date: string;
+  intro: string;
+  image: string;
+  alt: string;
+  photo?: string;
+  path: string;
+  url?: string;
+  action: string;
+  text: string[];
+  result: string;
+  related?: string;
+  byline?: string;
+  label?: string;
+  theme?: string;
+  collaborator?: string;
+  width?: number;
+  height?: number;
+};

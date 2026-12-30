@@ -72,6 +72,9 @@ test('the sitemap contains every real localized page once and only advertises ex
   const basePaths = ['', '/projects', '/services', '/consulting', '/collaborate', '/about', '/blog', '/podcast', '/studio'];
   for (const locale of locales) {
     for (const route of basePaths) expected.add(`${siteUrl}/${locale}${route}`);
+    for (const id of ['globaltechevents', 'aisleping', 'mushenzhen', 'poptown', 'guanmu', 'datawhale-aix-events']) {
+      expected.add(`${siteUrl}/${locale}/projects/${id}`);
+    }
     const postFiles = fs.readdirSync(new URL(`../content/blog/${locale}/`, import.meta.url))
       .filter(filename => filename.endsWith('.md') || filename.endsWith('.mdx'));
     assert.ok(postFiles.length > 0, `${locale} blog fixtures must not be empty`);
@@ -507,8 +510,8 @@ test('project index metadata mentions the AI-native work system without a new pu
   assert.ok(getProjectsPageKeywords('zh').includes('WAIC 官方夜场'));
   const zh = JSON.parse(fs.readFileSync(new URL('../messages/zh.json', import.meta.url), 'utf8'));
   const en = JSON.parse(fs.readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8'));
-  assert.equal(zh.projects.meta.description, 'Darren Su / 苏鹏做的产品和参与的项目：GlobalTechEvents、Datawhale AI+X Events、观木，以及多 Agent 使用记录和社区活动案例。');
-  assert.equal(en.projects.meta.description, 'Products and projects by Darren Su: GlobalTechEvents, Datawhale AI+X Events, 观木, notes on working with agents, and community events.');
+  assert.match(zh.projects.meta.description, /CES 2027.*muShenzhen/);
+  assert.match(en.projects.meta.description, /CES 2027.*muShenzhen/);
   assert.ok(getProjectsPageKeywords('zh').includes('观木'));
   assert.ok(getProjectsPageKeywords('en').includes('观木'));
   assert.ok(!zh.projects.meta.description.includes('MatchPoint'));

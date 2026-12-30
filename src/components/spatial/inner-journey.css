@@ -54,7 +54,7 @@
   text-decoration: none; transition: translate .25s,background-color .25s,color .25s;
 }
 .spatial-site .collection-podcast .collection-text-link,
-.spatial-site .work-directory .collection-hero-actions a:first-child,
+
 .spatial-site :is(.collection-hero-actions,.collection-series-row,.collaboration-reading-index) a:hover {
   color: var(--space-paper); background: var(--space-ink);
 }
@@ -106,29 +106,18 @@
 .spatial-site .collection-podcast .collection-section .collection-description { font-size:18px; line-height:1.95; margin-top:16px; }
 
 /* Project fieldwork, the workshop and the archive. */
-.spatial-site :is(.collection-section-heading h2, .series-group > h2, .work-directory-subtitle) {
+.spatial-site :is(.collection-section-heading h2, .series-group > h2) {
   display:flex; align-items:center; gap:.45em;
 }
-.spatial-site :is(.collection-section-heading h2,.series-group > h2,.work-directory-subtitle)::before {
+.spatial-site :is(.collection-section-heading h2,.series-group > h2)::before {
   content:""; width:.68em; aspect-ratio:1; flex:none; background: var(--chapter-orange); rotate:13deg;
   clip-path: polygon(43% 0,57% 0,57% 32%,85% 11%,94% 24%,67% 43%,100% 43%,100% 57%,67% 57%,94% 78%,84% 90%,57% 68%,57% 100%,43% 100%,43% 67%,15% 90%,6% 78%,33% 57%,0 57%,0 43%,33% 43%,6% 24%,15% 11%,43% 32%);
 }
-.spatial-site .work-directory-case { border-top:0; padding-top:0; }
-.spatial-site .work-directory-photo {
-  overflow:hidden; aspect-ratio: 1.56; border-radius: 47% 53% 20% 22% / 52% 48% 28% 25%;
-  transition: border-radius .6s; transform: rotate(-2deg); margin: 8px 0 26px;
-}
-.spatial-site .work-directory-cases article:nth-child(2) .work-directory-photo { border-radius:18% 49% 50% 32% / 32% 25% 60% 51%; transform:rotate(2deg); }
-.spatial-site .work-directory-cases article:nth-child(3) .work-directory-photo { border-radius:55% 45% 54% 46% / 48% 60% 40% 52%; }
-.spatial-site .work-directory-photo:has(.object-contain) { border-radius:20px; }
-.spatial-site .work-directory-product-image { border-radius: 24px 24px 6px 6px; overflow:hidden; }
-.spatial-site :is(.work-directory-photo,.article-directory-image,.case-image-frame) img { transition:scale .7s var(--motion-ease); }
-.spatial-site :is(.work-directory-case,.article-directory-link,.case-cover-photo):hover img:not(.object-contain) { scale:1.055; }
-.spatial-site .work-directory-case:hover .work-directory-photo { border-radius:32px; }
-.spatial-site :is(.work-directory-action,.article-directory-read,.case-index a:hover,.consulting-reading-link,.about-reading-link) { color:var(--chapter-blue); }
-.spatial-site :is(.work-directory-inquiry,.work-directory-system) { background:var(--chapter-sky); border:0; padding:28px 4%; border-radius:28px 54px 28px 54px; }
-.spatial-site .work-directory-product { padding-top:0; border:0; }
-.spatial-site .work-directory-experience > summary { border-block:1px dashed var(--space-line); }
+.spatial-site :is(.article-directory-image,.case-image-frame) img { transition:scale .7s var(--motion-ease); }
+.spatial-site :is(.article-directory-link,.case-cover-photo):hover img:not(.object-contain) { scale:1.055; }
+
+.spatial-site :is(.article-directory-read,.case-index a:hover,.consulting-reading-link,.about-reading-link) { color:var(--chapter-blue); }
+
 .spatial-site .collection-next { padding-block:36px 52px; border-top:1px dashed var(--space-line); }
 .spatial-site .collection-round-link { border-radius: 50%; background:var(--chapter-sun); color:var(--space-ink); border:none; }
 
@@ -233,8 +222,7 @@
   .spatial-site .collection-page:not(.collection-podcast) .collection-hero-text .chapter-art { max-width:442px; }
   .spatial-site .collection-page:not(.collection-podcast) .collection-hero.collection-hero-text { padding-block:24px 42px; margin-bottom:14px; }
   .spatial-site .collection-page:not(.collection-podcast) .collection-section-heading { margin-bottom:18px; }
-  .spatial-site .work-directory .work-directory-section { padding-top:16px; }
-  .spatial-site .work-directory .collection-section-heading .collection-description { margin-top:8px; }
+
   .spatial-site .collaboration-reading .collaboration-reading-heading { position:sticky; top:120px; }
   .spatial-site .collection-page.collection-notes .series-text-entry .collection-note-date { display:flex; flex-direction:column; align-items:flex-start; }
 }
@@ -261,10 +249,7 @@
     font-size:20px; width:45px; height:38px; margin-bottom:12px;
   }
   .spatial-site .collaboration-reading-detail { margin:18px 0 0; padding-inline:0; }
-  .spatial-site .work-directory-cases, .spatial-site .work-directory-products { display:grid; grid-template-columns:1fr; gap:28px; }
-  .spatial-site .work-directory-case, .spatial-site .work-directory-product { display:block; }
-  .spatial-site .work-directory-photo,.spatial-site .work-directory-product-image { width:100%; margin-bottom:20px; aspect-ratio:1.82; }
-  .spatial-site .work-directory-photo { rotate:1deg; }
+
   .spatial-site .collection-notes .article-directory-link { display:block; padding-block:22px; }
   .spatial-site .article-directory-link .article-directory-image { width:100%; margin-top:15px; aspect-ratio:2.25; border-radius:40px 18px; rotate:0deg; }
   .spatial-site .article-directory article:nth-child(even) .article-directory-image { border-radius:18px 40px; rotate:0deg; }
@@ -281,12 +266,12 @@
   [data-motion-paused="false"] .chapter-vinyl { animation:chapter-revolve 22s linear infinite; }
   [data-motion-paused="false"] .chapter-beat i { animation:chapter-pulse .65s ease-in-out infinite alternate; }
   @supports(animation-timeline:scroll()) {
-    [data-motion-paused="false"] :is(.reading-page:not(.privacy-reading),.about-reading,.case-page,.collection-notes,.work-directory,.consulting-reading,.collaboration-reading)::after {
+    [data-motion-paused="false"] :is(.reading-page:not(.privacy-reading),.about-reading,.case-page,.collection-notes,.consulting-reading,.collaboration-reading)::after {
       content:""; position:fixed; inset:0 0 auto; height:3px; z-index:150; background:var(--chapter-orange); pointer-events:none;
       transform-origin:left; animation:chapter-progress linear both; animation-timeline:scroll(root);
     }
     [data-motion-paused="false"] .chapter-art { animation:chapter-lift linear both; animation-timeline:scroll(root); animation-range:0 600px; }
-    [data-motion-paused="false"] :is(.work-directory-photo,.article-directory-image,.about-reading-photo) img:not(.object-contain) {
+    [data-motion-paused="false"] :is(.article-directory-image,.about-reading-photo) img:not(.object-contain) {
       animation:chapter-parallax linear both; animation-timeline:view(); animation-range:entry 0% exit 100%;
     }
   }
