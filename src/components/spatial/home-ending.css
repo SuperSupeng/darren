@@ -176,7 +176,8 @@
   .farewell-panorama { left: 70%; translate: -70% -58%; }
   .home-ending[data-destination="dawn"] .farewell-sky { background: linear-gradient(#18224d, #644f80 39%, #17223e 74%); }
   .home-ending[data-destination] .farewell-sky::after {
-    background: linear-gradient(0deg, #07152a, #07152aec 42px, transparent 29%, transparent 53%, #0b153967 76%, #09133470);
+    background: radial-gradient(ellipse 65% 40% at 8% 43%, var(--verse-shade, transparent), transparent),
+      linear-gradient(0deg, #07152a, #07152aec 42px, transparent 29%, transparent 53%, #0b153967 76%, #09133470);
   }
   .home-ending[data-destination="dawn"] .farewell-panorama { left: 50%; translate: -61.5% -58%; }
   .farewell-copy {
@@ -202,6 +203,9 @@
     width: 44px; height: 44px; margin-bottom: 12px;
   }
   .home-ending .spatial-footer-bottom > span { width: 100%; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .home-ending[data-destination="dawn"] { --verse-shade: #131a49bb; }
 }
 @media (max-width: 370px) {
   .home-ending .spatial-footer-socials > .spatial-socials { gap: 0 8px; font-size: 12px; }

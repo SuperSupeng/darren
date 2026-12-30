@@ -44,15 +44,22 @@ export default function SpatialHeader({ blogLocalesBySlug }: { blogLocalesBySlug
 
   useEffect(() => {
     if (!home) return;
+    const ending = headerRef.current?.parentElement?.querySelector('.home-ending');
     const sync = () => {
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      // An expanded link list or a short screen can put the signature or
+      // social links behind the sticky header instead of the painted sky.
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+        && ending != null && Math.abs(ending.getBoundingClientRect().top) <= 4;
       const sky = document.querySelector('.summit-sequence')?.getBoundingClientRect();
       setOnSky((sky ? sky.bottom > window.innerHeight - 20 : window.scrollY < 32) || atEnd);
     };
     sync();
+    const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(sync);
+    if (ending) resize?.observe(ending);
     window.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
     return () => {
+      resize?.disconnect();
       window.removeEventListener('scroll', sync);
       window.removeEventListener('resize', sync);
     };
