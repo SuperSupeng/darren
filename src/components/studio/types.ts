@@ -1,4 +1,5 @@
 import type { RefObject } from 'react';
+import type { getStudioPhotos } from '@/lib/portfolio';
 
 export type StudioZone = 'overview' | 'work' | 'build' | 'notes';
 export type StudioFocusZone = Exclude<StudioZone, 'overview'>;
@@ -30,4 +31,8 @@ export type StudioItem = {
   seriesLabel?: string;
 };
 
-export type StudioContent = Record<Exclude<StudioZone, 'overview'>, StudioItem[]>;
+export type StudioContent = {
+  work: ReturnType<typeof getStudioPhotos>;
+  build: StudioItem[];
+  notes: StudioItem[];
+};

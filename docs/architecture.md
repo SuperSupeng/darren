@@ -35,10 +35,10 @@
 3. `seo.ts` 为页面生成搜索摘要、分享卡和结构化数据。人物使用稳定的 `/#person` 标识，文章、案例和产品分别使用其规范网址加 `#article`、`#case-study`、`#project`。这些标识用于连接数据，跳转链接仍使用页面地址。
 4. `catalog.json` 的每个语言分组提供个人资料、咨询方式、栏目和专题。既有 `projects` 字段继续返回案例，产品另列在 `products`，文章位于 `articles`。三类详情都提供 `url` 和 `markdown`。引用使用 HTML，读取全文可以使用对应的 `source.md`。HTTP Link 和正文头部都标明原页。
 5. `content-source.ts` 生成 Markdown。保留文章署名、共同创作者、职责和原文链接。活动年份和产品状态不能用作文章发布日期。RSS 输出文章摘要，站点地图只在有修订依据时填写更新时间。
-6. `robots.ts` 管理公开抓取规则。`/privacy` 兼容地址用于隐私说明，不进入内容目录。站点地图收录工作室主页面，昼夜和书桌视角共享同一规范地址。
+6. `robots.ts` 管理公开抓取规则。`/privacy` 兼容地址用于隐私说明，不进入内容目录。站点地图收录工作室主页面，昼夜模式共享同一规范地址。
 
 ## 互动和性能
 
-首页的 `Summit`、`StudioExperience` 与 `StudioPurpose` 负责山景和滚动故事。工作室默认显示插画书桌，旧链接 `#courtyard` 也打开书桌。普通文章和项目详情无需初始化 WebGL。
+首页的 `Summit`、`StudioExperience` 与 `StudioPurpose` 负责山景和滚动故事。工作室使用插画书桌。旧链接 `#courtyard` 也打开书桌，`?view=3d` 会被移除并保留昼夜参数和面板锚点。普通文章和项目详情无需初始化 WebGL。
 
-在工作室切换到 `?view=3d` 时加载立体书桌 `TimberRoom.ts`。木构拆解使用 `DeskPavilion.ts`。修改书桌交互后运行 `tests/atelier.test.mjs`，再按 [发布检查](verification.md) 验证实际互动。
+工作室的照片墙由 `getStudioPhotos` 从作品案例读取实拍照，按日夜插画的相框位置排布。「项目现场」使用其中的 SuperAI 和 Rumata 原图和案例链接。只有打开木屋拆解时才加载 `DeskPavilion.ts`。修改书桌交互后运行 `tests/atelier.test.mjs`，再按 [发布检查](verification.md) 验证实际互动。

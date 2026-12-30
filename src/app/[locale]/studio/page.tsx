@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale,
       path: '/studio',
       title: locale === 'zh' ? '云间造物所' : 'Mountain Studio',
-      description: locale === 'zh' ? '在苏鹏的 3D 工作室拆解木构、逛三座像素小镇，试着把一项工作分给自己和 AI。' : 'Explore Darren’s 3D studio, take apart a timber pavilion, visit three pixel towns and try sharing a task with AI.',
+      description: locale === 'zh' ? '在苏鹏的工作室拆解木构、逛三座像素小镇，试着把一项工作分给自己和 AI。' : 'Explore Darren’s studio, take apart a timber pavilion, visit three pixel towns and try sharing a task with AI.',
     }),
   };
 }

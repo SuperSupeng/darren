@@ -67,6 +67,19 @@ export function getFeaturedWork(locale: string): PortfolioWork[] {
     .filter((item): item is PortfolioWork => Boolean(item));
 }
 
+// Keep the studio's real event photos independent of the homepage selection.
+export function getStudioPhotos(locale: string) {
+  const { work } = getPortfolio(locale);
+  return ['superai-china', 'rumata-workshop', 'stepfun-four-cities', 'wechat-innovation-workshop', 'aix-creation-festival'].map(id => {
+    const item = work.find(entry => entry.id === id);
+    if (!item?.image || !item.imageAlt || !item.imageWidth || !item.imageHeight || !item.href) {
+      throw new Error(`Missing studio photo for ${locale}/${id}`);
+    }
+    const { title, href, year, image, imageAlt, imageWidth, imageHeight } = item;
+    return { id, title, href, year, image, imageAlt, imageWidth, imageHeight };
+  });
+}
+
 export function getWorkInquiry(locale: string, workId: string) {
   const language = locale === 'zh' ? 'zh' : 'en';
   if (workId === consultingPracticeId) {

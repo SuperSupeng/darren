@@ -1,17 +1,41 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const require = createRequire(import.meta.url);
 const { deskCopy, division, draftLetter, readView, stations, topics } = require('../src/components/cloud-studio/workbench.ts');
 const { createEmailHref } = require('../src/lib/contact.ts');
+const { getStudioPhotos, getWorkById } = require('../src/lib/portfolio/index.ts');
 const { makeFrame } = require('../src/components/cloud-studio/scene/DeskPavilion.ts');
 const { Kit } = require('../src/components/cloud-studio/scene/kit.ts');
 const { Box3 } = require('three');
 
 test('desk links open their objects and retired courtyard links land at the desk', () => {
+  assert.deepEqual(stations, ['agents', 'products', 'towns', 'library', 'community', 'terrace']);
   for (const name of stations) assert.equal(readView('#'+name), name);
+  assert.equal(readView('#work'), 'community');
   for (const hash of ['', '#courtyard', '#bad', '#main-content']) assert.equal(readView(hash), 'desk');
+});
+
+test('the five wall photos come from localized event cases and include both Fieldwork stories', () => {
+  const zh = getStudioPhotos('zh');
+  const en = getStudioPhotos('en');
+  assert.deepEqual(zh.map(photo => photo.image), en.map(photo => photo.image));
+  assert.equal(new Set(zh.map(photo => photo.image)).size, 5);
+  for (const locale of ['zh', 'en']) {
+    const photos = getStudioPhotos(locale);
+    for (const id of ['superai-china', 'rumata-workshop']) {
+      assert.equal(photos.find(photo => photo.id === id)?.href, '/work/' + id);
+    }
+    for (const photo of photos) {
+      const project = getWorkById(locale, photo.id);
+      assert.equal(photo.image, project.image);
+      assert.equal(photo.imageAlt, project.imageAlt);
+      assert.ok(photo.imageWidth > 0 && photo.imageHeight > 0);
+      assert.ok(existsSync(new URL('../public' + photo.image, import.meta.url)), photo.image);
+    }
+  }
 });
 
 test('the three scenarios produce accurate plans for every allocation in both languages', () => {
@@ -58,50 +82,4 @@ test('the teaching model splits into three independent, finite, non-overlapping 
     assert.ok(bounds[0].max.y < bounds[1].min.y);
     assert.ok(bounds[1].max.y < bounds[2].min.y);
   } finally { kit.dispose(); }
-});
-
-const { PerspectiveCamera, Vector3 } = require('three');
-const { anchors, deskPose } = require('../src/components/cloud-studio/scene/TimberRoom.ts');
-function project(aspect,lens,focus) {
-  const {eye,aim,fov}=deskPose(aspect,lens,focus);
-  const camera=new PerspectiveCamera(fov,aspect,.035,32);
-  camera.position.copy(eye);
-  camera.lookAt(aim);
-  camera.updateMatrixWorld();
-  return Object.fromEntries(stations.map(key=>[key,new Vector3(...anchors[key]).project(camera)]));
-}
-
-test('the five objects start on screen at desktop sizes and remain beside their dialogs',()=>{
-  for (const ratio of [1.51,1.6,16/9,2.15]) {
-    const points=project(ratio);
-    for (const id of stations) {
-      assert.ok(Math.abs(points[id].x)<.92 && Math.abs(points[id].y)<.78,id);
-      const {x,y,z}=project(ratio,undefined,id)[id];
-      assert.ok(x<.87 && x>-.87 && Math.abs(y)<.55 && Math.abs(z)<1,id);
-      assert.equal(x<0,id==='agents'||id==='library');
-    }
-  }
-});
-
-test('dragging the phone view can bring each desk object within thumb reach',()=>{
-  for(const aspect of [375/844,390/844,430/768]) {
-    const reachable=new Set();
-    for(let i=-10;i<=10;i++){
-      for (const [id,p] of Object.entries(project(aspect,{pan:i/10,pitch:0,zoom:1}))) {
-        if(Math.abs(p.x)<.8 && Math.abs(p.y)<.66 && Math.abs(p.z)<1) reachable.add(id);
-      }
-    }
-    assert.deepEqual(reachable,new Set(stations));
-  }
-});
-
-test('a model part opens its own station while unmarked furniture remains inert',()=>{
-  const { Group,Mesh }=require('three');
-  const { pickedStation }=require('../src/components/cloud-studio/scene/TimberRoom.ts');
-  const room=new Group(), roof=new Group(), tile=new Mesh(), lamp=new Mesh();
-  roof.userData.station='products';
-  room.add(roof,lamp); roof.add(tile);
-  assert.equal(pickedStation(tile),'products');
-  assert.equal(pickedStation(lamp),null);
-  assert.equal(pickedStation(null),null);
 });

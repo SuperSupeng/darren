@@ -2,7 +2,7 @@ import 'server-only';
 
 import type { StudioContent } from '@/components/studio/types';
 import { getAllPosts } from '@/lib/blog';
-import { getFeaturedWork } from '@/lib/portfolio';
+import { getStudioPhotos } from '@/lib/portfolio';
 import { getSeriesCopy } from '@/lib/series';
 import { getSiteContent } from '@/lib/siteContent';
 
@@ -22,14 +22,7 @@ export function getStudioContent(locale: string): StudioContent {
     .flatMap((slug) => posts.filter((post) => post.slug === slug));
 
   return {
-    work: getFeaturedWork(locale).map((item) => ({
-      id: item.id,
-      title: item.title,
-      description: item.heroSummary ?? item.summary,
-      image: item.image ?? '/og-image.png',
-      href: item.href ?? `/work/${item.id}`,
-      meta: `${item.year} · ${item.location}`,
-    })),
+    work: getStudioPhotos(locale),
     build: site.products.items.filter((item) => item.status === liveStatus).slice(0, 3).map((item) => ({
       id: item.id,
       title: item.name,

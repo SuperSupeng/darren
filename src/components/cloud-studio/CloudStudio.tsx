@@ -10,14 +10,13 @@ import { useStudioSettings } from '../spatial/StudioSettings';
 import TownAlbum, { type TownCard } from './TownAlbum';
 import type { StudioContent } from '../studio/types';
 import Pavilion from './Pavilion';
-import VirtualDesk from './VirtualDesk';
 import TopicPicker from './TopicPicker';
 import { deskCopy, division, draftLetter, readView, stations, type Station, type Topic, type View } from './workbench';
 import './atelier.css';
 
 // Coordinates in the uncropped still. Markers travel with the objects, including on touch screens.
 const points: Record<Station, [number, number]> = {
-  towns: [57.7, 71.6], library: [21.4, 58], agents: [32, 55], products: [59, 55], community: [94.3, 31.5], terrace: [77.7, 60],
+  towns: [57.7, 71.6], library: [21.4, 58], agents: [32, 55], products: [59, 55], community: [96, 32], terrace: [77.7, 60],
 };
 const symbols = {
   towns: 'M2 11 22 3l-7 18-4-7-9-3ZM11 14 22 3',
@@ -29,7 +28,6 @@ const symbols = {
   day: 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
   night: 'M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12z',
   play: 'M7 5v14l12-7z', pause: 'M9 5v14m6-14v14', close: 'M6 6l12 12M6 18 18 6',
-  cube: 'M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5m-9 5v10',
 };
 function Icon({ name }: { name: keyof typeof symbols }) {
   return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={symbols[name]} /></svg>;
@@ -40,15 +38,6 @@ function subscribe(callback: () => void) {
   return () => { window.removeEventListener('hashchange', callback); window.removeEventListener('popstate', callback); };
 }
 const getView = () => readView(window.location.hash);
-const getSpatial = () => new URLSearchParams(window.location.search).get('view') === '3d';
-function switchDesk(spatial: boolean) {
-  const url = new URL(window.location.href);
-  if (spatial) url.searchParams.set('view', '3d');
-  else url.searchParams.delete('view');
-  url.hash = '';
-  window.history.pushState(null, '', url);
-  window.dispatchEvent(new Event('hashchange'));
-}
 const startView = (): View => 'desk';
 function go(view: View) {
   const url = new URL(window.location.href);
@@ -99,7 +88,6 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
   const { lighting, setLighting, still, setStill } = useStudioSettings();
   const night = lighting === 'evening';
   const view = useSyncExternalStore(subscribe, getView, startView);
-  const spatial = useSyncExternalStore(subscribe, getSpatial, () => false);
   const station = view === 'desk' ? null : view;
   const dialog = useRef<HTMLDialogElement>(null);
   const panorama = useRef<HTMLDivElement>(null);
@@ -116,10 +104,10 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
   const write = (next: Topic) => { setTopic(next); go('terrace'); };
   useEffect(() => {
     const container = panorama.current;
-    if (!container || !station || spatial) return;
+    if (!container || !station) return;
     const reduced = still || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     container.scrollTo({left: container.scrollWidth * points[station][0] / 100 - container.clientWidth/2, behavior: reduced ? 'instant' : 'smooth'});
-  }, [station, spatial, still]);
+  }, [station, still]);
   const [x,y] = station ? points[station] : [50,50];
   const photoStyle = { '--aim-x': Math.min(15, Math.max(-15, (x < 50 ? 32 : 68) - x)) + '%', '--aim-y': (50 - y) * .57 + '%' } as CSSProperties;
 
@@ -135,6 +123,12 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
   useEffect(() => {
     const el = panorama.current;
     if (!el) return;
+    // Retire old desk links without losing a selected object or adding a Back step.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('view') === '3d') {
+      url.searchParams.delete('view');
+      window.history.replaceState(null, '', url);
+    }
     const center = () => {
       const selected = readView(location.hash);
       const aim = selected === 'desk' ? .583 : points[selected][0] / 100;
@@ -145,38 +139,38 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
     const resize = new ResizeObserver(center);
     resize.observe(el);
     return () => resize.disconnect();
-  }, [spatial]);
+  }, []);
 
   const model = content.build.find(item => item.id === 'guanmu');
   const compactLabels = zh ? ['分工', '木屋', '小镇', '手记', '现场', '写信'] : ['AI', 'Model', 'Towns', 'Notes', 'Visits', 'Write'];
-  return <main className="atelier" id="main-content" tabIndex={-1} lang={locale} data-night={night} data-spatial={spatial} data-still={still} data-detail={station ?? ''}>
-    <div className="atelier-pan" inert={spatial} ref={panorama}>
+  return <main className="atelier" id="main-content" tabIndex={-1} lang={locale} data-night={night} data-still={still} data-detail={station ?? ''}>
+    <div className="atelier-pan" ref={panorama}>
       <div className="atelier-scene" style={photoStyle}>
         <Image src="/images/summit/atelier.webp" alt="" fill unoptimized preload />
         {night && <Image className="atelier-night" src="/images/summit/atelier-night.webp" alt="" fill unoptimized loading="eager" />}
+        <div className="atelier-wall" aria-hidden="true">
+          {content.work.map(photo => <Image key={photo.id} data-photo={photo.id} alt="" src={photo.image}
+            width={photo.imageWidth} height={photo.imageHeight} sizes="(max-width: 1800px) 72px, 5vw" />)}
+        </div>
         <Air />
-        {!spatial && stations.map(id => <button key={id} id={id} className="atelier-pin" data-object={id}
+        {stations.map(id => <button key={id} id={id} className="atelier-pin" data-object={id}
           style={{ left: points[id][0] + '%', top: points[id][1] + '%' }}
           aria-haspopup="dialog" onClick={() => go(id)}>
           <i aria-hidden="true"/><span>{labels[id]}</span>
         </button>)}
       </div>
     </div>
-    {spatial && <VirtualDesk zh={zh} labels={labels} visit={go} leave={() => switchDesk(false)}
-      still={still} night={night} station={station} lift={station === 'products' ? lift : 0} />}
     <header className="atelier-nav">
       <Link className="atelier-signature" href={href('/')} aria-label={zh ? '返回首页' : 'Home'}><Signature/><span>← {zh ? '首页' : 'Home'}</span></Link>
       <nav aria-label={zh ? '工作室设置' : 'Studio controls'}>
-        <button className="desk-mode" onClick={() => switchDesk(!spatial)}><Icon name="cube"/>{spatial ? (zh ? '全景' : 'Photo') : (zh ? '3D 书桌' : '3D desk')}</button>
         <button onClick={() => setLighting(night ? 'day' : 'evening')} aria-label={zh ? '切换昼夜' : 'Switch day and night'} aria-pressed={night}><Icon name={night ? 'night' : 'day'}/></button>
         <button onClick={() => setStill(!still)} aria-label={zh ? still ? '播放动画' : '暂停动画' : still ? 'Play motion' : 'Pause motion'}><Icon name={still ? 'play' : 'pause'}/></button>
-        <Link href={href('/studio') + (spatial ? '&view=3d' : '')} locale={zh ? 'en' : 'zh'}>{zh ? 'EN' : '中文'}</Link>
+        <Link href={href('/studio')} locale={zh ? 'en' : 'zh'}>{zh ? 'EN' : '中文'}</Link>
       </nav>
     </header>
-    {!spatial && <Title zh={zh} />}
+    <Title zh={zh} />
     <nav className="atelier-map" aria-label={zh ? '书桌上的物件' : 'On the desk'}>
-      <span>{spatial ? (zh ? '拖动环顾，点击物件' : 'Drag to explore · Tap an object') :
-        (zh ? '左右滑动，看看桌上有什么' : 'Swipe to explore the desk')}</span>
+      <span>{zh ? '左右滑动，看看桌上有什么' : 'Swipe to explore the desk'}</span>
       {stations.map((id,i) => <button key={id} onClick={() => go(id)} aria-haspopup="dialog"><Icon name={id}/>{compactLabels[i]}</button>)}
     </nav>
     <noscript><div className="atelier-fallback"><a href={`/${locale}/projects`}>{zh ? '项目与产品' : 'Projects'}</a> · <a href={`/${locale}/blog`}>{zh ? '文章' : 'Journal'}</a> · <a href={createEmailHref()}>{zh ? '给我写信' : 'Email me'}</a></div></noscript>
@@ -236,7 +230,11 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
             const trip = item.id === 'superai-china';
             return <article key={item.id}>
               <Link className="atelier-entry" href={href(item.href)}>
-                <Image alt="" src={item.image} width={95} height={72}/>
+                <span className="atelier-print">
+                  <Image src={item.image} alt={item.imageAlt} width={item.imageWidth} height={item.imageHeight} loading="eager"
+                    sizes="(max-width: 660px) 90vw, (min-width: 901px) and (min-height: 490px) min(48vh, 450px), 416px" />
+                  <span aria-hidden="true">{trip ? 'SuperAI' : 'Rumata'} · {item.year}</span>
+                </span>
                 <span>{item.title}<small>{zh ? '看项目经过' : 'Read the story'} ↗</small></span>
               </Link>
               <p>{trip ? zh ? 'SuperAI 想了解中国 AI 社区。我陪团队走访杭州和上海，和高校、社区及 AI 公司面对面聊。' : 'I took SuperAI to universities, communities and AI companies in Hangzhou and Shanghai.' : zh ? 'Rumata 想知道开发者怎么用产品。我把开发者请到现场，边试边聊，把第一轮反馈交给创始人。' : 'For Rumata, I brought developers in to try the product and share feedback with the founder.'}</p>
