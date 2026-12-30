@@ -5,7 +5,7 @@ import { projectContour } from './cut-paper';
 // A hand-drawn outline registered to the uncropped 3:2 original.
 const figure = 'M185 559L187 529Q179 512 189 498Q198 463 228 461Q248 451 332 436Q327 431 337 396Q307 404 291 390Q273 373 278 332L287 319Q293 297 301 289L302 279 309 267 311 250 316 229 326 221Q324 213 332 211Q362 199 397 190L401 186Q390 176 393 140L391 119 393 100 387 91Q402 62 423 54L437 49Q461 53 484 65Q516 77 509 100L504 125Q514 136 501 159L492 162 487 180 507 186Q557 210 582 235L589 245Q606 307 616 375Q613 427 600 448L568 459Q596 467 607 506L618 537 616 560Z';
 
-export function PortraitArt() {
+export function PortraitArt({ eager = false }: { eager?: boolean }) {
   return <>
     <svg width="0" height="0" aria-hidden="true" className="paper-defs">
       <clipPath id="darren-silhouette" clipPathUnits="objectBoundingBox">
@@ -31,7 +31,8 @@ export function PortraitArt() {
       </g>
     </svg>
     <span className="portrait-mask"><span className="portrait-photo">
-      <Image src="/photo.jpg" alt="Darren Su" fill sizes="(max-width:720px) 129vw, 830px"/>
+      <Image src="/photo.jpg" alt="Darren Su" fill loading={eager ? 'eager' : 'lazy'}
+        sizes={eager ? '(max-width: 454px) 92vw, (max-width: 760px) 420px, (max-width: 1320px) 52vw, 690px' : '(max-width:720px) 129vw, 830px'} />
     </span></span>
     <svg viewBox="0 0 400 400" className="portrait-flourish" fill="none" aria-hidden="true">
       <path d="M90 260C-8 315 -13 373 111 355C238 337 475 203 384 175C370 171 362 171 343 174" stroke="var(--paper-orange)" strokeWidth="3.5" strokeLinecap="round" pathLength="1"/>

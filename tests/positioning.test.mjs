@@ -41,7 +41,7 @@ test('structured data retains the three approved roles, with the podcast host on
   assert.equal(getPersonJobTitle('zh'), getPersonOccupations('zh').join(' · '));
   assert.equal(getPersonJobTitle('en'), getPersonOccupations('en').join(' · '));
   assert.deepEqual(getAboutRoles('zh').slice(0, 3), getPersonOccupations('zh'));
-  assert.equal(getAboutRoles('zh').at(-1), '《重新组织》主持人');
+  assert.equal(getAboutRoles('zh').at(-1), '《重新组织 Re:Organize》播客主理人');
   assert.equal(getAboutRoles('en').at(-1), 'Host of Re:Organize');
 });
 
@@ -127,7 +127,7 @@ test('the homepage separates the two parts of the name and About identifies the 
   dom.window.close();
   assert.match(getAboutCopy('en').engineering.join(' '), /ActionTech \(爱可生\)/);
   assert.match(getAboutCopy('zh').title, /苏鹏/);
-  assert.match(getAboutCopy('zh').intro, /Darren/);
+  assert.match(getAboutCopy('zh').title, /Darren/);
 });
 
 test('positioning copy does not reintroduce removed commercial or place names', () => {

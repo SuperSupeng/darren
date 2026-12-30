@@ -11,14 +11,14 @@ const { getAboutCopy, getAboutInlineLinks } = require('../src/lib/about.ts');
 
 const expected = {
   en: [
-    ['AGI Villa', '/en/blog/why-i-started-agi-villa', 'community'],
+    ['AGI Villa', '/en/blog/why-i-started-agi-villa', 'world'],
     ['GlobalTechEvents', 'https://www.globaltechevents.xyz/authors/darren-su', 'making'],
-    ['31 agents', '/en/blog/managing-31-ai-employees', 'making'],
+    ['31 AI agents', '/en/blog/managing-31-ai-employees', 'organization'],
   ],
   zh: [
-    ['AGI Villa', '/zh/blog/why-i-started-agi-villa', 'community'],
+    ['AGI Villa', '/zh/blog/why-i-started-agi-villa', 'world'],
     ['GlobalTechEvents', 'https://www.globaltechevents.xyz/authors/darren-su', 'making'],
-    ['31 个 Agent', '/zh/blog/managing-31-ai-employees', 'making'],
+    ['31 个 AI Agent', '/zh/blog/managing-31-ai-employees', 'organization'],
   ],
 };
 
@@ -36,9 +36,9 @@ test('About prose links wrap existing names without changing the sentences', () 
       createElement(
         'div',
         null,
-        ...copy.community.map((paragraph) => createElement(AboutParagraph, { text: paragraph, links: links.community })),
-        ...copy.making.map((paragraph) => createElement(AboutParagraph, { text: paragraph, links: links.making })),
-        createElement('p', null, copy.intro),
+        ...copy.world.map((paragraph) => createElement(AboutParagraph, { text: paragraph, links: links.community })),
+        ...[...copy.making, ...copy.organization].map((paragraph) => createElement(AboutParagraph, { text: paragraph, links: links.making })),
+        createElement('p', null, copy.intro.join('')),
       ),
     ));
     const anchors = [...html.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)].map((match) => ({
@@ -57,9 +57,26 @@ test('About prose links wrap existing names without changing the sentences', () 
     assert.match(external.attrs, /rel="noopener noreferrer"/);
     assert.equal(
       textContent(html),
-      [...copy.community, ...copy.making, copy.intro].join(''),
+      [...copy.world, ...copy.making, ...copy.organization, ...copy.intro].join(''),
     );
     const introHtml = html.slice(html.lastIndexOf('<p>'));
     assert.equal(introHtml.includes('<a'), false);
+  }
+});
+
+test('the two editions tell the same story and end with the signed personal note', () => {
+  const zh = getAboutCopy('zh');
+  const en = getAboutCopy('en');
+  for (const key of ['intro', 'engineering', 'community', 'communityStory', 'world', 'making', 'organization',
+    'questions', 'podcast', 'life', 'education', 'retreat', 'personalOpening', 'wish', 'personal', 'contactBody']) {
+    assert.equal(zh[key].length, en[key].length, key);
+    assert.ok([...zh[key], ...en[key]].every(text => text.trim().length > 0));
+  }
+  assert.equal(zh.wish.join(''), '做了一点有意义的事，帮助了一些人。');
+  assert.equal(en.wish.join(' '), 'I did something meaningful and helped a few people.');
+  for (const copy of [zh, en]) {
+    assert.match(copy.communityStory.join(' '), /40/);
+    assert.match(copy.world.join(' '), /Monica/);
+    assert.match(copy.retreat.join(' '), /Claude/);
   }
 });

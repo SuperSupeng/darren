@@ -5,6 +5,7 @@ const revealSelector = [
   '.collection-work-card', '.collection-work-group-intro', '.collection-work-row', '.collection-collaborate',
   '.collection-product-display', '.collection-product-body', '.collection-system-body', '.collection-principles > *',
   '.collection-journal-masthead', '.collection-latest-story', '.collection-note-entry', '.collection-next > div:last-of-type',
+  '.note-piece', '.note-autograph',
   '.work-directory-case', '.work-directory-product', '.article-directory-link', '.about-reading-photo',
   '.consulting-direction', '.collaboration-reading-heading', '.chapter-subject', '.about-reading-chapter > header > h2',
   '.case-cover-copy > *', '.case-cover-photo', '.case-chapter', '.case-next',
@@ -28,6 +29,35 @@ export function observeSiteMotion(root: HTMLElement, revealed: WeakSet<Element>)
   const reveal = (element: HTMLElement, delay: number) => {
     // Focus and deep links must never wait for motion or move while being used.
     if (element.contains(document.activeElement) || element.matches(':target') || element.querySelector(':target')) return;
+    if (element.matches('.note-autograph')) {
+      let start = delay + 240;
+      for (const path of element.querySelectorAll('path')) {
+        const length = path.getTotalLength();
+        const duration = Math.max(310, length * 2.8);
+        const pen = path.animate([
+          { strokeDasharray: String(length), strokeDashoffset: length },
+          { strokeDasharray: String(length), strokeDashoffset: 0 },
+        ], { duration, delay: start, easing: 'ease-in-out', fill: 'backwards' });
+        running.set(path, pen);
+        pen.onfinish = () => running.delete(path);
+        start += duration - 60;
+      }
+      const seal = element.querySelector('span');
+      if (seal) {
+        const stamp = seal.animate([{ opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1 }],
+          { duration: 420, delay: start, easing: 'ease-out', fill: 'backwards' });
+        running.set(seal, stamp);
+        stamp.onfinish = () => running.delete(seal);
+      }
+      return;
+    }
+    if (element.matches('.note-piece')) {
+      const fade = element.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 1150, delay: delay * 2, easing: 'cubic-bezier(.18,.66,.25,1)', fill: 'backwards' });
+      running.set(element, fade);
+      fade.onfinish = () => running.delete(element);
+      return;
+    }
     const illustrated = element.matches('.work-directory-case, .article-directory-link, .chapter-subject, .about-reading-photo, .collaboration-reading-heading, .work-directory-product, .consulting-direction');
     const animation = illustrated ? element.animate([
       { opacity: .45, translate: '0 22px' },

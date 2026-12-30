@@ -10,6 +10,7 @@ type ContactActionsProps = {
   context: string;
   variant?: 'dark' | 'light' | 'quiet';
   className?: string;
+  emailLabel?: string;
   emailSubject?: string;
   emailBody?: string;
 };
@@ -19,6 +20,7 @@ export default function ContactActions({
   context,
   variant = 'light',
   className = '',
+  emailLabel,
   emailSubject,
   emailBody,
 }: ContactActionsProps) {
@@ -92,7 +94,7 @@ export default function ContactActions({
         className={emailClass}
         onClick={() => track('Contact Email Opened', { location: context, locale })}
       >
-        {variant === 'quiet' ? email : copy.email}
+        {variant === 'quiet' ? email : (emailLabel ?? copy.email)}
         {variant === 'quiet' ? ' ↗' : ''}
       </a>
       <button type="button" className={copyClass} onClick={copyEmail}>

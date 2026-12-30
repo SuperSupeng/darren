@@ -1,0 +1,107 @@
+.spatial-site .about-reading .about-note[id] {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - var(--note-top, 89px));
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 4svh, 80px) var(--content-gutter) clamp(42px, 6svh, 100px);
+  scroll-margin-top: calc(var(--note-top, 89px) - 100px);
+  text-align: center;
+  background: linear-gradient(180deg, var(--space-paper) 0%,
+    color-mix(in srgb, var(--space-surface) 74%, var(--chapter-sun)) 77%,
+    color-mix(in srgb, var(--space-paper) 52%, var(--chapter-soft)));
+}
+.note-horizon {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: min(31%, 21vw, 370px);
+  pointer-events: none;
+  color: #638f88;
+}
+.note-hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.note-sun {
+  position: absolute;
+  top: 3%;
+  left: 11%;
+  width: clamp(40px,5.1vw,102px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#f29866, #ffc88f);
+  box-shadow: 0 0 0 14px #fcc99229, 0 0 75px 40px #ffc18230;
+}
+.note-birds { position: absolute; right: 12%; bottom: 75%; width: clamp(52px,7vw,118px); color: var(--space-muted); }
+[data-lighting="evening"] .note-horizon { color: #508698; }
+[data-lighting="evening"] .about-reading .about-note {
+  background: linear-gradient(var(--space-paper), #172739 68%, #264358);
+}
+[data-lighting="evening"] .note-sun {
+  background: #ffe6b4;
+  box-shadow: 0 0 0 10px #fff1cc09, 0 0 56px 18px #ffeeb321;
+}
+.note-letter {
+  width: min(100%, 50rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.2svh, 34px);
+  line-height: 1.85;
+  font-size: clamp(16px, min(1.22vw, 1.98svh), 19px);
+}
+.note-letter h2 { font: 450 clamp(24px, 2.3vw, 38px)/1.45 var(--font-noto-serif); }
+.note-letter p { max-width: 40em; margin-inline: auto; }
+.note-letter .note-afterword p { text-wrap: balance; }
+.note-letter p + p { margin-top: .5em; }
+.note-letter .note-wish {
+  padding-block: .25em;
+  color: var(--space-accent);
+  font: 450 clamp(34px, 3.45vw, 58px)/1.45 var(--font-noto-serif);
+  letter-spacing: -.03em;
+}
+.note-wish span { display: block; }
+.note-wish:lang(zh) span { padding-left: .5em; }
+.note-letter:lang(en) .note-wish { font: italic 400 clamp(33px, 4.1vw, 72px)/1.12 var(--font-display); }
+.note-autograph { display: inline-flex; align-items: center; gap: 14px; }
+.note-autograph svg { width: clamp(108px, 10vw, 165px); height: auto; }
+.note-autograph span {
+  padding: 3px 2px;
+  writing-mode: vertical-rl;
+  font: 500 13px/1.1 var(--font-noto-serif);
+  letter-spacing: .08em;
+  color: #fff8eb;
+  background: #b44229;
+  box-shadow: 0 0 0 1px #b44229, inset 0 0 0 1px #ffead3b0;
+  border-radius: 2px;
+  rotate: 5deg;
+}
+@media (min-width: 901px) and (max-height: 810px) {
+  .note-letter { line-height: 1.72; gap: 1.9svh; }
+  .note-letter h2 { font-size: clamp(24px, 3.8svh, 30px); }
+  .note-letter .note-wish { padding-block: .12em; font-size: min(3.45vw, 5.8svh); }
+  .note-letter:lang(en) .note-wish { font-size: min(4.1vw, 7.1svh); }
+  .note-autograph svg { width: clamp(104px, 17svh, 135px); }
+}
+@media (max-width: 960px) {
+  .about-note { --note-top: 73px; }
+}
+@media (max-width: 900px) {
+  .note-letter { max-width: 34rem; }
+  .note-horizon { height: min(22%, 24vw); }
+  .note-birds { right: 7%; }
+  .note-sun { left: 7%; }
+}
+@media (max-width: 640px) {
+  .spatial-site .about-reading .about-note[id] { padding-block: 32px clamp(64px,17vw,96px); }
+  .note-letter { gap: 16px; line-height: 1.7; }
+  .note-letter p { text-align: left; }
+  .note-letter .note-afterword p { text-wrap: pretty; }
+  .note-letter .note-afterword p:last-child { text-align: center; margin-top: 1em; }
+  .note-letter .note-wish { font-size: clamp(24px, 7.1vw, 34px); letter-spacing: -.04em; }
+  .note-letter:lang(en) .note-wish { font-size: clamp(24px, 7.8vw, 38px); }
+  .note-horizon { height: 24vw; }
+  .note-sun { top:-32%; left:9%; width:9vw; }
+  .note-birds { bottom:112%; right:9%; }
+}
+@media print {
+  .spatial-site .about-reading .about-note[id] { min-height: 0; break-inside: avoid; }
+  .note-horizon { display: none; }
+}

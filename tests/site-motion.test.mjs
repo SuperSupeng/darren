@@ -27,7 +27,7 @@ function fixture(t, html, { observerAvailable = true, animationAvailable = true 
 
   if (animationAvailable) {
     // WAAPI owns an effect separately from inline styles; cancellation must remove that effect.
-    dom.window.HTMLElement.prototype.animate = function (keyframes, options) {
+    dom.window.Element.prototype.animate = function (keyframes, options) {
       const animation = {
         element: this, keyframes, options, canceled: false,
         cancel() { this.canceled = true; },
@@ -161,4 +161,30 @@ test('article prose and the reading sheet are never registered for entrance effe
     assert.equal(observed.has(element), false, `Reading content must remain stable: ${element.tagName}.${element.className}`);
   }
   assert.equal(f.animations.length, 0, 'Registering content alone must not animate or hide it');
+});
+
+test('a personal note fades in once, then the pen writes in order before the seal appears', t => {
+  const f = fixture(t, '<p class="note-piece">A personal note</p><div class="note-autograph"><svg><path/><path/><path/></svg><span>苏鹏</span></div>');
+  for (const path of f.root.querySelectorAll('path')) path.getTotalLength = () => 140;
+  const markup = f.root.innerHTML;
+  const revealed = new WeakSet();
+  const pause = f.start(revealed);
+  const entries = [...f.root.children].map(target => ({ target, isIntersecting: true }));
+  f.observers[0].report(...entries);
+  const [fade, initial, name, underline, seal] = f.animations;
+  assert.equal(fade.keyframes.at(-1).opacity, 1);
+  assert.ok(fade.options.duration >= 1000);
+  for (const stroke of [initial, name, underline]) {
+    assert.equal(stroke.keyframes[0].strokeDashoffset, 140);
+    assert.equal(stroke.keyframes.at(-1).strokeDashoffset, 0);
+  }
+  assert.ok(initial.options.delay < name.options.delay && name.options.delay < underline.options.delay);
+  assert.ok(seal.options.delay > underline.options.delay);
+  f.observers[0].report(...entries);
+  assert.equal(f.animations.length, 5);
+  pause();
+  assert.ok(f.animations.every(animation => animation.canceled));
+  assert.equal(f.root.innerHTML, markup);
+  f.start(revealed);
+  assert.equal(f.observers[1].observed.size, 0);
 });

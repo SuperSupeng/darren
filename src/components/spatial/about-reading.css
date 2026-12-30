@@ -1,258 +1,154 @@
-.about-reading { padding-block: 24px var(--content-section-gap); }
-.about-reading .about-reading-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 24px; width: min(1160px, 88%); margin: 0 auto 58px; }
-.about-reading .about-reading-intro { position: relative; z-index: 2; }
-.about-reading h1 { font: 400 clamp(38px, 4.3vw, 60px)/1.4 var(--font-noto-serif); letter-spacing: -.035em; }
-.about-reading .about-reading-intro p { max-width: 32em; margin-top: 26px; color: var(--space-ink); font-size: 18px; line-height: 1.95; text-wrap: pretty; }
-.about-reading .about-reading-stage { position: relative; min-width: 0; margin-right: -3vw; }
-
-/* Chapters share a left title column and a restrained reading measure. */
-.about-reading .about-reading-body {
+.about-reading { padding-block: 0; }
+.about-reading .about-reading-hero {
+  width: min(1160px, 88%);
+  margin-inline: auto;
+}
+.about-reading .about-reading-intro { min-width: 0; }
+.about-reading .about-caption {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--chapter-blue);
+  font: 500 12px/1.6 var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.spatial-site .about-reading .about-reading-hero h1 {
+  font-size: clamp(26px, 3.68vw, 52px);
+  line-height: 1.36;
+  word-break: keep-all;
+}
+.about-reading .about-reading-intro p,
+.about-reading .about-reading-prose p,
+.about-reading .about-reading-contact p {
+  color: var(--space-ink);
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+.about-reading .about-reading-intro p { margin-top: 1em; }
+.about-reading .about-reading-intro .profile-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 1em;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--space-line);
+  font-size: 14px;
+}
+.about-reading .about-reading-stage { position: relative; min-width: 0; }
+.about-reading .about-reading-body,
+.about-reading .about-reading-contact {
   width: min(var(--content-width), calc(100% - var(--content-gutter) * 2));
   margin-inline: auto;
 }
-
-.about-reading .about-reading-chapter {
+.about-reading .about-reading-chapter,
+.about-reading .about-reading-contact {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr);
-  column-gap: clamp(48px, 7vw, 100px);
-  padding-block: clamp(48px, 6vw, 80px);
-  scroll-margin-top: 100px;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.65fr);
+  gap: 30px clamp(44px, 6vw, 100px);
+  padding-block: clamp(54px, 6vw, 96px);
+  scroll-margin-top: 18px;
 }
-
 .about-reading .about-reading-chapter > header {
   position: sticky;
-  top: 110px;
+  top: 120px;
   align-self: start;
 }
-
-.about-reading .about-reading-body h2 {
-  max-width: 12em;
-  scroll-margin-top: 86px;
-  font: 400 clamp(32px, 3.7vw, 48px)/1.4 var(--font-noto-serif);
-  letter-spacing: -.025em;
+.about-reading :is(.about-reading-body, .about-reading-contact) h2 {
+  font: 450 clamp(28px, 3.15vw, 46px)/1.42 var(--font-noto-serif);
+  letter-spacing: -.035em;
+  scroll-margin-top: 36px;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-
-@media (min-width: 761px) {
-  .about-reading .about-reading-making h2:lang(zh) {
-    max-width: 6em;
-    font-size: min(3.7vw,48px);
-    text-wrap: wrap;
-  }
+.about-reading .about-reading-prose { min-width: 0; max-width: 42rem; }
+.about-reading .about-reading-prose h3 {
+  margin: 2.2em 0 .8em;
+  font: 500 clamp(24px, 2.2vw, 32px)/1.45 var(--font-noto-serif);
+  letter-spacing: -.03em;
 }
-.about-reading .about-reading-prose {
-  min-width: 0;
-  max-width: 736px;
+.about-reading :is(.about-reading-prose,.about-reading-contact) p + p { margin-top: 1em; }
+.about-reading .about-reading-prose .about-reading-lead {
+  font: 450 clamp(20px,1.7vw,25px)/1.8 var(--font-noto-serif);
 }
-
-.about-reading .about-reading-body p {
-  color: var(--space-ink);
-  font-size: 17px;
-  line-height: 1.95;
-  text-wrap: pretty;
-}
-
-.about-reading .about-reading-body p + p {
-  margin-top: 24px;
-}
-
-.about-reading .about-reading-prose p a {
-  color: var(--space-accent);
+.about-reading .about-reading-prose p a,
+.about-reading .about-reading-link {
+  color: var(--chapter-blue);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: .28em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 }
-
-.about-reading .about-reading-prose p a:hover {
-  color: var(--space-ink);
+.about-reading .about-reading-prose a:hover,
+.about-reading .about-reading-link:hover { color: var(--space-accent); text-decoration-color: currentColor; }
+.about-reading .about-reading-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 28px;
+  margin-top: 18px;
 }
-
 .about-reading .about-reading-link {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  margin-top: 24px;
-  color: var(--space-ink);
   font-size: 16px;
-  line-height: 1.8;
-  text-decoration: underline;
-  text-decoration-color: var(--space-line);
-  text-underline-offset: 6px;
+  line-height: 1.7;
 }
-
-.about-reading .about-reading-link:hover {
-  color: var(--space-accent);
-  text-decoration-color: var(--space-accent);
-}
-
-.about-reading .about-reading-link > span {
-  flex-shrink: 0;
-  color: var(--space-accent);
-}
-
-.about-reading .about-reading-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 30px;
-}
-
-.about-reading .about-reading-photo {
-  align-self: start;
-  margin: 8px 0 0;
-  padding: 12px;
-  background: var(--space-surface);
-  transform: rotate(-2deg);
-  box-shadow: 0 8px 20px -14px var(--space-shadow);
-}
-
-.about-reading .about-reading-photo > div {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  background: var(--space-inset);
-}
-
-.about-reading .about-reading-photo figcaption {
-  margin: 14px 4px 4px;
-  color: var(--space-muted);
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.about-reading .about-reading-contact {
-  margin-top: 24px;
-  padding: clamp(32px, 5vw, 60px);
-  border-top: 0;
-  background: var(--space-inset);
-}
-
-.about-reading .about-reading-contact > header {
-  position: static;
-}
-
-.about-reading .about-reading-contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  margin-top: 30px;
-}
-
-.about-reading .about-reading-contact-actions > a {
-  min-height: 48px;
-  padding: 12px 22px;
-  color: var(--space-paper);
-  background: var(--space-ink);
-  border: 1px solid var(--space-ink);
-  border-radius: 2px;
-  box-shadow: none;
-  font-size: 16px;
-}
-
-.about-reading .about-reading-contact-actions > a:hover {
-  background: var(--space-accent);
-  border-color: var(--space-accent);
-}
-
-.about-reading .about-reading-contact-actions > button {
-  color: var(--space-ink);
-  border-color: var(--space-line);
-  min-height: 44px;
-  font-size: 16px;
-}
-
-.about-reading .about-reading-contact-actions > input {
-  color: var(--space-ink);
-  border-color: var(--space-line);
-}
-
-/* A personal essay alternates an opening, a pull quote, and a photo spread. */
-.about-reading .about-reading-engineering {
-  border-top: 4px solid var(--space-accent);
-}
-
-.about-reading .about-reading-body .about-reading-lead {
-  font: 400 clamp(20px, 1.9vw, 24px)/1.85 var(--font-noto-serif);
-}
-
-.about-reading .about-reading-community,
-.about-reading .about-reading-making {
-  margin-top: 24px;
-  padding: clamp(32px, 5vw, 60px);
-}
-
-.about-reading .about-reading-community {
-  background: color-mix(in srgb, var(--space-surface) 90%, var(--space-accent));
-}
-
-.about-reading .about-reading-community > header,
-.about-reading .about-reading-making > header,
-.about-reading .about-reading-life > header {
-  position: static;
-}
-
+.about-reading .about-reading-prose > .about-reading-link { margin-top: 18px; }
+.about-reading .about-reading-link > span { flex-shrink: 0; }
 .about-reading .about-reading-reflection {
-  margin-top: 36px;
-  padding-top: 30px;
-  border-top: 1px solid var(--space-line);
-  color: var(--space-accent);
-  font: 400 clamp(24px, 2.7vw, 34px)/1.65 var(--font-noto-serif);
+  margin-block: clamp(28px, 3vw, 42px);
+  padding: 1em 0 .2em;
+  border-top: 1px solid var(--chapter-orange);
+  font: 450 clamp(22px, 2.1vw, 31px)/1.65 var(--font-noto-serif);
   letter-spacing: -.02em;
   text-wrap: pretty;
 }
-
-/* Both columns inherit the page's day/night palette, including the linked prose. */
-.about-reading .about-reading-making :is(h2, .about-reading-prose > p) {
-  color: var(--space-ink);
+.about-reading .about-reading-reflection span { display: block; }
+.about-reading .about-reading-reflection span + span { margin-top: .5em; }
+.about-reading .about-reading-photo {
+  float: right;
+  width: min(43%, 285px);
+  margin: .8em 4px 1.5em 2em;
+  padding: 10px;
+  background: var(--space-surface);
+  rotate: 2deg;
+  box-shadow: 0 8px 20px -14px var(--space-shadow);
 }
-.about-reading .about-reading-making :is(.about-reading-prose p a, .about-reading-link, .about-reading-link > span) {
-  color: var(--chapter-blue);
-  text-decoration-color: currentColor;
+.about-reading .about-reading-photo > div { position: relative; aspect-ratio: 4/5; overflow: hidden; }
+.about-reading .about-reading-photo figcaption { margin: 14px 4px 4px; color: var(--space-muted); font-size: 14px; line-height: 1.65; }
+.about-reading .about-reading-contact > div { max-width: 40rem; }
+.about-reading .about-reading-contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.about-reading .about-reading-contact-actions > a {
+  min-height: 46px; padding: 12px 22px; color: var(--space-paper);
+  background: var(--space-ink); border-radius: 30px; font-size: 16px;
 }
-
-.about-reading .about-reading-life {
-  row-gap: 52px;
-  padding-top: var(--content-section-gap);
+.about-reading .about-reading-contact-actions > a:hover { background: var(--space-accent); }
+.about-reading .about-reading-contact-actions :is(button,input) {
+  color: var(--space-ink); border-color: var(--space-line); min-height: 44px; font-size: 16px;
 }
-
-.about-reading .about-reading-life-intro { grid-column: 2; }
-.about-reading .about-reading-life .about-reading-photo { grid-column: 1; }
-.about-reading .about-reading-life-notes { grid-column: 2; }
-
-@media (max-width: 850px) {
-  .about-reading .about-reading-hero { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 22px; }
-  .about-reading .about-reading-intro { max-width: 740px; }
-  .about-reading .about-reading-intro p { max-width: none; }
-  .about-reading .about-reading-stage { margin-inline: -5vw; }
-}
-
-@media (max-width: 760px) {
-  .about-reading .about-reading-chapter { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-block: 44px; }
-  .about-reading .about-reading-chapter > header { position: static; }
-  .about-reading .about-reading-body h2 { max-width: 24em; font-size: 34px; }
-  .about-reading .about-reading-body p + p { margin-top: 22px; }
-  .about-reading .about-reading-photo { width: calc(100% - 12px); margin: 8px 6px; transform: rotate(-1deg); }
+@media (max-width: 1000px) {
+  .about-reading .about-reading-intro .profile-roles { grid-template-columns: auto; }
+  .about-reading .about-reading-photo {
+    float: none; margin: 28px auto; width: min(98%, 360px); rotate: -1deg;
+  }
   .about-reading .about-reading-photo > div { aspect-ratio: 4/3; }
-  .about-reading .about-reading-community,
-  .about-reading .about-reading-making { padding: 34px 26px; }
-  .about-reading .about-reading-life-intro,
-  .about-reading .about-reading-life .about-reading-photo,
-  .about-reading .about-reading-life-notes { grid-column: 1; }
-  .about-reading .about-reading-contact { margin-top: 8px; padding: 32px 24px; }
 }
-
-@media (max-width: 600px) {
-  .about-reading { padding-top: 30px; }
-  .about-reading h1 { font-size: clamp(33px, 8vw, 44px); }
-  .about-reading .about-reading-intro p { margin-top: 22px; font-size: 17px; }
+@media (max-width: 760px) {
+  .spatial-site .about-reading .about-reading-hero h1 { font-size: clamp(22px, 6.8vw, 38px); }
+  .spatial-site .about-reading .about-reading-hero h1:lang(en) { font-size: clamp(31px, 8.7vw, 46px); }
+  .about-reading .about-reading-chapter, .about-reading .about-reading-contact {
+    grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 44px;
+  }
+  .about-reading .about-reading-chapter > header { position: static; }
+  .about-reading .about-reading-chapter .about-caption {
+    margin-top: -44px; margin-left: 60px; margin-bottom: 22px;
+    font-size: 11px; letter-spacing: .08em;
+  }
+  .about-reading .about-reading-link { font-size: 15px; }
 }
-
-/* A personal introduction uses a portrait; the optional studio lives on Home. */
-.about-reading .about-reading-hero { grid-template-columns: minmax(0,1fr) 240px; gap: 64px; padding-block: 32px; margin-bottom: 16px; }
-.about-reading .about-reading-stage { margin: 0; align-self: start; }
-@media(max-width:760px) {
- .about-reading .about-reading-hero { grid-template-columns: 1fr; gap: 24px; padding-top: 12px; }
- .about-reading .about-reading-stage { order: -1; }
- .about-reading .about-reading-intro p { font-size: 16px; margin-top: 20px; }
+@media (max-height: 500px) {
+  .about-reading .about-reading-chapter > header { position: static; }
 }

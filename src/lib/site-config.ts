@@ -54,7 +54,7 @@ export function getPersonOccupations(locale: string) {
 
 export function getAboutRoles(locale: string) {
   return locale === 'zh'
-    ? [...personTitles.zh, '《重新组织》主持人']
+    ? [...personTitles.zh, '《重新组织 Re:Organize》播客主理人']
     : [...personTitles.en, 'Host of Re:Organize'];
 }
 
