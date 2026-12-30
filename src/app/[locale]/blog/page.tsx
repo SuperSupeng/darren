@@ -28,10 +28,24 @@ export async function generateMetadata({ params }: PageProps) {
   });
 }
 
+function JournalStar() {
+  return (
+    <svg className="journal-star" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20">
+      <path
+        d="M10 1v18M1 10h18M3.64 3.64l12.72 12.72M3.64 16.36L16.36 3.64"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function ArticleMeta({ entry, locale, featured }: { entry: JournalEntry; locale: Locale; featured?: boolean }) {
   return (
     <div className="by">
-      {featured && <i aria-hidden="true">✳</i>}
+      {featured && <JournalStar />}
       {journalTopics[entry.topic][locale]}
       <span>
         {entry.readingTime} {locale === 'zh' ? '分钟阅读' : 'min read'}
@@ -56,7 +70,9 @@ function Featured({ entries, locale }: { entries: JournalEntry[]; locale: Locale
               <Link href={'/blog/' + lead.slug}>
                 {zh && lead.title.includes('，') ? (
                   <>
-                    {lead.title.slice(0, lead.title.indexOf('，') + 1)}
+                    {lead.title.slice(0, lead.title.indexOf('，') + 1).split(/(AI 员工)/).map((part, index) =>
+                      part === 'AI 员工' ? <span className="keep-together" key={index}>{part}</span> : part,
+                    )}
                     <br />
                     {lead.title.slice(lead.title.indexOf('，') + 1)}
                   </>
@@ -193,9 +209,20 @@ export default async function BlogPage({ params }: PageProps) {
                 </p>
               </div>
               <nav aria-label={zh ? '页内导航' : 'On this page'} className="sectionnav">
-                <a href="#featured">{zh ? '精选文章' : 'Selected writing'}</a>
-                <a href="#podcast">{zh ? '播客《重新组织》' : 'Re:Organize'}</a>
-                <a href="#notes-index">{zh ? '全部文章' : 'All articles'} ↓</a>
+                <a href="#featured">
+                  {zh ? '精选文章' : <span>Selected<span className="nav-detail"> writing</span></span>}
+                </a>
+                <JournalStar />
+                <a href="#podcast">
+                  <span>
+                    {zh ? '播客' : 'Podcast'}
+                    <span className="nav-detail">{zh ? '《重新组织》' : ' · Re:Organize'}</span>
+                  </span>
+                </a>
+                <JournalStar />
+                <a href="#notes-index">
+                  <span>{zh ? '全部文章' : 'All articles'}<span className="nav-detail" aria-hidden="true"> ↓</span></span>
+                </a>
               </nav>
             </div>
             <Featured entries={entries} locale={locale} />

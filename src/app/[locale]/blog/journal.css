@@ -72,7 +72,6 @@
   width: min(88%, 1190px);
   margin-inline: auto;
 }
-.journal .sectionnav,
 .journal .topline,
 .journal .by,
 .journal .actions,
@@ -110,16 +109,34 @@
   text-wrap: balance;
 }
 .journal .sectionnav {
-  align-self: flex-end;
-  gap: 24px;
-  font-size: 14px;
-  white-space: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 0.3em;
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+  font-size: 15px;
 }
 .journal .sectionnav a {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 47px;
   padding: 5px 0;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.journal .sectionnav a:hover {
+  background: var(--pale);
 }
 .journal .sectionnav a:first-child {
   color: var(--red);
+}
+.journal .journal-star {
+  width: 0.8em;
+  height: 0.8em;
+  align-self: center;
+  color: var(--red);
+  pointer-events: none;
 }
 .journal .lead {
   display: grid;
@@ -143,10 +160,9 @@
   content: '·';
   margin-right: 11px;
 }
-.journal .by i {
-  font-style: normal;
-  font-size: 26px;
-  line-height: 1;
+.journal .by .journal-star {
+  width: 1.3em;
+  height: 1.3em;
 }
 .journal .lead h2 {
   margin: 17px 0;
@@ -154,6 +170,9 @@
   font-weight: 600;
   line-height: 1.39;
   letter-spacing: -0.022em;
+}
+.journal .lead .keep-together {
+  white-space: nowrap;
 }
 .journal .lead p,
 .journal .sub p,
@@ -693,9 +712,6 @@
   .journal .wrap {
     width: 90%;
   }
-  .journal .sectionnav {
-    gap: 15px;
-  }
   .journal .topline {
     flex-wrap: wrap;
     gap: 15px;
@@ -783,9 +799,6 @@
     padding: 26px 0 14px;
     gap: 14px;
   }
-  .journal .sectionnav {
-    gap: 24px;
-  }
   .journal .tagline {
     font-size: 15px;
   }
@@ -870,7 +883,7 @@
     padding: 23px 0 20px;
   }
   .journal .lead h2 {
-    font-size: clamp(23px, 7.1vw, 34px);
+    font-size: clamp(20px, 6.5vw, 34px);
     line-height: 1.48;
     letter-spacing: -0.035em;
   }
@@ -924,9 +937,8 @@
   .journal .pod-copy h2 {
     font-size: clamp(30px, 8.5vw, 37px);
   }
-  .journal .sectionnav {
-    font-size: 13px;
-    gap: 22px;
+  .journal .sectionnav .nav-detail {
+    display: none;
   }
   .journal .pod-copy .btn {
     font-size: 14px;
@@ -1051,7 +1063,6 @@
   line-break: strict;
 }
 .journal .topline,
-.journal .sectionnav,
 .journal .by {
   flex-wrap: wrap;
 }
@@ -1084,9 +1095,6 @@
   .journal .lead:lang(en) h2 {
     font-size: clamp(29px, 7.2vw, 44px);
   }
-  .journal .sectionnav {
-    gap: 4px 18px;
-  }
 }
 @media (max-width: 560px) {
   .journal .series {
@@ -1104,9 +1112,6 @@
   }
   .journal h1:lang(en) {
     font-size: clamp(26px, 8vw, 38px);
-  }
-  .journal .sectionnav:lang(en) {
-    gap: 5px 13px;
   }
 }
 
@@ -1131,11 +1136,6 @@
 .journal .journal-imprint span:last-child {text-align:left;font:500 13px var(--sans)}
 .journal .topline h1 {font-size:clamp(45px,5vw,78px);line-height:1.24;justify-content:center}
 .journal .topline .tagline {margin:8px 0 17px}
-.journal .topline .sectionnav {border-block:1px solid var(--ink);border-bottom:3px double var(--ink);display:flex;
- justify-content:space-evenly;gap:0;padding:0;align-items:stretch;font-size:15px}
-.journal .sectionnav a {display:grid;place-items:center;flex:1;min-height:47px;position:relative}
-.journal .sectionnav a+a::before {content:'✳';position:absolute;left:-.5em;color:var(--red)}
-.journal .sectionnav a:hover {background:var(--pale)}
 .journal .lead {padding-block:36px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%}
 .journal .lead .artlink {grid-area:1/1;position:relative;isolation:isolate}
 .journal .lead .artlink::before {content:'';position:absolute;z-index:-1;inset:8% 1% 1% 9%;border:1px solid var(--red);border-radius:50%;rotate:14deg;opacity:.55}
@@ -1143,9 +1143,7 @@
 @media(max-width:760px){
  .journal .lead {grid-template-columns:minmax(0,1fr);gap:18px;padding-block:24px}
  .journal .lead .artlink {width:min(80%,330px);margin:auto}
- .journal .topline .sectionnav {font-size:13px}
- .journal .sectionnav a {flex:auto}
+ .journal .sectionnav {font-size:13px}
  .journal .topline .tagline {font-size:14px}
  .journal .topline h1 {font-size:clamp(34px,8.8vw,47px)}
- .journal .topline .sectionnav:lang(en) {white-space:normal}
 }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
@@ -14,6 +15,11 @@ const { blogStructuredData } = require('../src/lib/seo.ts');
 const { getSiteContent } = require('../src/lib/siteContent.ts');
 const { seriesSlugs } = require('../src/lib/series.ts');
 const Journal = require('../src/app/[locale]/blog/page.tsx').default;
+
+test('journal dividers do not depend on a platform emoji font', () => {
+  const css = readFileSync(new URL('../src/app/[locale]/blog/journal.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /✳|\\2733/i);
+});
 
 for (const locale of ['zh', 'en']) {
   const posts = getAllPosts(locale);
@@ -47,6 +53,14 @@ for (const locale of ['zh', 'en']) {
     );
     const doc = new JSDOM(html).window.document;
     assert.equal(doc.querySelector('h1').textContent.trim(), locale === 'zh' ? '文章与播客' : 'Writing & podcast');
+    const nav = doc.querySelector('.sectionnav');
+    assert.deepEqual([...nav.querySelectorAll('a')].map(a => a.hash), ['#featured', '#podcast', '#notes-index']);
+    assert.equal(nav.querySelectorAll(':scope > svg[aria-hidden="true"]').length, 2);
+    assert.ok(doc.querySelector('.lead .by svg[aria-hidden="true"]'));
+    assert.doesNotMatch(doc.querySelector('.journal').textContent, /✳/);
+    const title = doc.querySelector('.lead h2 a');
+    assert.equal(title.textContent, entries.find(entry => entry.slug === featureSlugs.lead).title);
+    if (locale === 'zh') assert.equal(title.querySelector('.keep-together')?.textContent, 'AI 员工');
     const path = '/' + locale + '/blog/';
     assert.deepEqual(
       Array.from(doc.querySelectorAll('#notes-index h4 a'), (a) => a.href),
