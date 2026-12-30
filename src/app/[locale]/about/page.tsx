@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import AboutParagraph from '@/components/AboutParagraph';
+import OrganizationIntro from '@/components/OrganizationIntro';
+import '@/styles/organization-card.css';
 import ProfileRoles from '@/components/ProfileRoles';
 import ContactActions from '@/components/ContactActions';
 import JsonLd from '@/components/JsonLd';
@@ -64,7 +66,8 @@ export default async function AboutPage({ params }: Props) {
         <div className="about-reading-intro">
           <span className="about-caption" lang="en">About me</span>
           <h1>{copy.title}</h1>
-          <Paragraphs lines={copy.intro} />
+          <OrganizationIntro text={copy.intro[0]} locale={locale} />
+          <Paragraphs lines={copy.intro.slice(1)} />
           <ProfileRoles roles={getAboutRoles(locale)} />
         </div>
         <div className="about-reading-stage">

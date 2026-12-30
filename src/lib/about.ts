@@ -20,8 +20,8 @@ const aboutCopy = {
     ],
     communityTitle: '从一个学习者，到社区的组织者',
     community: [
-      '2019 年，因为想学习 AI，我加入了 Datawhale。',
-      '最初，我和许多刚接触人工智能的同学一样，跟着社区的课程学习，遇到问题就向大家请教。后来开始担任助教、参与活动组织，逐渐参与到社区的建设与治理中。',
+      '2019 年，我加入了 Datawhale，一个专注于人工智能与数据科学的开源社区。',
+      '最初，我和许多刚接触人工智能的同学一样，跟着社区的课程学习，遇到问题就向大家请教。后来，我也成了助教，开始参与社区的建设与治理。',
       '在这个过程中，有一件事一直让我很感兴趣。',
     ],
     communityReflection: '一个原本来这里学习的人，为什么会在学习结束之后，愿意继续留下来，帮助更多的人？',
@@ -38,7 +38,8 @@ const aboutCopy = {
     worldTitle: '更广阔的世界',
     world: [
       '随着参与越来越多的国际交流，我开始关注不同国家和地区的技术社区、创业生态与商业环境。',
-      '我和 Monica 共同创办了 AGI Villa，希望通过一个 Venture Studio，汇聚来自不同领域的创业者、开发者和产业伙伴，共同探索新的产品与商业机会。',
+      '我和 Monica 共同创办了 AGI Villa，一家由社区驱动的 AI 原生 Venture Studio。',
+      '我们相信，社区本身也可以成为创业的起点。来自不同领域的人在这里相识，交流彼此的发现，一起探索新的产品与商业机会，甚至共同创办一家公司。',
       '我也成为了 n8n Ambassador，参与全球开源社区的交流与建设。',
       '在与世界各地创业者交流的过程中，我越来越感受到，不同地区在技术、产业、市场和人才方面各有所长。很多有价值的创新机会，恰恰存在于这些差异之中。',
       '我希望自己能够长期参与其中，促成更多跨地域、跨行业的合作。',
@@ -141,8 +142,8 @@ const aboutCopy = {
     ],
     communityTitle: 'From learner to community organizer',
     community: [
-      'I joined Datawhale in 2019 because I wanted to learn about AI.',
-      'Like many newcomers, I followed the community’s courses and asked for help when I got stuck. Over time I became a teaching assistant, helped organize events, and took part in decisions about how the community should grow and be governed.',
+      'In 2019, I joined Datawhale, an open-source community for AI and data science.',
+      'Like many people new to AI, I worked through the community’s courses and asked for help when I got stuck. Later, I became a teaching assistant and helped shape how the community grew and made decisions.',
       'One question has stayed with me ever since.',
     ],
     communityReflection: 'What makes someone who came here to learn stay on after the course ends to help the next person?',
@@ -159,7 +160,8 @@ const aboutCopy = {
     worldTitle: 'A wider world',
     world: [
       'As I spent more time with people from other countries, I became curious about how their technology communities grew and what it took to start and run a business there.',
-      'Monica and I co-founded AGI Villa, a venture studio where founders, developers, and industry partners from different fields explore new products and businesses together.',
+      'Monica and I co-founded AGI Villa, a community-driven, AI-native venture studio.',
+      'We believe a community can be the starting point for a company. People from different fields meet, share what they’re discovering, and explore ideas for new products and businesses. Some may even become co-founders.',
       'I also became an n8n Ambassador and got involved in the wider international open-source community.',
       'Talking with founders around the world has made me appreciate what each region brings, from technical expertise and manufacturing experience to local markets and talent. Some of the most promising ideas come from seeing how those strengths might fit together.',
       'I hope to keep helping people build partnerships across industries and borders for years to come.',

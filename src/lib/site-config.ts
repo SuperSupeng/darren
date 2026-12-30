@@ -7,6 +7,7 @@ export const personDisplayName = 'Darren Su / 苏鹏';
 export const n8nAmbassadorProfileUrl = 'https://n8n.notion.site/Darren-Su-3d55b6e0c94f8004bd61c80f16eecd46';
 export const substackUrl = 'https://darrensu101.substack.com';
 export const agiVillaUrl = 'https://agivilla.com';
+export const datawhaleUrl = 'https://www.datawhale.cn';
 export const githubProfileUrl = 'https://github.com/SuperSupeng';
 export const linkedinProfileUrl = 'https://www.linkedin.com/in/darrenzenshipai';
 export const xProfileUrl = 'https://x.com/zenshipai';

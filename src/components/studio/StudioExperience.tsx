@@ -1,6 +1,8 @@
 'use client';
 
 import { CloudBank, PortraitArt } from './PaperArt';
+import OrganizationIntro from '@/components/OrganizationIntro';
+import '@/styles/organization-card.css';
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { getStudioDestination, getStudioLocation } from '@/lib/studio-location';
@@ -78,7 +80,8 @@ export default function StudioExperience({ locale, intro, greeting, tagline, chi
         <p className="studio-chapter">01 &nbsp; / &nbsp; About Me</p>
         <h2 id="intro-title">{greeting}</h2>
         <div className="studio-introduction">
-          {intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          <OrganizationIntro text={intro[0]} locale={locale} />
+          {intro.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <div className="studio-bio-actions">
           <Link className="studio-about-link" href={hrefFor('/about')}>{zh ? '更多关于我' : 'More about me'} <span aria-hidden="true">↗</span></Link>
