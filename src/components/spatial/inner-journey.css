@@ -45,8 +45,8 @@
 }
 .spatial-site .collection-page .collection-hero-text .collection-hero-lead { margin-top: 18px; font-size: clamp(17px,1.6vw,22px); line-height: 1.65; }
 .spatial-site .collection-page .collection-hero-text .collection-description { font-size: 16px; max-width: 34em; }
-.spatial-site :is(.collection-hero-actions,.consulting-index,.collection-series-row) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.spatial-site :is(.collection-hero-actions,.consulting-index,.collection-series-row,.collaboration-reading-index) a,
+.spatial-site :is(.collection-hero-actions,.collection-series-row) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.spatial-site :is(.collection-hero-actions,.collection-series-row,.collaboration-reading-index) a,
 .spatial-site .collection-podcast .collection-text-link {
   display: inline-flex; justify-content: center; align-items: center; gap: .65em;
   min-height: 44px; padding: 9px 19px; border: 1px solid var(--space-line); border-radius: 50px;
@@ -55,10 +55,10 @@
 }
 .spatial-site .collection-podcast .collection-text-link,
 .spatial-site .work-directory .collection-hero-actions a:first-child,
-.spatial-site :is(.collection-hero-actions,.consulting-index,.collection-series-row,.collaboration-reading-index) a:hover {
+.spatial-site :is(.collection-hero-actions,.collection-series-row,.collaboration-reading-index) a:hover {
   color: var(--space-paper); background: var(--space-ink);
 }
-.spatial-site :is(.collection-hero-actions,.consulting-index,.collection-series-row,.collaboration-reading-index) a:hover,
+.spatial-site :is(.collection-hero-actions,.collection-series-row,.collaboration-reading-index) a:hover,
 .spatial-site .collection-podcast .collection-text-link:hover { translate: 0 -3px; }
 .spatial-site .collection-hero-text .collection-series-row { margin-top: 10px; gap: 4px 22px; }
 .spatial-site .collection-hero-text .collection-series-row a { padding: 6px 0; background: none; color: var(--chapter-blue); border: 0; }
@@ -161,32 +161,20 @@
 .spatial-site .about-reading .about-reading-stage { width:90%; margin:auto; align-self:center; }
 .spatial-site .about-reading .studio-portrait { position:relative; width:100%; }
 .spatial-site .about-reading .studio-portrait > svg:last-child { position:absolute; }
-.spatial-site .about-reading .about-reading-body,.collaboration-reading-directions,.consulting-directions { counter-reset:section; }
-.spatial-site :is(.about-reading-chapter,.collaboration-reading-direction,.consulting-direction) { counter-increment:section; }
+.spatial-site .about-reading .about-reading-body,.collaboration-reading-directions { counter-reset:section; }
+.spatial-site :is(.about-reading-chapter,.collaboration-reading-direction) { counter-increment:section; }
 .spatial-site .about-reading .about-reading-chapter { border-block-start:1px dashed var(--space-line); background:none; padding-inline:0; }
 .spatial-site .about-reading .about-reading-chapter > header::before,
-.spatial-site .collaboration-reading-heading::before,
-.spatial-site .consulting-direction::before {
+.spatial-site .collaboration-reading-heading::before {
   content:counter(section,decimal-leading-zero); display:grid; place-items:center; width:58px; height:50px;
   margin-bottom:20px; font:italic 27px/1 var(--font-display,serif); color:var(--chapter-blue);
   border-radius:65% 35% 52% 48% / 58% 42% 58% 42%; background:var(--chapter-sky); rotate:-10deg;
 }
-.spatial-site .about-reading .about-reading-chapter:nth-child(even) > header::before,
-.spatial-site .consulting-direction:nth-child(2)::before { background:var(--chapter-sun); color:var(--space-ink); rotate:8deg; }
+.spatial-site .about-reading .about-reading-chapter:nth-child(even) > header::before { background:var(--chapter-sun); color:var(--space-ink); rotate:8deg; }
 .spatial-site .about-reading .about-reading-photo,
 .spatial-site .about-reading .about-reading-photo > div { border-radius: 52% 48% 18px 18px / 36% 38% 18px 18px; }
 .spatial-site .about-reading .about-reading-reflection { border-color:var(--chapter-orange); color:var(--chapter-blue); }
-.spatial-site .consulting-reading .consulting-reading-intro h1 { font-size:clamp(36px,4.4vw,60px); }
-.spatial-site .consulting-reading .consulting-reading-intro:lang(en) h1 { font-size:clamp(32px,3.65vw,48px); }
-.spatial-site .consulting-reading .consulting-eyebrow { color:var(--chapter-blue); font-size:15px; }
-.spatial-site .consulting-reading .consulting-directions { margin-top:32px; }
-.spatial-site .consulting-primary { padding:40px 5%; background:var(--chapter-soft); border-radius:28px 90px 28px 28px; border:0; }
-.spatial-site .consulting-primary::before { background:var(--space-surface); }
-.spatial-site .consulting-direction .consulting-question { color:var(--chapter-blue); font-family:var(--font-noto-serif); }
-.spatial-site .consulting-direction:target h2, .spatial-site .collaboration-reading-direction:target h2 { text-decoration:underline var(--chapter-orange) 3px; text-underline-offset:7px; }
-.spatial-site .consulting-approach ol { list-style:none; counter-reset:steps; }
-.spatial-site .consulting-approach li { counter-increment: steps; }
-.spatial-site .consulting-approach li::before { content:counter(steps,decimal-leading-zero); color:var(--chapter-orange); font:italic 36px/1.7 var(--font-display,serif); }
+.spatial-site .collaboration-reading-direction:target h2 { text-decoration:underline var(--chapter-orange) 3px; text-underline-offset:7px; }
 .spatial-site .collaboration-reading .collaboration-reading-index { display:flex; flex-wrap:wrap; gap:12px; border:0; margin-top:12px; }
 .spatial-site .collaboration-reading .collaboration-reading-index a { padding:10px 18px; min-height:44px; }
 .spatial-site .collaboration-reading .collaboration-reading-index a > span { color:inherit; }
@@ -264,16 +252,14 @@
   .spatial-site .collection-page.collection-notes .series-text-entry .collection-note-body :is(h2,h3) { font-size:23px; }
   .spatial-site .collection-page .collection-hero-text h1, .spatial-site .about-reading-hero h1,
   .spatial-site .series-heading h1, .spatial-site .collaboration-reading-intro h1 { font-size:clamp(36px,9.5vw,48px); }
-  .spatial-site :is(.collection-hero-actions,.consulting-index,.collaboration-reading-index) { gap:6px; }
-  .spatial-site :is(.collection-hero-actions,.consulting-index,.collaboration-reading .collaboration-reading-index) a { padding:9px 12px; font-size:14px; gap:5px; }
+  .spatial-site :is(.collection-hero-actions,.collaboration-reading-index) { gap:6px; }
+  .spatial-site :is(.collection-hero-actions,.collaboration-reading .collaboration-reading-index) a { padding:9px 12px; font-size:14px; gap:5px; }
   .spatial-site .collection-hero-text .collection-series-row { gap:0 16px; }
   .spatial-site .about-reading .about-reading-stage { width:min(55vw,250px); order:-1; margin-block:14px; }
   .spatial-site .about-reading .about-reading-chapter { padding:34px 0; }
-  .spatial-site .about-reading .about-reading-chapter > header::before, .spatial-site .consulting-direction::before, .spatial-site .collaboration-reading-heading::before {
+  .spatial-site .about-reading .about-reading-chapter > header::before, .spatial-site .collaboration-reading-heading::before {
     font-size:20px; width:45px; height:38px; margin-bottom:12px;
   }
-  .spatial-site .consulting-reading .consulting-reading-intro > p:not(.consulting-eyebrow) { font-size:17px; }
-  .spatial-site .consulting-primary { border-radius:28px 50px 28px 28px; padding:28px 22px; }
   .spatial-site .collaboration-reading-detail { margin:18px 0 0; padding-inline:0; }
   .spatial-site .work-directory-cases, .spatial-site .work-directory-products { display:grid; grid-template-columns:1fr; gap:28px; }
   .spatial-site .work-directory-case, .spatial-site .work-directory-product { display:block; }

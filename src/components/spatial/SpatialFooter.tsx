@@ -54,7 +54,7 @@ export default function SpatialFooter() {
       <div className="spatial-footer-intro"><h2><Link href="/about">Darren Su</Link></h2></div>
       <nav className="spatial-footer-map" aria-label={zh ? '网站导航' : 'Site navigation'}>{footerLinks.map(link => <Link key={link.href} href={`${link.href}${lighting === 'evening' ? '?light=evening' : ''}`}>{zh ? link.zh : link.en}</Link>)}<Link href={`/privacy${lighting === 'evening' ? '?light=evening' : ''}`}>{zh ? 'YouTube 应用隐私说明（英文）' : 'YouTube app privacy'}</Link></nav>
       <div className="spatial-footer-contact">
-        {pathname === '/about' || pathname === '/collaborate'
+        {['/about', '/collaborate', '/consulting'].includes(pathname)
           ? <a href="#main-content">{zh ? '回到顶部' : 'Back to top'} ↑</a>
           : <ContactActions locale={locale} context="studio-footer" />}
       </div>

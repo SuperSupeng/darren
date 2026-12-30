@@ -1,79 +1,153 @@
-// Shared by consulting, the homepage, and the machine-readable site overview.
-export const consultingCopy = {
-  zh: {
-    home: {
-      label: '个人咨询', heading: '我能帮你判断什么',
-      body: '我主要做 AI 原生组织转型咨询，和你一起梳理引入 AI 后的工作与管理问题。我也提供产品市场策略（GTM）咨询，尤其是出海初期的选择。',
-      link: '了解咨询内容',
-    },
-    page: {
-      title: '咨询', headline: '团队用上 AI 后，\n工作该怎么安排？',
-      opening: '我以个人名义提供付费咨询，和团队一起梳理哪些任务可以交给 AI、哪些决定需要人来做。也可以聊聊产品出海时怎样选市场、找客户。',
-      audienceLabel: '适合谁', outcomeLabel: '你会得到什么', boundaryLabel: '服务范围', focusLabel: '主要咨询方向',
-      relatedLink: '我管理 31 个 Agent 时遇到过什么',
-      approachTitle: '咨询怎么开展',
-      steps: [
-        { title: '拿一件做过的事来看', body: '讲讲最近一次是怎么做的。谁提出需求，谁接手，中间在哪一步等得最久？' },
-        { title: '找出需要人判断的地方', body: '把可以直接执行的步骤和需要做决定的步骤分开，看看现有的信息够不够，谁应该做最后的确认。' },
-        { title: '确定先试哪件事', body: '先改一个环节。约定下一次要记录什么，比如等待时间、返工次数，或客户给出的反馈。' },
-      ],
-      contactTitle: '从一封邮件开始',
-      contact: '简单介绍你的团队、已经做过的尝试，以及最想解决的问题。我们先确认我是否能帮上忙，再商定咨询内容、形式和费用。',
-      otherTitle: '讲座、工作坊与走访交流',
-      otherBody: '我也接受分享邀请，组织 AI 工作坊，陪海外团队走访中国的 AI 公司与社区。',
-      otherLink: '了解讲座与交流',
-    },
-    directions: [
-      { id: 'ai-organization', tag: 'AI 原生组织', navLabel: '组织与工作', title: 'AI 原生组织转型',
-        question: '哪些事交给 AI，哪些决定由人做，结果由谁负责？',
-        audience: '正在引入 AI 的传统企业，以及想从一开始就设计好人和智能助手如何协作的新团队。',
-        outcome: '从一项具体工作入手，明确人和 AI 怎么分工、信息怎么传递、结果由谁检查，再选出值得先试的一处调整。',
-        boundary: '我提供流程诊断和改进建议，不卖工具。系统开发和实施需另行安排。' },
-      { id: 'gtm', tag: 'GTM', navLabel: '市场与出海', title: '把产品推向市场',
-        question: '先卖给谁，去哪个市场，怎样找到第一批客户？',
-        audience: '产品还在探索市场，或者准备出海，需要先确定目标市场和客户的团队。',
-        outcome: '确定先进入哪个市场、服务哪一类客户，再明确怎么介绍产品、通过什么渠道接触他们，以及第一步怎么验证。',
-        boundary: '咨询范围是早期市场判断与进入策略，不包含完整的海外运营和落地执行。' },
-    ],
-    contactPointer: { link: '看看咨询内容', after: '，也欢迎来信聊聊你遇到的问题。' },
-  },
-  en: {
-    home: {
-      label: 'Independent consulting', heading: 'Where I can help',
-      body: 'My main focus is how teams organize and manage work with AI. I also advise on go-to-market strategy (GTM), particularly the early choices involved in entering overseas markets.',
-      link: 'Explore consulting',
-    },
-    page: {
-      title: 'Consulting', headline: 'AI is joining your team.\nHow should work change?',
-      opening: 'I offer paid, independent consulting on how teams divide and manage work as they introduce AI. I also advise on go-to-market strategy (GTM), especially the choice of markets and customers when expanding overseas.',
-      audienceLabel: 'Who it is for', outcomeLabel: 'What we work out', boundaryLabel: 'Scope', focusLabel: 'Primary focus',
-      relatedLink: 'What I learned from managing 31 agents',
-      approachTitle: 'How we work together',
-      steps: [
-        { title: 'Talk through your situation', body: 'What are you trying to do? What have you tried, and where are you getting stuck? That is where we start.' },
-        { title: 'Examine the options', body: 'Break down the problem, compare possible approaches, and consider what each would require before choosing priorities.' },
-        { title: 'Choose something to try', body: 'Agree on what is worth testing, how to start, and how to judge whether it helps. Be clear about the questions we cannot yet answer.' },
-      ],
-      contactTitle: 'Start with an email',
-      contact: 'Tell me about your team, what you have tried, and the problem you want to solve. We can see whether I can help, then agree on the scope, format, and fee.',
-      otherTitle: 'Talks, workshops, and visits',
-      otherBody: 'I also speak at events, run AI workshops, and accompany overseas teams on visits to AI companies and communities in China.',
-      otherLink: 'Explore talks and exchanges',
-    },
-    directions: [
-      { id: 'ai-organization', tag: 'AI-native organizations', navLabel: 'Teams & work', title: 'Organizing work with AI',
-        question: 'What can AI take on, which decisions stay with people, and who is responsible for the results?',
-        audience: 'Established companies introducing AI, and new teams deciding how people and agents will work together from the start.',
-        outcome: 'Start with a specific piece of work. Decide how people and AI share tasks, how information moves, and who checks the results, then choose one change worth trying first.',
-        boundary: 'I review your workflow and recommend changes. I don’t sell tools. Development and rollout are separate.' },
-      { id: 'gtm', tag: 'GTM', navLabel: 'Go to market', title: 'Taking a product to market',
-        question: 'Who should you sell to first, in which market, and how will you reach them?',
-        audience: 'Product teams still exploring their market or preparing to expand overseas, who need to choose their first customers and markets.',
-        outcome: 'Choose an initial market and customer group, work out how to explain the product and reach those customers, and decide what to test first.',
-        boundary: 'The scope is early market decisions and entry strategy. It does not include running a full overseas launch or ongoing operations.' },
-    ],
-    contactPointer: { link: 'Explore consulting', after: ', or email me about a problem you are working on.' },
-  },
-} as const;
+// Only these two services have public rates. Training is a minimum daily rate.
+export const consultingFees = { individual: 1999, training: 20000 } as const;
+const session = consultingFees.individual.toLocaleString('en-US');
+const day = consultingFees.training.toLocaleString('en-US');
 
 export const consultingPracticeId = 'agent-speaking';
+
+export const consultingCopy = {
+  zh: {
+    page: {
+      title: '咨询与顾问',
+      description: '苏鹏（Darren Su）提供 AI 与组织创新、AI 产业应用与业务创新、产品与商业化咨询。了解个人专题咨询、企业内训、企业创新工作坊及长期顾问的合作方式与费用。',
+      opening: '我为企业经营者、创业者及其团队提供咨询与顾问服务。',
+      intro: '结合自己在软件研发、人工智能、开源社区及创业方面的实践经验，帮助企业探索 AI 时代的组织方式与商业机会，并通过实际行动验证这些机会的价值。',
+      book: '预约咨询',
+      fees: '合作方式与费用',
+      focus: '咨询方向',
+      formats: '合作方式',
+      contactTitle: '开始一次交流',
+      invitation: '如果你正在思考企业未来的发展，或是有一个希望深入讨论的问题，欢迎给我写信。',
+      contact: '简单介绍一下你和你的企业、目前遇到的问题，以及希望通过这次合作获得什么。',
+      reply: '我会在了解情况后，与你共同确定合适的合作方式。',
+      together: '如果你正在寻找一位能够共同参与新产品或新业务孵化的伙伴，也欢迎进一步了解我的创业与业务合作方向。',
+      ventures: '了解创业与业务合作',
+    },
+    directions: [
+      {
+        id: 'ai-organization', title: 'AI 与组织创新',
+        question: '哪些事交给 AI，哪些决定由人做，结果由谁负责？',
+        body: '探讨 AI 对企业组织结构、人才体系与管理方式的影响，重新设计业务流程，探索人与 AI Agent 共同协作的工作方式。',
+      },
+      {
+        id: 'ai-applications', title: 'AI 产业应用与业务创新',
+        body: '结合企业的行业特点、业务需求与已有资源，发现具有商业价值的 AI 应用场景，评估投入与收益，探索新的产品与业务机会。',
+      },
+      {
+        id: 'gtm', title: '产品与商业化',
+        body: '围绕产品定位、客户需求、商业模式及市场进入策略，帮助创业团队与企业开展早期市场验证与全球化探索。',
+      },
+    ],
+    formats: [
+      {
+        id: 'individual', title: '专题咨询',
+        body: '围绕一个具体的业务、产品或管理问题展开深入讨论，分析不同选择的利弊，明确下一步值得采取的行动。',
+        price: `¥${session} / 60 分钟`,
+        note: '线上一对一咨询，企业专项咨询另行商议。',
+        action: '预约咨询',
+      },
+      {
+        id: 'training', title: '企业内训',
+        body: '结合企业所在行业及团队需求，围绕 AI 技术发展、产业实践、组织创新与未来工作方式等主题，提供定制化培训。',
+        price: `¥${day} / 天起`, action: '邀请内训',
+      },
+      {
+        id: 'innovation', title: '企业创新工作坊',
+        body: '深入企业实际业务，与管理层及业务团队共同发现 AI 应用与业务创新机会，形成具体的项目验证方案与行动计划。',
+        price: '按项目报价', action: '了解工作坊',
+      },
+      {
+        id: 'advisory', title: '长期顾问',
+        body: '持续参与企业在 AI 应用、组织创新及新业务探索过程中的重要讨论，通过定期交流、专题研讨与阶段性复盘，提供专业判断与决策建议。',
+        price: '按季度或年度合作', action: '讨论顾问合作',
+      },
+    ],
+    workshop: {
+      title: '企业创新工作坊',
+      question: '未来一年，企业有哪些值得投入的 AI 与业务创新机会？',
+      intro: '我们将围绕这个问题，从企业自身的业务、客户、技术与产业积累出发，共同寻找答案。',
+      process: '工作坊如何开展',
+      steps: [
+        { title: '前期调研', body: '了解企业的业务与发展目标，访谈管理层及关键业务负责人。' },
+        { title: '现场工作坊', body: '通过 1–2 天的集中研讨，从业务效率、组织创新与业务增长三个维度，发现并评估潜在机会。' },
+        { title: '方案设计', body: '确定优先探索的方向，明确验证方式、资源投入与预期成果。' },
+        { title: '跟踪复盘', body: '30 天后进行一次复盘，根据实际进展与反馈，调整后续行动。' },
+      ],
+      results: '你将获得',
+      deliverables: ['企业 AI 应用与业务创新机会地图', '重点机会评估与优先级建议', '核心项目验证方案', '90 天行动计划'],
+      action: '讨论企业创新工作坊',
+    },
+  },
+  en: {
+    page: {
+      title: 'Consulting & Advisory',
+      description: 'Darren Su advises founders and companies on AI, organizational design and bringing products to market. Explore fees and options for consultations, training, innovation workshops and ongoing advice.',
+      opening: 'I advise business owners, founders and their teams.',
+      intro: 'Drawing on my experience in software engineering, AI, open source and entrepreneurship, I help companies rethink how they work and test new business ideas as AI changes what’s possible.',
+      book: 'Request a consultation',
+      fees: 'Options and fees',
+      focus: 'Areas of expertise',
+      formats: 'Ways to work together',
+      contactTitle: 'Get in touch',
+      invitation: 'If you’re thinking about the future of your business or have a specific question you’d like to explore, I’d love to hear from you.',
+      contact: 'Tell me a little about yourself and your company, the problem you’re facing and what you’d like to achieve.',
+      reply: 'Once I understand your situation, we can decide how best to work together.',
+      together: 'Looking for a partner to build a new product or venture with you? I’m also open to getting involved in the early stages of a business.',
+      ventures: 'Explore venture partnerships',
+    },
+    directions: [
+      {
+        id: 'ai-organization', title: 'AI and organizational design',
+        question: 'What can AI take on, which decisions stay with people, and who is responsible for the results?',
+        body: 'Explore how AI changes the way you structure teams, develop talent and manage work. Redesign workflows so people and AI agents can work together.',
+      },
+      {
+        id: 'ai-applications', title: 'AI in business and industry',
+        body: 'Look at your industry, business needs and resources to find practical uses for AI. Weigh the costs and benefits, and explore opportunities for new products and services.',
+      },
+      {
+        id: 'gtm', title: 'Product and go-to-market strategy',
+        body: 'Identify what customers need, position your product and test your business model. Decide how to reach your first customers or enter a new market abroad.',
+      },
+    ],
+    formats: [
+      {
+        id: 'individual', title: 'One-on-one consultation',
+        body: 'We’ll explore a specific business, product or management question, weigh the trade-offs and decide what to do next.',
+        price: `CNY ${session} / 60 minutes`,
+        note: 'For individuals meeting online. Corporate consultations are quoted separately.',
+        action: 'Request a consultation',
+      },
+      {
+        id: 'training', title: 'In-house training',
+        body: 'I tailor sessions to your industry and team, covering advances in AI, examples from the field, organizational change and the future of work.',
+        price: `From CNY ${day} / day`, action: 'Request training',
+      },
+      {
+        id: 'innovation', title: 'Innovation workshop',
+        body: 'I work with leaders and frontline teams to find opportunities for AI and new business ideas, then design a pilot and an action plan.',
+        price: 'Quoted per project', action: 'Explore the workshop',
+      },
+      {
+        id: 'advisory', title: 'Ongoing advisory',
+        body: 'Through regular conversations, focused working sessions and progress reviews, I help you make decisions about adopting AI, changing how your teams work and developing new ventures.',
+        price: 'Quarterly or annual', action: 'Discuss advisory work',
+      },
+    ],
+    workshop: {
+      title: 'AI & Business Innovation Workshop',
+      question: 'Where should your company invest in AI and new business opportunities over the next year?',
+      intro: 'We’ll start with your business, customers, technology and industry expertise to work out which opportunities are worth pursuing.',
+      process: 'How the workshop works',
+      steps: [
+        { title: 'Research and interviews', body: 'I interview senior leaders and key business owners to understand your operations and goals.' },
+        { title: 'On-site workshop', body: 'Over one or two days, we identify and assess ways to improve efficiency, rethink how teams work and grow the business.' },
+        { title: 'Pilot design', body: 'We choose what to test first, how to test it, which resources to commit and what results to look for.' },
+        { title: 'Follow-up review', body: 'After 30 days, we review progress and adjust the next steps based on what the team has learned.' },
+      ],
+      results: 'What you’ll take away',
+      deliverables: ['A map of opportunities for AI and business innovation', 'An assessment of the most promising ideas and recommended priorities', 'A pilot plan for the priority project', 'A 90-day action plan'],
+      action: 'Discuss a workshop',
+    },
+  },
+} as const;

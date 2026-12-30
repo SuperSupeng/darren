@@ -131,9 +131,16 @@ export function GET() {
     '',
     ...cases,
     '',
-    '## Consulting / 个人咨询',
+    '## Consulting & Advisory / 咨询与顾问',
     '',
-    ...locales.flatMap(locale => consultingCopy[locale].directions.map(item => `- [${item.title}](${siteUrl}/${locale}/consulting): ${item.outcome} ${item.boundary}`)),
+    ...locales.flatMap(locale => {
+      const copy = consultingCopy[locale];
+      return [
+        `- [${copy.page.title}](${siteUrl}/${locale}/consulting) · ${copy.directions.map(d => d.title).join(' / ')}`,
+        ...copy.formats.map(f => `  - ${f.title} · ${f.price}${'note' in f ? ' · ' + f.note : ''}`),
+        `  - ${copy.workshop.title} · ${copy.workshop.deliverables.join(' / ')}`,
+      ];
+    }),
     '',
     '## Talks and exchanges / 讲座与交流',
     '',

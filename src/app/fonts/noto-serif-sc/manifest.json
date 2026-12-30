@@ -1856,8 +1856,8 @@
     },
     "cjk": {
       "file": "noto-serif-sc-cjk.woff2",
-      "bytes": 491368,
-      "sha256": "8367729dcb07846df1685ef453d152ef4cd1235ca088b0bd906a916d5abac0bc",
+      "bytes": 492132,
+      "sha256": "16ce3620acd65176add9532b845d6f342cb424b2c25d69cc0f0025fa1f777a75",
       "coverage": [
         [
           12289,
@@ -3422,6 +3422,10 @@
         [
           24322,
           24323
+        ],
+        [
+          24330,
+          24330
         ],
         [
           24335,
@@ -6982,5 +6986,5 @@
       ]
     }
   },
-  "cssSha256": "691aee4fab4fa0fc42c1bc7a43d40b708c6822d180af5df622711d122c12eb34"
+  "cssSha256": "daf12b90376f1aa9372f8eb7a2bb1e1963c376b58751277eddf8d04ddf7647ed"
 }

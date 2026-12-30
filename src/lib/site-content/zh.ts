@@ -292,10 +292,6 @@ export const chineseContent: LocalizedContent = {
         "数字组织设计",
       ],
       professionalServiceName: "Darren Su 个人咨询",
-      serviceTypes: [
-        "AI 原生组织转型",
-        "产品进入市场（GTM）",
-      ],
     },
     services: {
       listName: "Darren Su 讲座与交流",

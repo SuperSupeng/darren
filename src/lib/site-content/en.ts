@@ -303,10 +303,6 @@ export const englishContent = {
         "Digital Organization Design",
       ],
       professionalServiceName: "Independent consulting with Darren Su",
-      serviceTypes: [
-        "AI-native organization transformation",
-        "Go-to-market strategy (GTM)",
-      ],
     },
     services: {
       listName: "Darren Su Talks & Exchanges",

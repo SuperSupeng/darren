@@ -1,3 +1,4 @@
+import { consultingCopy, consultingFees } from './consulting-copy';
 import { getAboutCopy } from './about';
 import { getCollaborationCopy } from './collaboration-copy';
 import type { Metadata } from 'next';
@@ -377,9 +378,42 @@ export function homeStructuredData(locale: string) {
         name: site.seo.home.professionalServiceName,
         url: absoluteLocalizedUrl(locale, '/consulting'),
         areaServed,
-        serviceType: site.seo.home.serviceTypes,
+        serviceType: consultingCopy[locale === 'zh' ? 'zh' : 'en'].directions.map(item => item.title),
         provider: { '@id': `${siteUrl}/#person` },
       },
+    ],
+  };
+}
+
+export function consultingStructuredData(locale: string) {
+  const copy = consultingCopy[locale === 'zh' ? 'zh' : 'en'];
+  const url = absoluteLocalizedUrl(locale, '/consulting');
+  const serviceId = url + '#service';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personNode(locale),
+      {
+        '@type': 'WebPage', '@id': url + '#webpage', url,
+        name: copy.page.title, description: copy.page.description,
+        inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+        isPartOf: { '@id': siteUrl + '/#website' },
+        mainEntity: { '@id': serviceId },
+      },
+      {
+        '@type': 'Service', '@id': serviceId, name: copy.page.title, url,
+        provider: { '@id': siteUrl + '/#person' },
+        serviceType: copy.directions.map(item => item.title),
+        offers: copy.formats.map(item => ({
+          '@type': 'Offer', name: item.title, url: url + '#' + item.id,
+          description: [item.body, item.price, 'note' in item && item.note].filter(Boolean).join(' · '),
+          ...(item.id === 'individual' ? { price: consultingFees.individual, priceCurrency: 'CNY' } : {}),
+          ...(item.id === 'training' ? { priceSpecification: {
+            '@type': 'UnitPriceSpecification', minPrice: consultingFees.training, priceCurrency: 'CNY', unitCode: 'DAY',
+          } } : {}),
+        })),
+      },
+      breadcrumbNode(locale, '/consulting', copy.page.title),
     ],
   };
 }

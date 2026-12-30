@@ -1,122 +1,135 @@
-import { ChapterArt } from '@/components/spatial/ChapterArt';
 import { notFound } from 'next/navigation';
 import ContactActions from '@/components/ContactActions';
 import JsonLd from '@/components/JsonLd';
+import { ChapterArt } from '@/components/spatial/ChapterArt';
 import { Link } from '@/i18n/navigation';
+import { isLocale } from '@/i18n/config';
 import { consultingCopy, consultingPracticeId } from '@/lib/consulting-copy';
 import { getConsultingInquiry } from '@/lib/contact';
-import { getWorkById } from '@/lib/portfolio';
-import { absoluteLocalizedUrl, createPageMetadata, siteUrl } from '@/lib/seo';
+import { consultingStructuredData, createPageMetadata } from '@/lib/seo';
+import { collaborateHref, contactEmail } from '@/lib/site-config';
+import { FocusArt, WorkshopMap } from './ConsultingArt';
 import '@/components/spatial/interiors.css';
 import '@/components/spatial/consulting-reading.css';
 
-function copyFor(locale: string) {
-  return locale === 'zh' ? consultingCopy.zh : consultingCopy.en;
-}
+type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const copy = copyFor(locale).page;
+  if (!isLocale(locale)) notFound();
+  const copy = consultingCopy[locale];
   return createPageMetadata({
-    locale,
-    path: '/consulting',
-    title: copy.title,
-    description: copy.opening,
-    keywords: [copyFor(locale).home.label, ...copyFor(locale).directions.map(item => item.title), 'GTM', 'Darren Su'],
+    locale, path: '/consulting', title: copy.page.title, description: copy.page.description,
+    keywords: [...copy.directions.map(d => d.title), ...copy.formats.map(f => f.title), 'Darren Su'],
   });
 }
 
-export default async function ConsultingPage({ params }: { params: Promise<{ locale: string }> }) {
+function Inquiry({ locale, topic, label, primary = false }: {
+  locale: string; topic?: string; label: string; primary?: boolean;
+}) {
+  return <a className={primary ? 'advice-button' : 'advice-link'} href={getConsultingInquiry(locale, topic).href}>
+    {label}<span aria-hidden="true">↗</span>
+  </a>;
+}
+
+export default async function ConsultingPage({ params }: Props) {
   const { locale } = await params;
-  if (locale !== 'zh' && locale !== 'en') notFound();
-
-  const copy = copyFor(locale);
+  if (!isLocale(locale)) notFound();
+  const zh = locale === 'zh';
+  const { page, directions, formats, workshop } = consultingCopy[locale];
   const inquiry = getConsultingInquiry(locale);
-  const practice = getWorkById(locale, consultingPracticeId);
-  if (!practice) {
-    throw new Error(`Missing 31-agents work page: ${locale}/work/${consultingPracticeId}`);
-  }
+  return <>
+    <JsonLd data={consultingStructuredData(locale)} />
+    <main id="main-content" tabIndex={-1} className="interior-page consulting-reading">
+      <header className="consulting-reading-intro">
+        {zh && <span className="advice-caption" lang="en">Consulting &amp; Advisory</span>}
+        <h1>{page.title}</h1>
+        <p>{page.opening}</p>
+        <p>{page.intro}</p>
+        <div className="advice-actions">
+          <Inquiry locale={locale} label={page.book} primary />
+          <a className="advice-link" href="#formats">{page.fees}<span aria-hidden="true">↓</span></a>
+        </div>
+        <ChapterArt kind="consulting" />
+      </header>
 
-  const pageUrl = absoluteLocalizedUrl(locale, '/consulting');
+      <section className="advice-topics" aria-labelledby="topics-title">
+        {zh && <span className="advice-caption" lang="en">Areas of expertise</span>}
+        <h2 id="topics-title">{page.focus}</h2>
+        <div className="advice-fields">
+          {directions.map(item => <article key={item.id} id={item.id} className="consulting-direction">
+            <FocusArt kind={item.id} />
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            {item.id === 'ai-organization' && <Link href={'/work/' + consultingPracticeId} className="advice-link">
+              {zh ? '31 个 AI Agent 的实践' : 'My experiment with 31 AI agents'}<span aria-hidden="true">→</span>
+            </Link>}
+          </article>)}
+        </div>
+      </section>
 
-  return (
-    <>
-      <JsonLd data={{
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'WebPage',
-            '@id': `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: copy.page.title,
-            description: copy.page.opening,
-            inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
-            isPartOf: { '@id': `${siteUrl}/#website` },
-          },
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: locale === 'zh' ? '首页' : 'Home',
-                item: absoluteLocalizedUrl(locale),
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: copy.page.title,
-                item: pageUrl,
-              },
-            ],
-          },
-        ],
-      }} />
-      <main id="main-content" tabIndex={-1} className="interior-page consulting-reading">
-        <article className="consulting-reading-wrap">
-          <header className="consulting-reading-intro">
-            <p className="consulting-eyebrow">{copy.home.label}</p>
-            <h1>{copy.page.headline}</h1>
-            <p>{copy.page.opening}</p>
-            <div className="consulting-intro-actions">
-              <ContactActions locale={locale} context="consulting-intro" emailSubject={inquiry.emailSubject} emailBody={inquiry.emailBody} />
-              <p>{locale === 'zh' ? '先来信介绍情况，确认适合合作后，再商定形式与费用。' : 'Email me about your situation. We’ll discuss the scope and fee once we know there is a fit.'}</p>
+      <section id="formats" className="advice-formats" aria-labelledby="formats-title">
+        {zh && <span className="advice-caption" lang="en">Ways to work together</span>}
+        <h2 id="formats-title">{page.formats}</h2>
+        <ol>
+          {formats.map((item, index) => <li key={item.id} id={item.id}>
+            <h3><span aria-hidden="true">0{index + 1}</span>{item.title}</h3>
+            <div>
+              <p>{item.body}</p>
+              {'note' in item && <p className="advice-note">{item.note}</p>}
             </div>
-            <nav className="consulting-index" aria-label={locale === 'zh' ? '咨询方向' : 'Consulting topics'}>
-              {copy.directions.map(item => <a href={`#${item.id}`} key={item.id}>{item.navLabel} <span aria-hidden="true">↓</span></a>)}
-            </nav>
-            <ChapterArt kind="consulting" />
-          </header>
-          <div className="consulting-directions">
-            {copy.directions.map((item, index) => <section key={item.id} id={item.id} className={`consulting-direction${index === 0 ? ' consulting-primary' : ''}`} aria-labelledby={`${item.id}-title`}>
-              <p className="consulting-eyebrow">{index === 0 ? copy.page.focusLabel : item.tag}</p>
-              <h2 id={`${item.id}-title`}>{item.title}</h2>
-              <p className="consulting-question">{item.question}</p>
-              <dl>
-                <div><dt>{copy.page.audienceLabel}</dt><dd>{item.audience}</dd></div>
-                <div><dt>{copy.page.outcomeLabel}</dt><dd>{item.outcome}</dd></div>
-              </dl>
-              <p className="consulting-scope"><span>{copy.page.boundaryLabel}：</span>{item.boundary}</p>
-              <a className="consulting-topic-contact" href={getConsultingInquiry(locale, item.title).href}>{locale === 'zh' ? '就这个问题联系我' : 'Email me about this'} <span aria-hidden="true">→</span></a>
-              {index === 0 && <Link className="consulting-reading-link" href="/studio#agents" prefetch={false}>{locale === 'zh' ? '先试一次人机分工，带走一份任务说明' : 'Try the exercise and take away a task brief'} <span aria-hidden="true">↗</span></Link>}
-              {index === 0 ? <Link className="consulting-reading-link" href={`/work/${practice.id}`}>{copy.page.relatedLink} <span aria-hidden="true">↗</span></Link> : null}
-            </section>)}
+            <div className="advice-rate">
+              <strong>{item.price}</strong>
+              {item.id === 'innovation'
+                ? <a href="#workshop" className="advice-link">{item.action}<span aria-hidden="true">↓</span></a>
+                : <Inquiry locale={locale} topic={item.title} label={item.action} />}
+            </div>
+          </li>)}
+        </ol>
+      </section>
+
+      <section id="workshop" className="advice-workshop" aria-labelledby="workshop-title">
+        <header>
+          {zh && <span className="advice-caption" lang="en">AI &amp; Business Innovation Workshop</span>}
+          <h2 id="workshop-title">{workshop.title}</h2>
+          <p className="workshop-question">{workshop.question}</p>
+          <p>{workshop.intro}</p>
+          <WorkshopMap />
+        </header>
+        <div className="workshop-plan">
+          <h3 id="consulting-approach-title">{workshop.process}</h3>
+          <ol>
+            {workshop.steps.map((step, i) => <li className="workshop-step" key={step.title}>
+              <span aria-hidden="true">0{i+1}</span>
+              <h4>{step.title}</h4><p>{step.body}</p>
+            </li>)}
+          </ol>
+          <div className="workshop-outcome">
+            <h3>{workshop.results}</h3>
+            <ul>{workshop.deliverables.map(text => <li key={text}>{text}</li>)}</ul>
+            <Inquiry locale={locale} topic={workshop.title} label={workshop.action} primary />
           </div>
-          <section className="consulting-approach" aria-labelledby="consulting-approach-title">
-            <h2 id="consulting-approach-title">{copy.page.approachTitle}</h2>
-            <ol>{copy.page.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
-          </section>
-          <section className="consulting-start" aria-labelledby="consulting-start-title">
-            <h2 id="consulting-start-title">{copy.page.contactTitle}</h2>
-            <p>{copy.page.contact}</p>
-            <ContactActions locale={locale} context="consulting" className="consulting-contact" emailSubject={inquiry.emailSubject} emailBody={inquiry.emailBody} />
-          </section>
-          <aside className="consulting-other">
-            <h2>{copy.page.otherTitle}</h2><p>{copy.page.otherBody}</p>
-            <Link className="consulting-reading-link" href="/services">{copy.page.otherLink} <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
+
+      <section id="contact" className="advice-contact" aria-labelledby="contact-title">
+        <div>
+          {zh && <span className="advice-caption" lang="en">Get in touch</span>}
+          <h2 id="contact-title">{page.contactTitle}</h2>
+          <span className="advice-address">{contactEmail}</span>
+        </div>
+        <div>
+          <p>{page.invitation}</p>
+          <p>{page.contact}</p>
+          <p>{page.reply}</p>
+          <ContactActions locale={locale} context="consulting" className="advice-actions" emailLabel={page.book}
+            emailSubject={inquiry.emailSubject} emailBody={inquiry.emailBody} />
+          <aside>
+            <p>{page.together}</p>
+            <Link className="advice-link" href={collaborateHref + '#ventures'}>{page.ventures}<span aria-hidden="true">→</span></Link>
           </aside>
-        </article>
-      </main>
-    </>
-  );
+        </div>
+      </section>
+    </main>
+  </>;
 }
