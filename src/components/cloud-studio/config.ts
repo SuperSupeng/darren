@@ -6,8 +6,8 @@ export const VIEWS: Record<Zone, { target: Point; offset: Point }> = {
   overview: { target: [0, -.25, -.5], offset: [29, 27, 34] },
   agents: { target: [-.5, .92, -5.4], offset: [3.5, 3.1, 2.25] },
   products: { target: [8.35, 1.08, -2.45], offset: [-.3, 2, 5.45] },
-  library: { target: [-8.75, .65, -.5], offset: [2.95, 8.4, 1.15] },
-  community: { target: [.25, 1.75, -10.25], offset: [.2, 1.8, 6.8] },
+  library: { target: [-8.75, .82, -1.9], offset: [1.3, 3.75, 3.6] },
+  community: { target: [.25, 1.75, -10.25], offset: [.2, .65, 4.9] },
   terrace: { target: [8.85, .7, 8.65], offset: [.55, 2.45, 4.25] },
 };
 

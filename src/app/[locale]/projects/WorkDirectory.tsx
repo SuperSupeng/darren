@@ -207,7 +207,16 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
           </div>
         </div>
         <section id="selected" hidden={index} aria-labelledby="featured-projects">
+          <nav className="print-rack" aria-label={t('跳到精选作品', 'Jump to a highlight')}>
+            {[product, find('aisleping'), festival, rumata, guan].map((item,i) => (
+              <a key={item.id} href={'#'+['events','towns','festival','testing','timber'][i]}>
+                <span><Image src={item.photo ?? item.image} fill alt="" sizes="(max-width:760px) 49vw, 20vw" loading="eager" /></span>
+                <strong><i aria-hidden="true">0{i+1}</i>{i===1?t('三座像素小镇','Pixel towns'):item.name}</strong>
+              </a>
+            ))}
+          </nav>
           <article className="feature" id="work-archive">
+            <span id="events" className="exhibit-anchor"/>
             {cover(
               product,
               'gte',
@@ -290,7 +299,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
             </div>
           </article>
           <div className="duo">
-            <article className="rise">
+            <article className="rise" id="festival">
               {cover(
                 festival,
                 'festival',
@@ -310,7 +319,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
                 </div>
               </div>
             </article>
-            <article className="rise rumata">
+            <article className="rise rumata" id="testing">
               {cover(
                 rumata,
                 'ruma',
@@ -329,7 +338,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
               </div>
             </article>
           </div>
-          <article className="guan rise">
+          <article className="guan rise" id="timber">
             <div className="copy">
               <Meta num={5}>{t('交互作品 · 古建筑', 'Interactive study · Architecture')}</Meta>
               <h2>{guan.name}</h2>

@@ -239,7 +239,7 @@
   .partnership .partner-hero { padding-block: 24px 50px; gap: 0 14px; grid-template-columns: minmax(0,1fr) 35%; }
   .partnership .partner-title h1 { font-size: clamp(30px, 7.7vw, 44px); }
   .partner-title p { grid-column: 1/-1; margin-block: 14px 4px; font-size: clamp(18px,4.95vw,20px); }
-  .partner-title { display: contents; }
+  .partner-title { display: block; }
   .partner-title .partner-label { grid-area: 1/1; align-self: end; }
   .partner-title h1 { grid-area: 2/1; align-self: start; }
   .partner-title h1:lang(en) { grid-area: 1/1/3; align-self: center; }
@@ -258,4 +258,44 @@
 }
 @media (max-height: 520px) {
   .partner-chapter > header { position: static; }
+}
+
+/* A continuous shore connects the two paths into the page. */
+.spatial-site .partnership .partner-hero {
+  display:flex; flex-direction:column; align-items:center; gap:0; text-align:center;
+  padding:clamp(46px,5vw,78px) 0 0;
+}
+.spatial-site .partner-hero::before {
+  border-radius:0; inset-block:0 auto; height:calc(100% - 80px); width:100vw;
+  background:linear-gradient(#d6ecf3,#9cd4f4 58%,transparent 59%);
+}
+.spatial-site[data-lighting=evening] .partner-hero::before {background:linear-gradient(#13263e,#254973 57%,transparent 58%)}
+.spatial-site .partnership .partner-title h1 {font-size:clamp(48px,6.3vw,94px);margin:12px 0}
+.spatial-site .partner-hero .partner-title p {font-size:clamp(19px,1.9vw,29px);line-height:1.5}
+.spatial-site .partner-hero .partner-intro {z-index:1}
+.spatial-site .partner-hero .partner-pathways p {font-size:15px;margin:14px 0 0}
+.spatial-site .partner-hero .partner-pathways nav {justify-content:center;gap:10px}
+.spatial-site .partner-hero .partner-pathways nav a {padding-inline:18px}
+.spatial-site .partner-hero .partner-voyage {position:relative; max-width:none;width:max(100vw,720px);height:auto;margin:-2vw 0 -1px;pointer-events:none}
+.spatial-site .partner-letter {font-size:clamp(17px,1.43vw,20px);line-height:2;text-align:left;max-width:40em;padding:44px 0 60px;text-wrap:pretty}
+.spatial-site .partner-letter p+p {margin-top:.9em}
+.spatial-site .partner-letter p:last-child {font:500 1.26em/1.75 var(--font-noto-serif);color:var(--chapter-blue)}
+.spatial-site .partner-chapter#ventures {border-top:1px solid var(--space-line)}
+.spatial-site .partner-chapter:not(#contact) > header {border-inline-start:2px solid var(--chapter-orange);padding-inline-start:22px}
+.spatial-site .partner-chapter .partner-topic {border-top-style:dashed}
+.spatial-site .partner-chapter .partner-topic:nth-of-type(2) {padding-left:5%;border-left:2px solid var(--chapter-orange)}
+@media(min-width:950px){
+  .spatial-site .partner-chapter#consulting {grid-template-columns:2fr 1fr}
+  .spatial-site .partner-chapter#consulting > header {grid-column:2;grid-row:1}
+  .spatial-site .partner-chapter#consulting > .partner-prose {grid-column:1;grid-row:1}
+}
+@media(max-width:760px){
+  .spatial-site .partner-hero .partner-voyage {margin-top:8px;width:148vw; min-width:465px}
+  .spatial-site .partner-hero .partner-pathways nav a {font-size:14px;padding-inline:13px}
+  .spatial-site .partner-letter {padding-block:26px 42px}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion-paused=false] .bay-mist {animation:partner-flight 12s ease-in-out infinite alternate}
+ [data-motion-paused=false] .partner-hero:has(a[href="#ventures"]:hover) .boat-near,
+ [data-motion-paused=false] .partner-hero:has(a[href="#consulting"]:hover) .boat-far {animation-duration:1.4s}
 }

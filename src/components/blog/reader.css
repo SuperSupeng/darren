@@ -307,3 +307,21 @@ html:has(.reader-viewer[open]) {
     top: 88px;
   }
 }
+
+/* Leave long-form reading on the paper, with a margin mark instead of a banner. */
+.spatial-site .reading-page:not(.privacy-reading) .reading-header::before {display:none}
+.spatial-site .reading-page:not(.privacy-reading) .reading-header {
+  padding:20px 0 32px;margin-bottom:36px;border-bottom:3px double var(--space-line);
+}
+.spatial-site .reading-page .reading-header .interior-tags {gap:6px 20px}
+.spatial-site .reading-page .reading-header .interior-tags span {background:none;padding:0;border:0;color:var(--space-muted);font-size:14px}
+.spatial-site .reading-page .reading-header .interior-tags span::before {content:'#';font:italic 1.22em var(--font-display);color:var(--chapter-orange);margin-right:.22em}
+.spatial-site .reading-page .reading-header .reading-byline {color:var(--space-ink)}
+.spatial-site .reading-page .reading-header::after {content:'';position:absolute;bottom:-9px;left:0;width:58px;height:16px;background:var(--space-paper) url('/images/peng-seal-v1.png') left center/16px auto no-repeat}
+@media(min-width:1080px){
+ .spatial-site .reading-page .reading-sheet .reading-header::after {inset:18px auto auto -65px;width:33px;height:46px;background:var(--chapter-orange);
+   clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);rotate:-6deg}
+}
+@media(max-width:640px){
+ .spatial-site .reading-page .reading-header .interior-tags {gap:4px 13px}
+}

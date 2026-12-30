@@ -1122,3 +1122,30 @@
     font-size: 26px;
   }
 }
+
+/* A centred newspaper nameplate above a separate illustrated lead story. */
+.journal .topline {display:block;text-align:center;position:relative;padding:26px 0 0;border:none}
+.journal .journal-imprint {display:flex;justify-content:center;align-items:center;gap:22px;
+ font:italic 17px var(--font-display);color:var(--red);margin-bottom:7px}
+.journal .journal-imprint span {flex:1;text-align:right}
+.journal .journal-imprint span:last-child {text-align:left;font:500 13px var(--sans)}
+.journal .topline h1 {font-size:clamp(45px,5vw,78px);line-height:1.24;justify-content:center}
+.journal .topline .tagline {margin:8px 0 17px}
+.journal .topline .sectionnav {border-block:1px solid var(--ink);border-bottom:3px double var(--ink);display:flex;
+ justify-content:space-evenly;gap:0;padding:0;align-items:stretch;font-size:15px}
+.journal .sectionnav a {display:grid;place-items:center;flex:1;min-height:47px;position:relative}
+.journal .sectionnav a+a::before {content:'✳';position:absolute;left:-.5em;color:var(--red)}
+.journal .sectionnav a:hover {background:var(--pale)}
+.journal .lead {padding-block:36px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%}
+.journal .lead .artlink {grid-area:1/1;position:relative;isolation:isolate}
+.journal .lead .artlink::before {content:'';position:absolute;z-index:-1;inset:8% 1% 1% 9%;border:1px solid var(--red);border-radius:50%;rotate:14deg;opacity:.55}
+.journal .more .photo {border-radius:50% 50% 6px 6px/42% 42% 6px 6px;overflow:hidden}
+@media(max-width:760px){
+ .journal .lead {grid-template-columns:minmax(0,1fr);gap:18px;padding-block:24px}
+ .journal .lead .artlink {width:min(80%,330px);margin:auto}
+ .journal .topline .sectionnav {font-size:13px}
+ .journal .sectionnav a {flex:auto}
+ .journal .topline .tagline {font-size:14px}
+ .journal .topline h1 {font-size:clamp(34px,8.8vw,47px)}
+ .journal .topline .sectionnav:lang(en) {white-space:normal}
+}

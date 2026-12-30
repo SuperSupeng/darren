@@ -152,3 +152,37 @@
 @media (max-height: 500px) {
   .about-reading .about-reading-chapter > header { position: static; }
 }
+
+/* A portrait frontispiece, followed by chapters and documentary photographs. */
+.spatial-site .about-reading .about-reading-hero {grid-template-columns:minmax(0,.91fr) minmax(0,1.2fr);gap:7%;padding-block:clamp(44px,5vw,92px)}
+.spatial-site .about-reading .about-reading-hero::before {
+  top:0;bottom:0;width:100vw;border-radius:0;background:
+  radial-gradient(ellipse 42% 84% at 7% 48%,var(--chapter-soft) 76%,transparent 76.2%);
+}
+.spatial-site .about-reading .about-reading-stage {grid-area:1/1;width:100%;margin:auto}
+.spatial-site .about-reading .about-reading-stage .studio-portrait {width:92%;margin:0 auto 3%}
+.spatial-site .about-reading .about-reading-intro h1 {font-size:clamp(27px,3vw,46px);text-wrap:balance}
+.spatial-site .about-reading .about-reading-intro .about-caption {font:italic 25px var(--font-display);text-transform:none;color:var(--space-accent);letter-spacing:-.02em}
+.about-route {display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;padding-top:12px}
+.about-route a {display:flex;align-items:center;gap:5px;font:500 15px/1.5 var(--font-noto-serif);min-height:44px;color:var(--space-ink)}
+.about-route a:hover {color:var(--chapter-blue);text-decoration:underline;text-underline-offset:.33em}
+.about-route a i {font:italic 17px var(--font-display);color:var(--chapter-blue)}
+.spatial-site .about-reading .about-reading-chapter {border-top:0;scroll-margin-top:6vh}
+.spatial-site .about-reading .about-reading-chapter:not(:last-child) {position:relative}
+.spatial-site .about-reading .about-reading-chapter:not(:last-child)::after {content:'';position:absolute;left:28px;top:calc(clamp(54px,6vw,96px) + 64px);bottom:0;width:1px;background:linear-gradient(var(--space-line),transparent)}
+.spatial-site .about-reading .about-reading-chapter > header {z-index:1;background:var(--space-paper);padding-bottom:1em}
+.spatial-site .about-reading .about-reading-reflection {position:relative;border:0;padding:1em 7%;background:var(--chapter-soft);border-radius:8% 92% 10% 90% / 90% 13% 87% 10%}
+.spatial-site .about-reading .about-reading-reflection::before {content:'“';position:absolute;left:-.16em;top:-.03em;color:var(--chapter-orange);font:italic 64px var(--font-display)}
+.about-field-photo {margin-bottom:2em;position:relative;rotate:-1.75deg}
+.about-field-photo img {width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:50% 50% 3% 3% / 21% 21% 3% 3%}
+.about-field-photo figcaption {position:absolute;bottom:-.6em;right:5%;padding:.35em 1em;background:#ffe299;color:#172d34;rotate:3deg;font:500 15px/1.7 var(--font-noto-serif)}
+@media(max-width:760px){
+  .spatial-site .about-reading .about-reading-hero {grid-template-columns:1fr;gap:20px;padding-top:18px}
+  .spatial-site .about-reading .about-reading-hero::before {background:radial-gradient(ellipse 88% 345px at 38% -16px,var(--chapter-soft) 90%,transparent 90.3%)}
+  .spatial-site .about-reading .about-reading-stage .studio-portrait {width:min(64%,240px);margin-bottom:0}
+  .spatial-site .about-reading .about-reading-intro h1 {font-size:clamp(21px,6.05vw,36px)}
+  .spatial-site .about-reading .about-reading-intro .about-caption,.spatial-site .about-reading .about-reading-chapter:not(:last-child)::after {display:none}
+  .spatial-site .about-reading .about-reading-chapter > header {padding-bottom:0}
+  .about-route {gap:0 12px}
+  .about-route a,.about-route a i {font-size:14px}
+}

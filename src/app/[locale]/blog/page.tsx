@@ -175,6 +175,13 @@ export default async function BlogPage({ params }: PageProps) {
           <div className="wrap">
             <div className="topline">
               <div>
+                <div className="journal-imprint" aria-hidden="true">
+                  <span>Darren Su</span>
+                  <svg width="58" height="32" viewBox="0 0 58 32" fill="none" stroke="currentColor" strokeWidth="1.65">
+                    <path d="M29 14Q19 5 5 5v21q12-2 24 4 12-6 24-4V5Q39 5 29 14v16M1 9v21h17m39-21v21H40M29 7V0m-4 8-4-6m12 6 4-6"/>
+                  </svg>
+                  <span>{entries.length} {zh?'篇文章':'essays'}</span>
+                </div>
                 <h1>
                   {zh ? '文章与播客' : 'Writing & podcast'}{' '}
                   <Image src="/images/peng-seal-v1.png" width={52} height={52} alt="" />

@@ -9,9 +9,9 @@ export function TeaService(k: Kit) {
   const group = new T.Group(); group.name = 'TeaService';
   const fixed = new T.Group(); group.add(fixed);
   const m = k.palette, rand = random(846);
-  const tray = k.material('#393b32', .76), glaze = k.material('#3d352d', .3);
+  const tray = k.material('#a06d47', .58), glaze = k.material('#ebe0c6', .3);
   glaze.map = k.texture((ctx, size) => {
-    ctx.fillStyle = '#403b31'; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#bddad2'; ctx.fillRect(0, 0, size, size);
     for (let i = 0; i < 850; i++) {
       ctx.fillStyle = i % 2 ? '#aa8c5466' : '#d2b67b66';
       ctx.fillRect(rand() * size, rand() * size, .6 + rand(), 1 + rand() * 7);

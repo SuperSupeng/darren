@@ -42,6 +42,7 @@ export default async function ConsultingPage({ params }: Props) {
     <JsonLd data={consultingStructuredData(locale)} />
     <main id="main-content" tabIndex={-1} className="interior-page consulting-reading">
       <header className="consulting-reading-intro">
+        <div className="advice-opening">
         {zh && <span className="advice-caption" lang="en">Consulting &amp; Advisory</span>}
         <h1>{page.title}</h1>
         <p>{page.opening}</p>
@@ -50,7 +51,14 @@ export default async function ConsultingPage({ params }: Props) {
           <Inquiry locale={locale} label={page.book} primary />
           <a className="advice-link" href="#formats">{page.fees}<span aria-hidden="true">↓</span></a>
         </div>
-        <ChapterArt kind="consulting" />
+        </div>
+        <nav className="advice-menu" aria-label={page.formats}>
+          <ChapterArt kind="consulting" />
+          {formats.map((item,i) => <a href={'#'+item.id} key={item.id}>
+            <i aria-hidden="true">0{i+1}</i><span>{item.title}</span>
+            <small>{item.price}</small><b aria-hidden="true">↓</b>
+          </a>)}
+        </nav>
       </header>
 
       <section className="advice-topics" aria-labelledby="topics-title">

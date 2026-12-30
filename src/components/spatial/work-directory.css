@@ -1319,3 +1319,43 @@ body:has(.folio dialog[open]) {
     max-width: 100%;
   }
 }
+
+/* Five prints open onto five separate exhibits. */
+.folio .print-rack {display:flex;align-items:center;justify-content:center;isolation:isolate;
+  position:relative;padding:clamp(34px,4vw,74px) 0 clamp(60px,8vw,128px);margin:0 0 5vw}
+.folio .print-rack::before {content:'';position:absolute;z-index:-1;inset:-54px -30vw 0;
+  background:linear-gradient(transparent,var(--chapter-sun));clip-path:ellipse(56% 63% at 50% 37%)}
+.folio .print-rack a {display:flex;flex-direction:column;position:relative;background:#fffdf4;color:#192f33;
+  width:20.9%;flex:none;margin:0 -.64%;padding:clamp(7px,.85vw,15px);
+  box-shadow:0 14px 33px -12px #421d104f,0 1px 2px #4a3b321c;rotate:var(--tilt);translate:0 var(--offset);
+  transform-origin:50% 90%;transition:translate .37s,rotate .45s,scale .42s}
+.folio .print-rack a:nth-child(1){--tilt:-12deg;--offset:9%}
+.folio .print-rack a:nth-child(2){--tilt:-6deg;--offset:1%}
+.folio .print-rack a:nth-child(3){--tilt:1deg;--offset:-2%}
+.folio .print-rack a:nth-child(4){--tilt:6deg;--offset:1%}
+.folio .print-rack a:nth-child(5){--tilt:12deg;--offset:9%}
+.folio .print-rack a:is(:focus-visible,:hover) {z-index:1;rotate:0deg;translate:0 -10%;scale:1.1;color:#983d23}
+.folio .print-rack a span {display:block;position:relative;aspect-ratio:5/5.7;overflow:hidden;background:#f5eedf}
+.folio .print-rack img {object-fit:cover}
+.folio .print-rack a:first-child img {object-position:15% 50%}
+.folio .print-rack strong {display:flex;align-items:baseline;gap:8px;padding:.83em 0 .25em;
+  font:530 clamp(14px,1.25vw,18px)/1.45 var(--text);overflow-wrap:anywhere}
+.folio .print-rack i {font:italic 1.05em var(--en);color:#b73a13}
+.folio .feature {position:relative}
+.folio .exhibit-anchor {position:absolute;top:0}
+.folio #selected :is(article,.exhibit-anchor) {scroll-margin-top:7vh}
+.folio .feature .gte .piece {border-radius:50% 50% 12px 12px / 35% 35% 12px 12px}
+.folio .duo .rumata {align-self:end}
+.folio .product-story header {position:relative;isolation:isolate}
+.folio .product-story header::after {content:'';width:clamp(140px,20vw,280px);aspect-ratio:1;position:absolute;right:3%;top:0;z-index:-1;
+ background:repeating-radial-gradient(circle,var(--chapter-orange) 0 1.5px,transparent 2px 11px);opacity:.24;border-radius:50%}
+.folio .product-story .story-layout img {border-radius:8px 80px 8px 8px}
+@media(max-width:760px){
+ .folio .print-rack {justify-content:flex-start;scroll-snap-type:x proximity;overflow-x:auto;overscroll-behavior-inline:contain;
+    margin:0 -7vw 36px;padding:32px 9vw 50px;scroll-padding-inline-start:9vw;scrollbar-width:thin;scrollbar-color:var(--space-line) transparent}
+ .folio .print-rack::before {inset:0;width:250vw;clip-path:none}
+ .folio .print-rack a:nth-child(n) {scroll-snap-align:start;width:max(49vw,170px);margin-right:0;--tilt:-3deg;--offset:0}
+ .folio .print-rack a:nth-child(even) {--tilt:3deg;--offset:4%}
+ .folio .print-rack a:is(:focus-visible,:hover) {translate:0 -2%;scale:1.03}
+}
+@media(prefers-reduced-motion:reduce){.folio .print-rack a {transition:none}}

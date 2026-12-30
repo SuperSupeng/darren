@@ -67,7 +67,6 @@ export default async function CollaboratePage({ params }: Props) {
           <p>{copy.opening}</p>
         </div>
         <div className="partner-intro">
-          <Paragraphs lines={copy.intro} />
           <div className="partner-pathways">
             <p>{copy.lead}</p>
             <nav aria-label={copy.pathways}>
@@ -77,6 +76,9 @@ export default async function CollaboratePage({ params }: Props) {
           </div>
         </div>
         <PaperBoats />
+        <div className="partner-letter">
+          <Paragraphs lines={copy.intro}/>
+        </div>
       </header>
 
       <Chapter id="ventures" title={ventures.title} label={zh ? '01 / Venture Building & Partnerships' : '01 / Venture building'}

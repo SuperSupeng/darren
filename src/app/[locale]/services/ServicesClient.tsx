@@ -57,6 +57,8 @@ export default function ServicesClient({ locale }: { locale: string }) {
     <main id="main-content" tabIndex={-1} className="interior-page interior-services collaboration-reading">
       <div className="collaboration-reading-wrap">
         <header className="collaboration-reading-intro">
+          <div className="stage-billing">
+          <span className="stage-label" lang="en">Darren Su &nbsp; / &nbsp; On stage</span>
           <h1>{copy.title}</h1>
           <p>
             {language === 'zh'
@@ -67,12 +69,13 @@ export default function ServicesClient({ locale }: { locale: string }) {
           <Link className="collaboration-reading-link" href="#invitation">
             {zh ? '邀请我分享或安排走访 ↓' : 'Plan a talk or visit ↓'}
           </Link>
+          </div>
           <figure className="talk-print">
             <Image
               src="/images/work/08.jpg"
               width={780}
               height={520}
-              sizes="(max-width:760px) 85vw, 480px"
+              sizes="(max-width:760px) 100vw, 65vw"
               alt={
                 zh ? '苏鹏与三位嘉宾在台上讨论 AI 创业' : 'Darren Su in conversation with three other panelists'
               }

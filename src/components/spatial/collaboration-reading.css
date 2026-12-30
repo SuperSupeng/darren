@@ -366,3 +366,38 @@
 @media (max-height:715px) and (min-width:761px) {
  .spatial-site .interior-services .collaboration-reading-direction .collaboration-reading-heading { position:static; }
 }
+
+/* Stage lighting, a full bleed photograph and a detachable programme. */
+.spatial-site .collaboration-reading .collaboration-reading-intro {
+  padding:0;display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);align-items:stretch;
+  color:#fff6e7;min-height:clamp(420px,41vw,590px);margin-bottom:0
+}
+.spatial-site .collaboration-reading .collaboration-reading-intro::before {width:100vw;inset-block:0;background:#121b33;border-radius:0}
+.stage-billing {padding:clamp(46px,5vw,82px) 0;align-self:center;z-index:1}
+.stage-label {font:500 12px/1.5 var(--font-geist-sans);text-transform:uppercase;letter-spacing:.17em;color:#ffd19b}
+.stage-label::before {content:'';display:inline-block;border-radius:50%;height:.68em;aspect-ratio:1;background:#ff653d;margin-right:1em;box-shadow:0 0 12px #ff6046}
+.spatial-site .collaboration-reading .stage-billing h1 {font-size:clamp(46px,5.6vw,84px);line-height:1.18;margin:18px 0 26px;color:inherit}
+.stage-billing p {font:400 clamp(16px,1.3vw,19px)/1.84 var(--font-geist-sans);color:#e6ecf6;margin-top:1em}
+.spatial-site .collaboration-reading .stage-billing a {color:#ffce8b;display:inline-block;margin-top:21px;min-height:44px;padding:8px 0;text-decoration:underline;text-underline-offset:7px}
+.spatial-site .collaboration-reading .stage-billing a:hover {color:white}
+.spatial-site .interior-services .talk-print {position:relative;inset:auto;translate:none;rotate:none;max-width:none;
+  margin:0 calc((100% / .57 - 100vw) / 2) 0 -5%;width:auto;min-height:100%;border-radius:0;background:none;box-shadow:none;padding:0}
+.spatial-site .interior-services .talk-print::before {inset:0;width:auto;height:auto;z-index:1;rotate:0deg;pointer-events:none;
+ background:linear-gradient(90deg,#121b33,transparent 34%),linear-gradient(0deg,#121b33bf,transparent 34%)}
+.spatial-site .interior-services .talk-print img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% 50%;border-radius:0}
+.spatial-site .interior-services .talk-print figcaption {position:absolute;bottom:7%;right:9%;color:white;z-index:2;padding:0 0 0 1em;border-left:3px solid #ff985c}
+.spatial-site .collaboration-reading .collaboration-reading-index {display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 auto;width:min(780px,100%);transform:translateY(-18px);
+  border-radius:6px;box-shadow:0 12px 24px #30281e10}
+.spatial-site .collaboration-reading .collaboration-reading-index a {border:0;background:#ffda9f;color:#1c2438;border-radius:0;justify-content:space-between;min-height:78px;
+ padding:14px 8%;font:550 clamp(17px,1.52vw,22px)/1.5 var(--font-noto-serif)}
+.spatial-site .collaboration-reading .collaboration-reading-index a+a {border-left:2px dashed #735a3859}
+.spatial-site .collaboration-reading .collaboration-reading-index a:hover {background:#ffc269;translate:none}
+@media(max-width:760px){
+ .spatial-site .collaboration-reading .collaboration-reading-intro {display:flex;flex-direction:column-reverse}
+ .spatial-site .interior-services .talk-print {width:100vw;margin:0 calc((100% - 100vw) / 2);aspect-ratio:1.72;min-height:0}
+ .spatial-site .interior-services .talk-print::before {background:linear-gradient(0deg,#121b33,transparent 46%)}
+ .spatial-site .interior-services .talk-print figcaption {right:6%;font-size:13px}
+ .stage-billing {padding:12px 0 50px}
+ .spatial-site .collaboration-reading .stage-billing h1 {font-size:39px;margin:10px 0 16px}
+ .spatial-site .collaboration-reading .collaboration-reading-index a {font-size:16px;gap:6px}
+}

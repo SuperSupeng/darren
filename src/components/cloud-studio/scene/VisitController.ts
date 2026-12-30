@@ -98,8 +98,8 @@ export function VisitController(k: Kit, camera: T.PerspectiveCamera, controls: O
     camera.getWorldDirection(direction);
     for (const { id, marker, anchor } of markers) {
       delta.copy(anchor).sub(camera.position); const distance = delta.length(), facing = delta.normalize().dot(direction);
-      const visible = !state.active && !blend && options.visible(anchor);
-      marker.visible = visible && (options.walk() ? distance < 6 && facing > 0 : options.zone() === ACTIVITIES[id].zone);
+      const visible = !state.active && !blend && (options.walk() ? distance < 6 && facing > 0 : options.zone() === ACTIVITIES[id].zone) && options.visible(anchor);
+      marker.visible = visible;
       marker.quaternion.copy(camera.quaternion); marker.scale.setScalar(state.nearby === id ? 1.35 : 1);
       if (options.walk() && visible && distance < 2.7 && facing > .35 && distance < best) { nearest = id; best = distance; }
     }

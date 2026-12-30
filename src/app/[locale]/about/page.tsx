@@ -69,6 +69,12 @@ export default async function AboutPage({ params }: Props) {
         </div>
         <div className="about-reading-stage">
           <figure className="studio-portrait"><PortraitArt eager /></figure>
+          <nav className="about-route" aria-label={locale==='zh'?'阅读章节':'Chapters'}>
+            {['engineering','community','making','life'].map((id,i)=>
+              <a key={id} href={'#'+id}><i aria-hidden="true">0{i+1}</i>
+                {(locale==='zh'?['技术','社区','创业','生活']:['Tech','Community','Startups','Life'])[i]}
+              </a>)}
+          </nav>
         </div>
       </header>
 
@@ -78,6 +84,10 @@ export default async function AboutPage({ params }: Props) {
         </Chapter>
 
         <Chapter id="community" label="Community & organization" title={copy.communityTitle}>
+          <figure className="about-field-photo">
+            <Image src="/images/work/aix-creation-festival.jpg" alt="" width={660} height={428} sizes="(max-width:760px) 88vw, 45vw" />
+            <figcaption>{locale==='zh'?'AI+X 创造节':'AI+X Creation Festival'}</figcaption>
+          </figure>
           <Paragraphs lines={copy.community} lead />
           <blockquote className="about-reading-reflection">{copy.communityReflection}</blockquote>
           <Paragraphs lines={copy.communityStory} />

@@ -192,3 +192,50 @@
 @media (max-height: 690px) {
   .advice-workshop > header { position: relative; top: auto; }
 }
+
+/* A service menu with direct links to terms and booking. */
+.spatial-site .consulting-reading .consulting-reading-intro {
+  display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+  align-items:center;gap:7%;padding:clamp(68px,7vw,116px) 0 clamp(65px,6vw,105px);color:#f8f3df;
+}
+.spatial-site .consulting-reading .consulting-reading-intro::before {
+  width:100vw;top:0;bottom:-12px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 91%,0 100%);
+  background:radial-gradient(circle at 85% 75%,#225572,transparent 55%),radial-gradient(#a2dfee30 .7px,transparent 1px) 0 0/24px 24px,#112e43;
+}
+.spatial-site .advice-opening {isolation:isolate}
+.spatial-site .consulting-reading .advice-opening :is(.advice-caption,.advice-link){color:#ffcd87}
+.spatial-site .consulting-reading .advice-opening h1 {font-size:clamp(42px,5vw,76px);line-height:1.18}
+.spatial-site .consulting-reading .advice-opening p {color:#e7f2f6}
+.spatial-site .consulting-reading .advice-opening .advice-button {background:#ffd073;color:#152d36}
+.spatial-site .consulting-reading .advice-opening .advice-button:hover {background:#fff6e0}
+.spatial-site .consulting-reading .advice-menu {position:relative;isolation:isolate;min-width:0;padding-top:88px}
+.spatial-site .consulting-reading .advice-menu .chapter-art {width:190px;top:-60px;left:auto;right:2%;translate:0;rotate:-6deg;margin:0}
+.spatial-site .advice-menu a {min-height:65px;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;
+  padding:12px 2px;border-top:1px solid #a2dfee68;color:#fffaf1;text-decoration:none}
+.spatial-site .advice-menu a:last-child {border-bottom:1px solid #a2dfee68}
+.spatial-site .advice-menu i {font:italic 19px/1 var(--font-display);color:#f5ca84}
+.spatial-site .advice-menu span {font:500 clamp(18px,1.63vw,24px)/1.32 var(--font-noto-serif)}
+.spatial-site .advice-menu small {font-size:14px;line-height:1.4;text-align:right;color:#d4ecf7}
+.spatial-site .advice-menu b {font-weight:400;color:#ffcd87}
+.spatial-site .advice-menu a:is(:focus-visible,:hover) {color:#fff;background:#ffffff14}
+.spatial-site .consulting-reading .advice-formats li:target {background:var(--chapter-soft);box-shadow:0 0 0 12px var(--chapter-soft);scroll-margin-top:12vh}
+@media(min-width:950px){
+  .spatial-site .advice-fields {position:relative;align-items:start}
+  .spatial-site .advice-fields::before {content:'';position:absolute;inset:10% 15% auto 4%;height:34%;z-index:0;
+    border-top:2px dashed var(--space-line);border-radius:60%;rotate:2deg}
+  .spatial-site .advice-fields .consulting-direction {position:relative}
+  .spatial-site .advice-fields .consulting-direction:nth-child(2){margin-top:50px}
+  .spatial-site .advice-fields .consulting-direction:last-child {margin-top:-24px}
+}
+@media(max-width:840px){
+ .spatial-site .consulting-reading .consulting-reading-intro {display:block;padding:42px 0 64px}
+ .spatial-site .consulting-reading .advice-menu {padding-top:0;margin-top:32px}
+ .spatial-site .consulting-reading .advice-menu .chapter-art {display:none}
+ .spatial-site .consulting-reading .consulting-reading-intro::before {clip-path:polygon(0 0,100% 0,100% 97%,0 100%)}
+ .spatial-site .advice-menu a {min-height:54px;gap:8px}
+ .spatial-site .advice-menu small {font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-motion-paused=false] .advice-menu a {transition:background .24s,padding .3s}
+  [data-motion-paused=false] .advice-menu a:is(:focus-visible,:hover) {padding-inline:10px}
+}

@@ -188,3 +188,46 @@
  .cloud-studio .courtyard-stops button { min-height:38px; padding-inline:12px; font-size:13px; }
 }
 @media (max-height:660px) { .cloud-studio .courtyard-stops { display:none; } }
+
+/* The landscape now fills the viewport, even while the camera is in motion. */
+.cloud-studio[data-night] .cloud-horizon {background:linear-gradient(#96c8d7,#fff1cf 43%,#3b6b69)}
+.cloud-studio[data-night=true] .cloud-horizon {background:linear-gradient(#0c1c3b,#986655,#18323d)}
+.cloud-studio .cloud-horizon::after,.cloud-studio .cloud-caption {display:none}
+.cloud-studio[data-night][data-mode][data-focused][data-activity] .cloud-viewport {inset:0;filter:none;mask-image:none}
+.cloud-studio[data-mode=orbit][data-activity=none] .cloud-vignette {background:linear-gradient(0deg,#051c28cc,transparent 22%),linear-gradient(180deg,#09253242,transparent 14%)}
+.cloud-studio[data-mode=orbit][data-focused=false][data-activity=none] .cloud-vignette {background:linear-gradient(0deg,#051c28ce,transparent 22%),linear-gradient(105deg,#092432b3,transparent 43%)}
+.cloud-studio .cloud-header-actions,.cloud-studio .cloud-settings summary,.cloud-studio .cloud-camera-buttons {background:#0a2736ad;backdrop-filter:none}
+.cloud-studio .cloud-dock {background:#0c2733cf;backdrop-filter:none;border-radius:12px;padding:3px;box-shadow:none}
+.cloud-studio .cloud-dock button {border-radius:8px;min-height:41px}
+.cloud-studio .cloud-footer-row {justify-content:center}
+.cloud-studio .cloud-camera-buttons {position:absolute;right:0;bottom:0}
+.cloud-studio .cloud-help {color:white}
+.cloud-studio .cloud-intro h1 {letter-spacing:.04em;font-weight:450}
+.cloud-studio .cloud-title-dot {font-size:0}
+.cloud-studio .cloud-title-dot::after {content:'山居';font:500 13px/1.2 var(--font-noto-serif);display:inline-block;writing-mode:vertical-rl;padding:5px 2px;background:#c04225;color:white;letter-spacing:.08em;border:1px solid #fff8;outline:2px solid #c04225;margin-left:12px;vertical-align:middle}
+.cloud-studio .cloud-intro-copy {text-shadow:0 1px 6px #001b2a}
+.cloud-studio .courtyard-stops button {background:#102d39c2;backdrop-filter:none;padding-inline:13px}
+.cloud-studio .cloud-loading {left:50%;top:50%;backdrop-filter:none}
+@media(min-width:701px){
+ .cloud-studio .cloud-intro {top:19%; left:5%;width:max-content;max-width:33%}
+ .cloud-studio .cloud-intro h1 {font-size:clamp(48px,4.8vw,84px);margin-bottom:14px}
+ .cloud-studio .cloud-intro-copy {max-width:16em}
+ .cloud-studio .cloud-enter-home {margin-top:16px}
+ .cloud-studio .cloud-settings {right:4.1%}
+}
+@media(max-width:700px) {
+ .cloud-studio[data-mode=orbit][data-focused=false][data-activity=none] .cloud-vignette {background:linear-gradient(180deg,#062638a1,transparent 46%,transparent 66%,#071e2cc4)}
+ .cloud-studio .cloud-footer-row {justify-content:flex-start}
+ .cloud-studio[data-mode=orbit][data-focused=false] .cloud-intro {top:133px;width:90%;left:5%;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+ .cloud-studio .cloud-intro h1, [lang=en] .cloud-studio .cloud-intro h1 {font-size:clamp(23px,6.3vw,32px);margin:0}
+ .cloud-studio .cloud-intro .cloud-intro-copy,.cloud-studio .cloud-intro .cloud-eyebrow {display:none}
+ .cloud-studio .cloud-intro .cloud-enter-home {position:static;margin:0;order:1;min-height:38px}
+ .cloud-studio .cloud-intro .courtyard-stops {order:2;width:100%}
+ .cloud-studio .cloud-title-dot::after {font-size:10px}
+ .cloud-studio .cloud-loading {top:53%}
+ .cloud-studio .cloud-dock {margin-bottom:12px}
+}
+@media(max-height:639px){
+ .cloud-studio .cloud-footer-row {min-height:40px}
+ .cloud-studio .cloud-dock button {min-height:34px}
+}
