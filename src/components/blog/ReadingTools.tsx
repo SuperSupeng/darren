@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { readingPosition, type ReadingSection } from '@/lib/article-reading';
 
@@ -128,7 +129,7 @@ export default function ReadingTools({ zh, sections }: { zh: boolean; sections: 
   const links = (
     <div className="reader-list">
       {sections.map(({ id, title }, i) => (
-        <a
+        <Link
           key={id}
           href={'#' + id}
           aria-current={position.active === i ? 'location' : undefined}
@@ -137,7 +138,7 @@ export default function ReadingTools({ zh, sections }: { zh: boolean; sections: 
           }}
         >
           {title}
-        </a>
+        </Link>
       ))}
     </div>
   );
@@ -154,9 +155,9 @@ export default function ReadingTools({ zh, sections }: { zh: boolean; sections: 
             <span>{position.percent}%</span>
           </div>
           {hasIndex && <nav aria-label={title}>{links}</nav>}
-          <a className="reader-start" href="#article-top">
+          <Link className="reader-start" href="#article-top">
             {zh ? '回到开头' : 'Back to top'} ↑
-          </a>
+          </Link>
         </div>
         {hasIndex && (
           <details

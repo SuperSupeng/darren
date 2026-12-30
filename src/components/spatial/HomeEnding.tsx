@@ -35,10 +35,10 @@ export default function HomeEnding({ locale }: { locale: string }) {
       </figure>
       <Link href="/about" aria-label={zh ? '关于 Darren' : 'About Darren'}><Signature /></Link>
     </div>
-    <a className="farewell-return" href="#main-content" aria-label={zh ? '回到顶部' : 'Back to top'}>
+    <Link className="farewell-return" href="#main-content" aria-label={zh ? '回到顶部' : 'Back to top'}>
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M12 21V3M4 11l8-8 8 8"/>
       </svg>
-    </a>
+    </Link>
   </>;
 }

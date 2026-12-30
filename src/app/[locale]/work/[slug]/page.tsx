@@ -122,10 +122,10 @@ export default async function WorkCasePage({
                 <div><dt>{copy.role}</dt><dd>{work.role}</dd></div>
               </dl>
               <nav className="case-index" aria-label={locale === 'zh' ? '案例目录' : 'Case study contents'}>
-                <a href="#case-context">{copy.context}</a>
-                <a href="#case-responsibilities">{copy.responsibilities}</a>
-                <a href="#case-outcome">{copy.outcome}</a>
-                <a href="#case-reflection">{copy.reflection}</a>
+                <Link href="#case-context">{copy.context}</Link>
+                <Link href="#case-responsibilities">{copy.responsibilities}</Link>
+                <Link href="#case-outcome">{copy.outcome}</Link>
+                <Link href="#case-reflection">{copy.reflection}</Link>
               </nav>
             </aside>
 

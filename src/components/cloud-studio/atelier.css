@@ -131,7 +131,28 @@
 .atelier-entry img { width: 94px; height: 70px; object-fit: cover; border-radius: 5px; }
 .atelier-card article + article { margin-top: 18px; }
 .atelier-card article p { margin: 0; }
-.atelier-card :is(textarea,select) { display: block; border: 1px solid #8157274f; padding: 10px; background: #fffdf8; border-radius: 6px; width: 100%; margin: 7px 0 0; resize: vertical; font: inherit; font-size: 16px; line-height: 1.55; color: inherit; }
+.atelier-card textarea, .atelier-card .letter-topic button { display: block; border: 1px solid #8157274f; padding: 10px; background: #fffdf8; border-radius: 6px; width: 100%; margin: 7px 0 0; font: inherit; font-size: 16px; line-height: 1.55; color: inherit; }
+.atelier-card textarea { resize: vertical; }
+.atelier .letter-topic button, .letter-topic [role=option] {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  text-align: left; padding-inline: 13px; min-height: 44px; cursor: pointer;
+}
+.atelier .letter-topic button[aria-expanded=true] { border-color: var(--warm); }
+.letter-topic button svg { color: var(--warm); }
+.letter-topic button[aria-expanded=true] svg { rotate: 180deg; }
+.letter-topic [role=listbox] {
+  position: relative; max-height: clamp(140px, 90dvh - 310px, 280px); overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: #a0764f69 transparent;
+  margin-top: 6px; padding: 4px; border: 1px solid var(--hair); border-radius: 10px;
+  background: #fffdf6; box-shadow: 0 5px 14px #6736020d;
+}
+.letter-topic [role=option] { border-radius: 6px; }
+@media (max-height: 660px) and (pointer: fine) {
+  .letter-topic [role=option] { min-height: 33px; }
+}
+.letter-topic [role=option][data-active=true] { outline: 1px solid #966234; outline-offset: -1px; }
+.letter-topic [role=option]:hover { background: #f6ebd8; }
+.letter-topic [role=option][aria-selected=true] { background: #e3ebde; color: #204c40; font-weight: 550; }
 .atelier-card label { display: block; font-size: 14px; margin-top: 12px; }
 .atelier-card .atelier-plan { position: relative; width: 100%; text-align: left; font-size: 13px; }
 .atelier-plan small { position: absolute; right: 12px; top: 8px; color: var(--warm); }
@@ -306,7 +327,6 @@
  .atelier-card .atelier-row button { min-height:38px; }
  .atelier .atelier-title { max-width:87vw; }
  .atelier .atelier-title .atelier-summary { font-size:14px; }
- .atelier-card :is(select,textarea) { font-size:16px; }
 }
 @media(max-width:367px) {
  .atelier .desk-mode svg { display:none; }

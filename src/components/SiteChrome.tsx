@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, type ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 import { StudioSettings } from '@/components/spatial/StudioSettings';
 import SpatialHeader from '@/components/spatial/SpatialHeader';
 import SpatialFooter from '@/components/spatial/SpatialFooter';
@@ -16,6 +17,17 @@ type Props = {
 };
 
 export default function SiteChrome({ children, blogLocalesBySlug }: Props) {
+  const router = useRouter();
+  useEffect(() => {
+    // Chrome can create a stateless entry when a fragment is edited in the
+    // address bar. Register that entry without adding a second Back step.
+    const restore = (event: PopStateEvent) => {
+      if (event.state === null) router.replace(window.location.href, { scroll: false });
+    };
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [router]);
+
   useEffect(() => {
     if (document.documentElement.dataset.summitGreeting) return;
     document.documentElement.dataset.summitGreeting = '1';

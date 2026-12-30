@@ -41,16 +41,10 @@ export default function PersonalNote({ locale }: { locale: string }) {
         <span className="about-caption" lang="en">05 &nbsp; / &nbsp; A personal note</span>
         <h2 id="about-personal-title">{copy.personalTitle}</h2>
       </header>
-      <div className="note-piece">
-        {copy.personalOpening.map(line => <p key={line}>{line}</p>)}
-      </div>
       <blockquote className="note-wish">
-        <span className="note-piece">{copy.wish[0]}</span>{locale === 'zh' ? null : ' '}
-        <span className="note-piece">{copy.wish[1]}</span>
+        {copy.verse.map(line => <span className="note-piece" key={line}>{line}</span>)}
       </blockquote>
-      <div className="note-afterword">
-        {copy.personal.map(line => <p className="note-piece" key={line}>{line}</p>)}
-      </div>
+      <cite className="note-piece not-italic">{copy.verseSource}</cite>
       <div className="note-autograph" role="img" aria-label="Darren Su">
         <Signature />
         <span lang="zh-CN" aria-hidden="true">苏鹏</span>

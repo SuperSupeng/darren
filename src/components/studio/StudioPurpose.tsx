@@ -76,9 +76,9 @@ export default function StudioPurpose({ locale }: { locale: string }) {
           </div>
           <Postmark />
           <nav className="studio-reel-index" aria-label={zh ? '选择项目' : 'Select project'}>
-            {work.map((item, i) => <a href={`#project-${item.id}`} key={item.id} aria-label={item.title}>
+            {work.map((item, i) => <Link href={`#project-${item.id}`} key={item.id} aria-label={item.title}>
               {String(i + 1).padStart(2, '0')}
-            </a>)}
+            </Link>)}
           </nav>
         </div>
         <div className="studio-purpose-cases">

@@ -103,17 +103,15 @@ const aboutCopy = {
     lifeImageAlt: '泰北宗通寺的金塔和寺院建筑',
     lifeImageCaption: '2026 年春节，在泰北宗通寺参加禅修。',
     lifeLink: '阅读宗通寺禅修手记',
-    personalTitle: '我希望成为怎样的人',
-    personalOpening: [
-      '我曾经想过一个问题，如果有一天回顾自己的一生，我希望留下些什么？',
-      '想了很久，最后写下了这样一句话。',
+    personalTitle: '同一场雨',
+    // T09, no. 262, fascicle 3, chapter 5. Simplified Chinese with modern punctuation.
+    verse: [
+      '根茎枝叶，华果光色，',
+      '一雨所及，皆得鲜泽。',
+      '如其体相，性分大小，',
+      '所润是一，而各滋茂。',
     ],
-    wish: ['做了一点有意义的事，', '帮助了一些人。'],
-    personal: [
-      '我希望自己能够成为一个真诚、坦荡、对他人有所帮助的人。能够设身处地地理解他人的处境，在力所能及的范围内，帮助别人实现他们想做的事情。',
-      '也希望自己能够始终保持好奇心和创造力，有独立思考的能力，有值得长期投入的事业，也有几件多年以后回头看，依然觉得值得的作品。',
-      '这是我对自己的期许。',
-    ],
+    verseSource: '《妙法莲华经·药草喻品》',
     contactTitle: '保持联系',
     contactBody: [
       '如果你对我正在探索的事情感兴趣，正在思考一些相似的问题，或者有一个希望共同推进的想法，欢迎给我写信。',
@@ -225,17 +223,16 @@ const aboutCopy = {
     lifeImageAlt: 'The golden pagoda and buildings of Zongtong Temple in northern Thailand',
     lifeImageCaption: 'Zongtong Temple, northern Thailand, Lunar New Year 2026.',
     lifeLink: 'Read my notes from the retreat',
-    personalTitle: 'Who I hope to become',
-    personalOpening: [
-      'When I look back on my life one day, what do I hope to have left behind?',
-      'I thought about it for a long time. Eventually I wrote one sentence.',
+    personalTitle: 'The Same Rain',
+    verse: [
+      'Root, stem, branch and leaf,',
+      'blossom and fruit all glisten',
+      'wherever the rain falls.',
+      'Great and small alike,',
+      'all drink the same rain',
+      'and thrive in their own way.',
     ],
-    wish: ['I did something meaningful', 'and helped a few people.'],
-    personal: [
-      'I want to be honest and open with people, to see things from their point of view, and to help them do what matters to them whenever I can.',
-      'I hope to stay curious, keep creating, and think for myself. I’d like to spend years on work I believe in and make a few things I’ll still be proud of years later.',
-      'That’s what I hope for myself.',
-    ],
+    verseSource: 'Adapted from the Lotus Sutra, Chapter 5',
     contactTitle: 'Stay in touch',
     contactBody: [
       'If something I’m exploring interests you, you’re thinking about similar questions, or you have an idea you’d like to work on together, please write to me.',

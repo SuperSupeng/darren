@@ -86,10 +86,10 @@ export default function ServicesClient({ locale }: { locale: string }) {
         </header>
         <nav id="collaboration-options" className="collaboration-reading-index" aria-label={copy.directions}>
           {collaborations.map((path) => (
-            <a href={`#${path.id}`} key={path.id}>
+            <Link href={`#${path.id}`} key={path.id}>
               {path.title}
               <span aria-hidden="true">↓</span>
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="collaboration-reading-directions">
@@ -203,10 +203,10 @@ export default function ServicesClient({ locale }: { locale: string }) {
                       </>
                     )}
                   </section>
-                  <a className="collaboration-reading-back" href="#collaboration-options">
+                  <Link className="collaboration-reading-back" href="#collaboration-options">
                     {copy.otherDirections}
                     <span aria-hidden="true">↑</span>
-                  </a>
+                  </Link>
                 </div>
               </article>
             );

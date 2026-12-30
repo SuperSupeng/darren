@@ -64,17 +64,21 @@ test('About prose links wrap existing names without changing the sentences', () 
   }
 });
 
-test('the two editions tell the same story and end with the signed personal note', () => {
+test('the two editions tell the same story and credit the closing verse', () => {
   const zh = getAboutCopy('zh');
   const en = getAboutCopy('en');
   for (const key of ['intro', 'engineering', 'community', 'communityStory', 'world', 'making', 'organization',
-    'questions', 'podcast', 'life', 'education', 'retreat', 'personalOpening', 'wish', 'personal', 'contactBody']) {
+    'questions', 'podcast', 'life', 'education', 'retreat', 'contactBody']) {
     assert.equal(zh[key].length, en[key].length, key);
     assert.ok([...zh[key], ...en[key]].every(text => text.trim().length > 0));
   }
-  assert.equal(zh.wish.join(''), '做了一点有意义的事，帮助了一些人。');
-  assert.equal(en.wish.join(' '), 'I did something meaningful and helped a few people.');
+  assert.equal(zh.verseSource, '《妙法莲华经·药草喻品》');
+  assert.match(en.verseSource, /Lotus Sutra, Chapter 5/);
+  assert.equal(zh.verse.length, 4);
+  assert.equal(zh.verse.at(-1), '所润是一，而各滋茂。');
+  assert.match(en.verse.join(' '), /the same rain/);
   for (const copy of [zh, en]) {
+    assert.ok(copy.verse.every(line => line.trim().length > 0));
     assert.match(copy.communityStory.join(' '), /40/);
     assert.match(copy.world.join(' '), /Monica/);
     assert.match(copy.retreat.join(' '), /Claude/);

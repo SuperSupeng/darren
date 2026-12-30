@@ -136,15 +136,15 @@ export default function Summit({ locale, tagline }: { locale: string; tagline: s
       </svg></em>{' '}<span className="name-seal" lang="zh-CN">苏鹏</span></h1>
       <p>{tagline.map(line => <span key={line}>{line}</span>)}</p>
       <div className="summit-actions">
-        <a href="#profile">{zh ? '认识我' : 'About me'}<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <Link href="#profile">{zh ? '认识我' : 'About me'}<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></Link>
         <Link href={night ? '/projects?light=evening' : '/projects'}>{zh ? '作品与实践' : 'My work'}<svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M4 16 16 4M5 4h11v11"/></svg></Link>
       </div>
     </div>
     <div className="summit-foot">
-      <a href="#profile" className="summit-scroll" aria-label={zh ? '向下探索' : 'Scroll to explore'}>
+      <Link href="#profile" className="summit-scroll" aria-label={zh ? '向下探索' : 'Scroll to explore'}>
         <span>{zh ? '向下探索' : 'Scroll'}</span>
         <svg width="18" height="24" viewBox="0 0 18 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M9 1v20M3 15l6 6 6-6"/></svg>
-      </a>
+      </Link>
       <LightControls zh={zh} />
     </div>
     <noscript><style>{'.glider,.summit-controls{display:none!important}'}</style></noscript>

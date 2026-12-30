@@ -62,12 +62,14 @@
 }
 .summit-type .name-seal {
   position: relative; top: .02em; display: inline-block;
-  writing-mode: vertical-rl; vertical-align: top;
-  margin: 1.12em 0 0 1.22em; padding: .38em .18em;
+  /* Centre each horizontal glyph in the original stamp, independent of vertical font metrics. */
+  width: 1.61em; height: 2.76em; vertical-align: top;
+  margin: 1.12em 0 0 1.22em; padding: .29em 0;
+  text-align: center; white-space: normal; word-break: break-all;
   background: #c63e22; color: #fff8e4;
   border-radius: .2em;
-  font: 600 clamp(14px, .118em, 28px)/1.25 var(--font-noto-serif);
-  letter-spacing: .09em;
+  font: 600 clamp(14px, .118em, 28px)/1.09 var(--font-noto-serif);
+  letter-spacing: 0;
   outline: 1px solid #fff0d8cf; outline-offset: -3px;
   rotate: 3deg;
 }

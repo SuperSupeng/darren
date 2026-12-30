@@ -11,7 +11,8 @@ import TownAlbum, { type TownCard } from './TownAlbum';
 import type { StudioContent } from '../studio/types';
 import Pavilion from './Pavilion';
 import VirtualDesk from './VirtualDesk';
-import { deskCopy, division, draftLetter, readView, stations, topics, type Station, type Topic, type View } from './workbench';
+import TopicPicker from './TopicPicker';
+import { deskCopy, division, draftLetter, readView, stations, type Station, type Topic, type View } from './workbench';
 import './atelier.css';
 
 // Coordinates in the uncropped still. Markers travel with the objects, including on touch screens.
@@ -50,12 +51,15 @@ function switchDesk(spatial: boolean) {
 }
 const startView = (): View => 'desk';
 function go(view: View) {
+  const url = new URL(window.location.href);
+  url.hash = view === 'desk' ? '' : view;
+  // Native fragment navigation creates an entry without the App Router's page state.
   if (view === 'desk' || getView() !== 'desk') {
-    const url = new URL(window.location.href);
-    url.hash = view === 'desk' ? '' : view;
-    window.history.replaceState(window.history.state, '', url);
-    window.dispatchEvent(new Event('hashchange'));
-  } else window.location.hash = view;
+    window.history.replaceState(null, '', url);
+  } else {
+    window.history.pushState(null, '', url);
+  }
+  window.dispatchEvent(new Event('hashchange'));
 }
 
 function Air() {
@@ -243,9 +247,7 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
         {station === 'terrace' && <>
           <h2 id="desk-heading">{zh ? '想聊点什么？' : 'What’s on your mind?'}</h2>
           <p>{zh ? '可以从你正在做的事写起。如果需要咨询或组织活动，我们再一起确认范围和费用。' : 'Write to me directly. For paid work, we’ll agree on scope and fees first.'}</p>
-          <label>{zh ? '来信主题' : 'Subject'}
-            <select value={topic} onChange={e => { setTopic(e.target.value as Topic); }}>{topics.map(id => <option key={id} value={id}>{prompts[id][0]}</option>)}</select>
-          </label>
+          <TopicPicker label={zh ? '来信主题' : 'Subject'} prompts={prompts} value={topic} onChange={setTopic} />
           {topic === 'division' && <button className="atelier-plan" onClick={() => go('agents')}>{plan.summary}<small>{zh ? '修改分工' : 'Edit plan'} ↗</small></button>}
           <label>{prompts[topic][1]}
             <textarea rows={4} maxLength={500} value={notes[topic] ?? ''} onChange={e => { setNotes({ ...notes, [topic]: e.target.value }); }} />

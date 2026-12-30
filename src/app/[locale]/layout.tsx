@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { NextIntlClientProvider } from 'next-intl';
@@ -67,9 +68,9 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale === 'zh' ? 'zh-CN' : 'en'} data-scroll-behavior="smooth">
       <body className="site-serif-local bg-paper-200 text-ink-950 antialiased">
         <NextIntlClientProvider messages={messages}>
-          <a href="#main-content" className="skip-link">
+          <Link href="#main-content" className="skip-link">
             {locale === 'zh' ? '跳到主要内容' : 'Skip to main content'}
-          </a>
+          </Link>
           <SiteChrome blogLocalesBySlug={blogLocalesBySlug}>
             {children}
           </SiteChrome>

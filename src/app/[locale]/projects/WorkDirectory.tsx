@@ -210,7 +210,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
         <section id="selected" hidden={index} aria-labelledby="featured-projects">
           <nav className="print-rack" aria-label={t('跳到精选作品', 'Jump to a highlight')}>
             {[product, find('aisleping'), festival, rumata, guan].map((item,i) => (
-              <a key={item.id} href={'#'+['events','towns','festival','testing','timber'][i]}>
+              <Link key={item.id} href={'#'+['events','towns','festival','testing','timber'][i]}>
                 <span>
                   <Image
                     src={item.photo ?? item.image}
@@ -221,7 +221,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
                   />
                 </span>
                 <strong><i aria-hidden="true">0{i+1}</i>{i===1?t('三座像素小镇','Pixel towns'):item.name}</strong>
-              </a>
+              </Link>
             ))}
           </nav>
           <article className="feature" id="work-archive">

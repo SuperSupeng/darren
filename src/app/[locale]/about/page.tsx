@@ -74,9 +74,9 @@ export default async function AboutPage({ params }: Props) {
           <figure className="studio-portrait"><PortraitArt eager /></figure>
           <nav className="about-route" aria-label={locale==='zh'?'阅读章节':'Chapters'}>
             {['engineering','community','making','life'].map((id,i)=>
-              <a key={id} href={'#'+id}><i aria-hidden="true">0{i+1}</i>
+              <Link key={id} href={'#'+id}><i aria-hidden="true">0{i+1}</i>
                 {(locale==='zh'?['技术','社区','创业','生活']:['Tech','Community','Startups','Life'])[i]}
-              </a>)}
+              </Link>)}
           </nav>
         </div>
       </header>

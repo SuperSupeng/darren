@@ -49,15 +49,15 @@ export default async function ConsultingPage({ params }: Props) {
         <p>{page.intro}</p>
         <div className="advice-actions">
           <Inquiry locale={locale} label={page.book} primary />
-          <a className="advice-link" href="#formats">{page.fees}<span aria-hidden="true">↓</span></a>
+          <Link className="advice-link" href="#formats">{page.fees}<span aria-hidden="true">↓</span></Link>
         </div>
         </div>
         <nav className="advice-menu" aria-label={page.formats}>
           <ChapterArt kind="consulting" />
-          {formats.map((item,i) => <a href={'#'+item.id} key={item.id}>
+          {formats.map((item,i) => <Link href={'#'+item.id} key={item.id}>
             <i aria-hidden="true">0{i+1}</i><span>{item.title}</span>
             <small>{item.price}</small><b aria-hidden="true">↓</b>
-          </a>)}
+          </Link>)}
         </nav>
       </header>
 
@@ -89,7 +89,7 @@ export default async function ConsultingPage({ params }: Props) {
             <div className="advice-rate">
               <strong>{item.price}</strong>
               {item.id === 'innovation'
-                ? <a href="#workshop" className="advice-link">{item.action}<span aria-hidden="true">↓</span></a>
+                ? <Link href="#workshop" className="advice-link">{item.action}<span aria-hidden="true">↓</span></Link>
                 : <Inquiry locale={locale} topic={item.title} label={item.action} />}
             </div>
           </li>)}

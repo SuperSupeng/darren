@@ -44,7 +44,7 @@ function Chapter({ id, label, title, shortcuts, children }: ChapterProps) {
       <h2 id={id + '-title'}>{title}</h2>
       {shortcuts && <nav aria-labelledby={id + '-title'}>
         {shortcuts.map(([section, text]) =>
-          <a href={'#' + section} key={section}>{text}<span aria-hidden="true">↓</span></a>)}
+          <Link href={'#' + section} key={section}>{text}<span aria-hidden="true">↓</span></Link>)}
       </nav>}
     </header>
     <div className="partner-prose">{children}</div>
@@ -70,8 +70,8 @@ export default async function CollaboratePage({ params }: Props) {
           <div className="partner-pathways">
             <p>{copy.lead}</p>
             <nav aria-label={copy.pathways}>
-              <a href="#ventures">{copy.links[0]}<span aria-hidden="true">↓</span></a>
-              <a href="#consulting">{copy.links[1]}<span aria-hidden="true">↓</span></a>
+              <Link href="#ventures">{copy.links[0]}<span aria-hidden="true">↓</span></Link>
+              <Link href="#consulting">{copy.links[1]}<span aria-hidden="true">↓</span></Link>
             </nav>
           </div>
         </div>

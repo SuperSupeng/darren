@@ -87,9 +87,9 @@ function Featured({ entries, locale }: { entries: JournalEntry[]; locale: Locale
                 {zh ? '阅读全文' : 'Read the article'} <span aria-hidden="true">↗</span>
               </Link>
               {short && (
-                <a className="short" data-short-read="" href={'#note-' + short.slug}>
+                <Link className="short" data-short-read="" href={'#note-' + short.slug}>
                   {zh ? 'AI 的时间表' : 'How AI plans its time'} · {short.readingTime} {zh ? '分钟' : 'min'} ↓
-                </a>
+                </Link>
               )}
             </div>
           </div>
@@ -209,20 +209,20 @@ export default async function BlogPage({ params }: PageProps) {
                 </p>
               </div>
               <nav aria-label={zh ? '页内导航' : 'On this page'} className="sectionnav">
-                <a href="#featured">
+                <Link href="#featured">
                   {zh ? '精选文章' : <span>Selected<span className="nav-detail"> writing</span></span>}
-                </a>
+                </Link>
                 <JournalStar />
-                <a href="#podcast">
+                <Link href="#podcast">
                   <span>
                     {zh ? '播客' : 'Podcast'}
                     <span className="nav-detail">{zh ? '《重新组织》' : ' · Re:Organize'}</span>
                   </span>
-                </a>
+                </Link>
                 <JournalStar />
-                <a href="#notes-index">
+                <Link href="#notes-index">
                   <span>{zh ? '全部文章' : 'All articles'}<span className="nav-detail" aria-hidden="true"> ↓</span></span>
-                </a>
+                </Link>
               </nav>
             </div>
             <Featured entries={entries} locale={locale} />
