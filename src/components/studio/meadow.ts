@@ -1,4 +1,4 @@
-import { advanceTrail, approach, stone } from './hike';
+import { approach, createHike, stone } from './hike';
 import { breeze, createWindLayers } from './hill-wind';
 import { drawTravelers, welcome } from './travelers';
 
@@ -10,10 +10,10 @@ export function startMeadow(canvas: HTMLCanvasElement, stage: HTMLElement, anima
   const c = ctx;
   const ending = stage.classList.contains('home-ending');
   const drawWind = createWindLayers(c);
-  let travel = Number(stage.style.getPropertyValue('--hike')) || 0;
-  let step = approach(0, travel).man, motion = 0;
+  let hike = createHike();
+  let pair = approach(0, 0);
+  let motion = 0, dogMotion = 0;
   let greetingAt = -10;
-  let lastInput = travel, changedAt = 0;
   const width = 1672, height = 941;
   let seed = 384;
   const random = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
@@ -58,7 +58,7 @@ export function startMeadow(canvas: HTMLCanvasElement, stage: HTMLElement, anima
     const x = (e.clientX - rect.left) * width / rect.width;
     const y = (e.clientY - rect.top) * height / rect.height;
     const now = performance.now();
-    const hiker = ending ? { x: 1290, y: 561, scale: .5 } : stone(step-.5);
+    const hiker = ending ? { x: 1290, y: 561, scale: .5 } : stone(pair.man - .5);
     if (Math.abs(x - hiker.x - 12) < 80 && y > hiker.y - 200 * hiker.scale && y < hiker.y + 32 && time - greetingAt > 2.3) greetingAt = time;
     if (e.type === 'pointerdown') {
       if (gusts.length >= 16) gusts.shift();
@@ -77,19 +77,20 @@ export function startMeadow(canvas: HTMLCanvasElement, stage: HTMLElement, anima
   }
   function draw(now: number) {
     if (animate) frame = requestAnimationFrame(draw);
-    const input = Number(stage.style.getPropertyValue('--hike')) || 0;
-    if (input !== lastInput) { changedAt = now; lastInput = input; }
-    // Finish the last step after a scroll stops instead of leaving a boot in the air.
-    const target = now - changedAt > 165 ? Math.round(input * 11) / 11 : input;
-    if (animate && now - previous < (Math.abs(travel - target) > .001 ? 12 : 22)) return;
+    if (animate && now - previous < (motion > .01 || dogMotion > .01 ? 12 : 22)) return;
     const dt = Math.min((now - previous) / 1000, .065);
     time = animate ? time + dt : 2.5;
     previous = now;
-    const next = approach(time,target);
-    const prior = step;
-    step = animate ? advanceTrail(prior,next.man,dt) : next.man;
-    motion += (Math.min(1,Math.abs(step-prior)/Math.max(.001,dt)) - motion) * (1-Math.exp(-dt*10));
-    travel = Math.max(0, Math.min(1,(step-approach(time,0).man)/11));
+    if (!ending) {
+      const input = Number(stage.style.getPropertyValue('--hike')) || 0;
+      const next = animate ? hike(input, dt) : approach(2.5, 0);
+      if (animate) {
+        const ease = 1 - Math.exp(-dt * 10);
+        motion += (Math.min(1, (next.man - pair.man) / dt) - motion) * ease;
+        dogMotion += (Math.min(1, (next.dog - pair.dog) / dt) - dogMotion) * ease;
+      }
+      pair = next;
+    }
     const progress = Number(stage.style.getPropertyValue('--end-progress') || 1);
     const dawn = stage.dataset.destination === 'dawn';
     const dusk = ending
@@ -112,7 +113,7 @@ export function startMeadow(canvas: HTMLCanvasElement, stage: HTMLElement, anima
     drawWind(time, dusk, golden, wind);
     const greeting = Math.sin(Math.PI * Math.min(1, (time - greetingAt) / 1.85)) ** 2;
     if (ending) welcome(c, time, dusk, greeting, wind(1290, 560) + breeze(1290, time));
-    else drawTravelers(c, time, step, approach(time, travel).dog, dusk, greeting, wind(1080, 700) + breeze(1080, time), motion);
+    else drawTravelers(c, time, pair.man, pair.dog, dusk, greeting, wind(1080, 700) + breeze(1080, time), motion, dogMotion);
     if (dusk) {
       for (let i = 0; i < 30; i++) {
         const x = 35 + i * 37, y = 25 + i * 127 % 359;
@@ -191,9 +192,13 @@ export function startMeadow(canvas: HTMLCanvasElement, stage: HTMLElement, anima
   }
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) {
-      travel = Number(stage.style.getPropertyValue('--hike')) || 0;
-      step = approach(time,travel).man;
+    if (!visible && !ending) {
+      // Reset only out of sight, never on a scroll reversal or a tab switch.
+      hike = createHike();
+      pair = approach(0, 0);
+      motion = dogMotion = 0;
+      greetingAt = -10;
+      c.clearRect(0, 0, width, height);
     }
     sync();
   });

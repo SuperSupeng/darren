@@ -29,13 +29,16 @@ export function boot(step: number, side: number) {
   };
 }
 
+const trailLength = 11;
+const entranceSteps = 2;
+
 export function approach(seconds: number, travel: number) {
   const enter = (delay: number, duration: number) => {
     const t = Math.max(0, Math.min(1, (seconds - delay) / duration));
     return t * t * (3 - 2 * t);
   };
-  const man = 2 * enter(.5, 1.65) + travel * 11;
-  const dog = 1.2 + 2.2 * enter(.18, 1.15) + 11 * travel + 1.15 * Math.sin(travel * Math.PI * 2);
+  const man = entranceSteps * enter(.5, 1.65) + travel * trailLength;
+  const dog = 1.2 + 2.2 * enter(.18, 1.15) + trailLength * travel + 1.15 * Math.sin(travel * Math.PI * 2);
   return { man, dog };
 }
 
@@ -58,10 +61,30 @@ export function hikingPose(step: number, side: -1 | 1, strength = 1) {
   };
 }
 
-// Budget the entrance and the wheel together, including quick reversals.
+// A receding camera cancels queued steps. Land the raised boot on the next stone.
 export function advanceTrail(current: number, target: number, dt: number) {
+  if (target < current) target = Math.ceil(current);
   const budget = Math.max(0, dt) * 2.55;
   const gap = target - current;
-  const delta = gap * (1 - Math.exp(-Math.max(0,dt)*14));
-  return Math.abs(gap)<.0001 ? target : current + Math.max(-budget, Math.min(budget,delta));
+  const delta = gap < .0001 ? gap : gap * (1 - Math.exp(-Math.max(0, dt) * 14));
+  return current + Math.min(budget, delta);
+}
+
+// One visit to the visible hillside. The first sample may be on the way back
+// from the footer, so only subsequent downhill scrolling requests more steps.
+export function createHike() {
+  let previous: number | undefined;
+  let elapsed = 0, goal = 0, man = 0;
+  return (input: number, dt: number) => {
+    if (previous !== undefined && input !== previous) {
+      goal = input > previous ? Math.round(input * trailLength) : 0;
+    }
+    previous = input;
+    elapsed += dt;
+    man = advanceTrail(man, approach(elapsed, 0).man + goal, dt);
+    // Use a fixed origin. Subtracting the moving entrance pose would pull the
+    // dog back down the trail if someone scrolls during the first two steps.
+    const travel = Math.max(0, Math.min(1, (man - entranceSteps) / trailLength));
+    return { man, dog: approach(elapsed, travel).dog };
+  };
 }

@@ -110,15 +110,15 @@ function walker(c: Brush, step: number, t: number, dark: boolean, wave: number, 
   c.restore(); c.restore();
 }
 
-function wanderingDog(c: Brush, step: number, t: number, dark: boolean, attention: number) {
+function wanderingDog(c: Brush, step: number, t: number, dark: boolean, attention: number, motion: number) {
   const p = stone(step);
-  const phase = step * 6.5, hop = Math.sin(phase) ** 2;
+  const phase = step * 6.5, hop = Math.sin(phase) ** 2 * motion;
   const wool = dark ? '#e8d7bd' : '#fffdf2', shadow = dark ? '#797288' : '#b6aca6';
   const edge = dark ? '#ffd684' : '#fffce4';
   c.save(); c.translate(p.x + 34 * p.scale, p.y); c.scale(p.scale, p.scale);
   oval(c, 6, 1, 23, 3.8, '#15214077');
   for (const side of [-1, 1]) {
-    const swing = Math.sin(phase) * side;
+    const swing = Math.sin(phase) * side * motion;
     stroke(c, side * 9 + 5, -26, side * 9 + 8, -15, side * 9 + 7, -7 + swing * 5, 6, shadow);
     stroke(c, side * 8, -21, side * 10, -13, side * 8 - 1, -4 - swing * 4, 8, shadow);
     stroke(c, side * 8 - 2, -19, side * 9 - 3, -13, side * 8 - 3, -4 - swing * 4, 4.5, wool);
@@ -147,10 +147,10 @@ function wanderingDog(c: Brush, step: number, t: number, dark: boolean, attentio
   c.restore();
 }
 
-export function drawTravelers(c: Brush, time: number, man: number, dog: number, dark: boolean, greeting: number, wind: number, motion: number) {
+export function drawTravelers(c: Brush, time: number, man: number, dog: number, dark: boolean, greeting: number, wind: number, motion: number, dogMotion: number) {
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
   const glance = Math.max(0, Math.sin(time * 1.5 - 2.1)) ** 4;
-  wanderingDog(c, dog, time, dark, Math.max(glance, greeting));
+  wanderingDog(c, dog, time, dark, Math.max(glance, greeting), dogMotion);
   walker(c, man, time, dark, Math.max(greeting, Math.max(0, Math.sin(time * .58 - 1)) ** 14) * (1 - motion), wind, false, motion);
   c.restore();
 }

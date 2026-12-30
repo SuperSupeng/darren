@@ -119,7 +119,7 @@ test('the project window stays closed and continuous at every step in both direc
   }
 });
 
-const { hikingPose, advanceTrail } = require('../src/components/studio/hike.ts');
+const { hikingPose, advanceTrail, createHike } = require('../src/components/studio/hike.ts');
 test('each step pairs the leading foot with the opposite shoulder and hand',()=>{
   for(let i=0;i<=13;i++){
     const front=i%2 ? 1 : -1;
@@ -135,16 +135,60 @@ test('each step pairs the leading foot with the opposite shoulder and hand',()=>
     assert.ok(Math.abs(a.reach+b.reach-48)<1e-7);
   }
 });
-test('a large scroll or reversal cannot race the walking cadence',()=>{
+test('a large scroll respects the walking cadence and reversing finishes the current stride',()=>{
   for (const hz of [24,30,60,120]){
-    let step=0;
-    for (const target of [13,2]) {
-      for(let i=0;i<7*hz;i++){
-        const next=advanceTrail(step,target,1/hz);
-        assert.ok(Math.abs(next-step)*hz<=2.550001);
-        step=next;
-      }
-      assert.equal(step,target);
+    let step = 0;
+    for (let i = 0; i < hz; i++) step = advanceTrail(step, 13, 1 / hz);
+    assert.ok(step > 2 && step < 3);
+    for (let i = 0; i < hz * 2; i++) {
+      const next = advanceTrail(step, 2, 1 / hz);
+      assert.ok(next >= step && (next - step) * hz <= 2.550001);
+      step = next;
     }
+    assert.equal(step, 3);
+    assert.equal(advanceTrail(step, 0, 1 / hz), 3);
   }
+});
+
+test('neither traveler walks backwards during the entrance, fast reversals or the return to the top', () => {
+  for (const hz of [24, 30, 60, 120]) {
+    const hike = createHike();
+    let pair = hike(0, 0);
+    const move = (input, frames) => {
+      for (let i = 0; i < frames; i++) {
+        const next = hike(input, 1 / hz);
+        assert.ok(next.man >= pair.man && next.dog >= pair.dog);
+        assert.ok((next.man - pair.man) * hz <= 2.550001);
+        assert.ok(next.dog > next.man);
+        pair = next;
+      }
+    };
+    move(1, hz);
+    move(0, hz * 3);
+    assert.equal(pair.man, 3);
+    move(.7, hz);
+    const landing = Math.ceil(pair.man);
+    for (let i = hz; i >= 0; i--) move(.7 * i / hz, 1);
+    move(0, hz * 2);
+    assert.equal(pair.man, landing);
+    const atRest = pair;
+    for (const input of [.05, 0, .02, 0]) move(input, hz);
+    assert.deepEqual(pair, atRest);
+    move(1, hz * 6);
+    assert.deepEqual(pair, approach(3, 1));
+    move(0, hz * 6);
+    assert.deepEqual(pair, approach(3, 1));
+  }
+});
+
+test('a fresh entrance from below ignores the previous camera position', () => {
+  const hike = createHike();
+  let pair = hike(1, 0);
+  assert.deepEqual(pair, approach(0, 0));
+  for (let i = 1; i <= 180; i++) {
+    const next = hike(Math.max(0, 1 - i / 120), 1 / 60);
+    assert.ok(next.man >= pair.man && next.dog >= pair.dog);
+    pair = next;
+  }
+  assert.deepEqual(pair, approach(3, 0));
 });
