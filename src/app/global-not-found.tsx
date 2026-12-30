@@ -16,7 +16,7 @@ async function getErrorLocale() {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getErrorLocale();
   return {
-    title: locale === 'zh' ? '页面未找到 | Darren Su' : 'Page not found | Darren Su',
+    title: locale === 'zh' ? '页面未找到 · 苏鹏' : 'Page not found · Darren Su',
     description: locale === 'zh'
       ? '这个页面不存在，或已移动。你可以返回首页继续浏览。'
       : 'This page could not be found or may have moved. You can return to the home page to continue browsing.',

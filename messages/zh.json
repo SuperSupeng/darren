@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Darren Su / 苏鹏 | AI、人与组织",
+    "title": "苏鹏 Darren Su · AI 时代的人与组织",
     "description": "苏鹏（Darren Su），创业者，关注 AI 时代的人与组织，探索技术与商业的新可能。这里记录我的产品、社区实践、文章、播客《重新组织》和合作方式。"
   },
   "nav": {
@@ -17,7 +17,7 @@
   },
   "servicesPage": {
     "meta": {
-      "title": "讲座、工作坊与走访交流",
+      "title": "讲座与交流",
       "description": "结合产品、Agent 和社区工作的经历，做 AI 讲座与工作坊，也陪海外团队走访中国 AI 公司和社区。"
     }
   },
@@ -47,7 +47,7 @@
   },
   "podcast": {
     "meta": {
-      "title": "播客《重新组织》 / Re:Organize",
+      "title": "播客《重新组织》",
       "description": "《重新组织》是 Darren Su / 苏鹏的播客，和创业者、企业主聊 AI，也聊他们怎么做事、带团队。"
     }
   },

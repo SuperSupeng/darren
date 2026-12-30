@@ -9,14 +9,14 @@ const organizations = {
   Datawhale: {
     logo: 'datawhale', width: 480, height: 68, url: datawhaleUrl,
     story: '/work/datawhale-city-ecosystem',
-    zh: ['一个专注于人工智能与数据科学的开源社区。', '我的社区经历'],
-    en: ['An open-source community for AI and data science.', 'My community work'],
+    zh: { lines: ['一个专注于人工智能', '与数据科学的开源社区。'], story: '我的社区经历' },
+    en: { lines: ['An open-source community', 'for AI and data science.'], story: 'My community work' },
   },
   'AGI Villa': {
     logo: 'agi-villa', width: 354, height: 75, url: agiVillaUrl,
     story: '/blog/why-i-started-agi-villa',
-    zh: ['一家由社区驱动的 AI 原生 Venture Studio。', '创业手记'],
-    en: ['A community-driven, AI-native venture studio.', 'Our founding story'],
+    zh: { lines: ['一家由社区驱动的', 'AI 原生 Venture Studio。'], story: '创业手记' },
+    en: { lines: ['A community-driven,', 'AI-native venture studio.'], story: 'Our founding story' },
   },
 } as const;
 
@@ -51,7 +51,7 @@ function OrganizationCard({ name, locale }: { name: Organization; locale: string
   const id = useId();
   const org = organizations[name];
   const zh = locale === 'zh';
-  const [description, story] = zh ? org.zh : org.en;
+  const { lines, story } = zh ? org.zh : org.en;
   const button = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLSpanElement>(null);
   const preview = useRef(false);
@@ -124,7 +124,9 @@ function OrganizationCard({ name, locale }: { name: Organization; locale: string
           <Image src={`/logo/${org.logo}.webp`} width={org.width} height={org.height}
             alt={name} unoptimized />
         </span>
-        <span className="org-description">{description}</span>
+        <span className="org-description">
+          <span>{lines[0]}</span>{!zh && ' '}<span>{lines[1]}</span>
+        </span>
         <span className="org-links">
           <Link href={org.story}>{story}<span aria-hidden="true">→</span></Link>
           <a href={org.url} target="_blank" rel="noopener noreferrer"

@@ -30,6 +30,12 @@ for (const locale of ['zh', 'en']) {
         assert.equal(button.getAttribute('aria-controls'), id);
         assert.equal(panel.getAttribute('popover'), 'auto');
         assert.equal(panel.querySelector('img').alt, button.textContent);
+        const lines = [...panel.querySelectorAll('.org-description > span')].map(line => line.textContent);
+        const expected = locale === 'zh'
+          ? [['一个专注于人工智能', '与数据科学的开源社区。'], ['一家由社区驱动的', 'AI 原生 Venture Studio。']]
+          : [['An open-source community', 'for AI and data science.'], ['A community-driven,', 'AI-native venture studio.']];
+        assert.deepEqual(lines, expected[i]);
+        assert.equal(panel.querySelector('.org-description').textContent, expected[i].join(locale === 'zh' ? '' : ' '));
         assert.equal(panel.querySelector('button[popovertargetaction="hide"]').getAttribute('popovertarget'), id);
         const [story, website] = panel.querySelectorAll('a');
         const path = i === 0 ? 'work/datawhale-city-ecosystem' : 'blog/why-i-started-agi-villa';

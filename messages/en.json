@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Darren Su | AI, people & organizations",
+    "title": "Darren Su · People, Organizations & AI",
     "description": "Darren Su is an entrepreneur exploring how AI shapes people and organizations and how technology creates new business opportunities. Explore his projects, writing, podcast, and collaborations."
   },
   "nav": {
@@ -17,7 +17,7 @@
   },
   "servicesPage": {
     "meta": {
-      "title": "Talks, workshops & visits",
+      "title": "Talks & Exchanges",
       "description": "AI talks and workshops drawn from my work with products, agents, and communities, plus visits to AI companies and communities in China."
     }
   },
@@ -38,7 +38,7 @@
   },
   "blog": {
     "meta": {
-      "title": "Writing & podcast",
+      "title": "Writing & Podcast",
       "description": "Essays by Darren Su on AI, organizations, startups and life, field notes from China, and Re:Organize, a Mandarin podcast about how teams work."
     },
     "backToList": "All articles",
@@ -47,7 +47,7 @@
   },
   "podcast": {
     "meta": {
-      "title": "Podcast Re:Organize / 《重新组织》",
+      "title": "Re:Organize Podcast",
       "description": "Re:Organize is Darren Su’s podcast, with conversations about AI, how founders and business owners work, and how they run their teams."
     }
   },
@@ -65,7 +65,7 @@
   },
   "about": {
     "meta": {
-      "title": "About me",
+      "title": "About",
       "description": "Darren Su is an entrepreneur, co-founder of AGI Villa, and Head of City Ecosystem at Datawhale. My path from software engineering to open source and AI-native organizations, and what I do outside work."
     }
   }

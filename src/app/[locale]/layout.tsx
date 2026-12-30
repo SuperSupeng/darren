@@ -26,16 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: locale === 'zh' ? 'Darren Su / 苏鹏' : 'Darren Su',
-      template: `%s | Darren Su`,
+      default: t('title'),
+      template: locale === 'zh' ? '%s · 苏鹏' : '%s · Darren Su',
     },
     description: t('description'),
     icons: {
-      icon: [
-        { url: '/favicon.svg', type: 'image/svg+xml' },
-        { url: '/logo/logo-enso-brush.svg', type: 'image/svg+xml' },
-      ],
-      apple: '/logo/logo-enso-brush.svg',
+      icon: { url: '/favicon.svg?v=2', type: 'image/svg+xml', sizes: 'any' },
+      apple: { url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' },
     },
   };
 }

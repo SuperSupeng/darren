@@ -114,8 +114,13 @@
 .org-description {
   display: block;
   padding: 15px 20px 13px;
-  text-wrap: balance;
   font: 500 17px/1.6 var(--font-site-serif);
+}
+/* Break at a phrase boundary, but allow reflow with enlarged text. */
+.org-description > span {
+  display: block;
+  hyphens: none;
+  overflow-wrap: anywhere;
 }
 .org-description:lang(en) { font-size: 20px; line-height: 1.3; font-weight: 450; }
 .org-links {
@@ -123,6 +128,7 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  column-gap: 10px;
   margin: 0 20px;
   padding-block: 2px 4px;
   border-top: 1px dashed var(--space-line);
