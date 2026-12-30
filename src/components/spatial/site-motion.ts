@@ -5,7 +5,7 @@ const revealSelector = [
   '.collection-work-card', '.collection-work-group-intro', '.collection-work-row', '.collection-collaborate',
   '.collection-product-display', '.collection-product-body', '.collection-system-body', '.collection-principles > *',
   '.collection-journal-masthead', '.collection-latest-story', '.collection-note-entry', '.collection-next > div:last-of-type',
-  '.note-piece', '.note-autograph',
+  '.note-piece', '.note-autograph', '.partner-chapter h2', '.partner-prose h3', '.partner-entry',
   '.work-directory-case', '.work-directory-product', '.article-directory-link', '.about-reading-photo',
   '.consulting-direction', '.collaboration-reading-heading', '.chapter-subject', '.about-reading-chapter > header > h2',
   '.case-cover-copy > *', '.case-cover-photo', '.case-chapter', '.case-next',
@@ -58,7 +58,7 @@ export function observeSiteMotion(root: HTMLElement, revealed: WeakSet<Element>)
       fade.onfinish = () => running.delete(element);
       return;
     }
-    const illustrated = element.matches('.work-directory-case, .article-directory-link, .chapter-subject, .about-reading-photo, .collaboration-reading-heading, .work-directory-product, .consulting-direction');
+    const illustrated = element.matches('.work-directory-case, .article-directory-link, .chapter-subject, .about-reading-photo, .collaboration-reading-heading, .work-directory-product, .consulting-direction, .partner-entry, .partner-prose h3');
     const animation = illustrated ? element.animate([
       { opacity: .45, translate: '0 22px' },
       { opacity: 1, translate: '0 0' },

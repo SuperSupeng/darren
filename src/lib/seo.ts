@@ -1,4 +1,5 @@
 import { getAboutCopy } from './about';
+import { getCollaborationCopy } from './collaboration-copy';
 import type { Metadata } from 'next';
 import { defaultLocale, isLocale, locales, type Locale } from '@/i18n/config';
 import { getPostsBySeries, type BlogPost } from '@/lib/blog';
@@ -384,7 +385,7 @@ export function homeStructuredData(locale: string) {
 }
 
 export function collaborationStructuredData(locale: string) {
-  const { collaboration } = getSiteContent(locale).home;
+  const collaboration = getCollaborationCopy(locale);
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -392,7 +393,12 @@ export function collaborationStructuredData(locale: string) {
       {
         '@type': 'ContactPage',
         name: collaboration.title,
-        description: collaboration.intro,
+        description: collaboration.description,
+        hasPart: [
+          { '@type': 'WebPageElement', name: collaboration.ventures.title, url: absoluteLocalizedUrl(locale, collaborateHref) + '#ventures' },
+          { '@type': 'WebPageElement', name: collaboration.consulting.title, url: absoluteLocalizedUrl(locale, collaborateHref) + '#consulting' },
+          { '@type': 'WebPageElement', name: collaboration.speaking.title, url: absoluteLocalizedUrl(locale, collaborateHref) + '#speaking' },
+        ],
         url: absoluteLocalizedUrl(locale, collaborateHref),
         inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
         isPartOf: { '@id': `${siteUrl}/#website` },
