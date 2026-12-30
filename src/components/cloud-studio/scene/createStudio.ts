@@ -8,6 +8,7 @@ import { ProductLab } from './ProductLab';
 import { Library, CommunityWall } from './Library';
 import { Terrace } from './Terrace';
 import { FirstPerson, type MoveDirection } from './FirstPerson';
+import { courtyardView, sampleFlight } from './cameraFlight';
 import { PLACEMENT } from './layout';
 import { VisitController } from './VisitController';
 import type { ActivityId, ActivityCommand, VisitState } from '../activities';
@@ -83,6 +84,7 @@ export async function createStudio(
     sampling = true,
     demandOnly = false;
   let night = Number(options.night);
+  let framing = 0;
   let lastTime = 0,
     elapsed = 0,
     meterStart = 0,
@@ -117,19 +119,7 @@ export async function createStudio(
   let savedWalk: { position: T.Vector3; quaternion: T.Quaternion; fov: number } | null = null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let observer: ResizeObserver | undefined;
-  const getView = (zone: Zone) => {
-    const view = VIEWS[zone],
-      target = new T.Vector3(...view.target);
-    const aspect = host.clientWidth / Math.max(host.clientHeight, 1);
-    if (zone === 'overview') {
-      const portrait = aspect < 1.06;
-      target.set(portrait ? 0 : -3.45, portrait ? 3.6 : 2.95, 1.7);
-      const offset = new T.Vector3(-9, 5.19, 40).multiplyScalar(Math.min(1.78, Math.max(1, 1.32 / aspect)));
-      return { target, position: target.clone().add(offset) };
-    }
-    return { target, position: target.clone().add(new T.Vector3(...view.offset)) };
-  };
-  const initial = getView('overview');
+  const initial = courtyardView('overview', camera.aspect);
   camera.position.copy(initial.position);
   controls.target.copy(initial.target);
   controls.update();
@@ -153,15 +143,27 @@ export async function createStudio(
     if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
     request();
   }
+  // Keep the pivot and hit tests on the subject, framing it beside the detail
+  // card on desktop and underneath it in portrait. Never back into a wall.
+  function frameSubject(width: number, height: number) {
+    const side = width > 700;
+    const fit = T.MathUtils.clamp(camera.aspect / (side ? 1.55 : 1.06), .38, 1);
+    camera.zoom = T.MathUtils.lerp(1, fit, framing);
+    if (framing) {
+      camera.setViewOffset(width, height, side ? -Math.min(190, width * .16) * framing : 0,
+        side ? 0 : -height * .13 * framing, width, height);
+    } else camera.clearViewOffset();
+  }
   function resize() {
     const width = host.clientWidth,
       height = host.clientHeight;
     if (!width || !height || disposed) return;
     const rotated = camera.aspect < 1.06 !== width / height < 1.06;
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    frameSubject(width, height);
     if (rotated && !visit?.cameraOwned && settings.mode === 'orbit' && active === 'overview') {
-      const view = getView(active);
+      transition = null;
+      const view = courtyardView(active, camera.aspect);
       camera.position.copy(view.position);
       controls.target.copy(view.target);
       controls.update();
@@ -174,7 +176,7 @@ export async function createStudio(
     visit?.end(true);
     callbacks.select(zone);
     active = zone;
-    const view = getView(zone);
+    const view = courtyardView(zone, camera.aspect);
     if (settings.mode === 'walk') {
       request();
       return;
@@ -346,13 +348,17 @@ export async function createStudio(
       camera.position.length() < 20 || settings.mode === 'walk' || !!visit?.cameraOwned || !settings.roof;
     const close = (x: number, z: number) =>
       near &&
-      ((!settings.roof && active === 'overview') || Math.hypot(camera.position.x - x, camera.position.z - z) < 9.5);
+      ((!settings.roof && active === 'overview') ||
+        Math.hypot(camera.position.x - x, camera.position.z - z) < (transition ? 14 : 9.5));
     if (desk) desk.group.visible = close(0, -6);
     if (wall) wall.group.visible = close(0, -9);
     if (terrace) terrace.group.visible = close(8.6, 8.9);
     if (products) products.group.visible = close(8, -2);
     if (library) library.group.visible = close(-8, -2);
-    world?.update(elapsed, night, settings.mode === 'walk' || settings.roof, camera.position.length() > 16);
+    const outside = Math.hypot(camera.position.x, camera.position.z) > 18;
+    const closed = settings.mode === 'walk' ||
+      (settings.roof && (outside || (!transition && !visit?.cameraOwned)));
+    world?.update(elapsed, night, closed, camera.position.length() > 16);
     fill.intensity = 2.5 - night * 0.66;
     keyLight.intensity = 2.15 - night * 0.28;
     renderer.render(scene, camera);
@@ -366,10 +372,9 @@ export async function createStudio(
     const animated = !settings.paused && !reduced.matches && !demandOnly;
     if (animated) elapsed += dt;
     if (transition) {
-      const t = Math.min((now - transition.start) / 1050, 1),
-        eased = 1 - (1 - t) ** 3;
-      camera.position.lerpVectors(transition.from, transition.to, eased);
-      controls.target.lerpVectors(transition.targetFrom, transition.target, eased);
+      const t = animated ? Math.min((now - transition.start) / 1200, 1) : 1;
+      const progress = sampleFlight(camera.position, transition.from, transition.to, t);
+      controls.target.lerpVectors(transition.targetFrom, transition.target, progress);
       if (t === 1) transition = null;
     }
     const instant = settings.paused || reduced.matches;
@@ -377,6 +382,12 @@ export async function createStudio(
     const teaChanging = terrace?.update(elapsed, dt, instant),
       bookChanging = library?.update(dt, instant);
     const visitChanging = visit?.update(dt);
+    const inset = settings.mode === 'orbit' && active !== 'overview' && !visit?.cameraOwned ? 1 : 0;
+    if (inset !== framing && host.clientWidth && host.clientHeight) {
+      framing = animated ? T.MathUtils.damp(framing, inset, 9, dt) : inset;
+      if (Math.abs(framing - inset) < .001) framing = inset;
+      frameSubject(host.clientWidth, host.clientHeight);
+    }
     const changing = visit?.cameraOwned
       ? controls.enabled && controls.update()
       : settings.mode === 'orbit'
@@ -503,6 +514,7 @@ export async function createStudio(
     paint();
     canvas.style.visibility = '';
     await checkpoint(55);
+    kit.prepareMaterials();
     desk = AgentDesk(kit);
     products = ProductLab(kit);
     scene.add(place(desk.group, PLACEMENT.work), place(products.group, PLACEMENT.products));

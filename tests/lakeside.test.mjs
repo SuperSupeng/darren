@@ -4,6 +4,40 @@ import test from 'node:test';
 const require = createRequire(import.meta.url);
 const { Kit } = require('../src/components/cloud-studio/scene/kit.ts');
 const { lakeside } = require('../src/components/cloud-studio/scene/Lakeside.ts');
+const { zones } = require('../src/components/cloud-studio/config.ts');
+const { courtyardView, sampleFlight } = require('../src/components/cloud-studio/scene/cameraFlight.ts');
+const { Raycaster, Vector3 } = require('three');
+
+test('courtyard flights and their landing views clear the actual walls and foliage', () => {
+  const kit = new Kit();
+  try {
+    const world = lakeside(kit);
+    // The dome, mirrored geometry and removable roofs are not obstacles inside the yard.
+    const obstacles = world.group.children.filter(node => node.isMesh && node.geometry.attributes.pigment);
+    assert.ok(obstacles.some(mesh => mesh.userData.zone === 'products'));
+    const position = new Vector3(), direction = new Vector3();
+    const ray = new Raycaster();
+    ray.far = 2;
+    for (const aspect of [16 / 9, 390 / 844]) {
+      for (const [i, source] of zones.entries()) {
+        if (aspect < 1 && source !== 'overview') continue; // Only the overview changes in portrait.
+        const start = courtyardView(source, aspect);
+        for (const destination of zones.slice(i + 1)) {
+          const end = courtyardView(destination, aspect);
+          for (let step = 0; step <= 24; step++) {
+            const t = sampleFlight(position, start.position, end.position, step / 24);
+            direction.lerpVectors(start.target, end.target, t).sub(position).normalize();
+            ray.set(position, direction);
+            assert.equal(ray.intersectObjects(obstacles, false).length, 0, `${source} → ${destination}, step ${step}`);
+          }
+          assert.ok(position.distanceTo(end.position) < 1e-6);
+        }
+      }
+    }
+  } finally {
+    kit.dispose();
+  }
+});
 
 test('the courtyard exterior fits a single pass and mirrors share buffers', () => {
   const kit = new Kit();

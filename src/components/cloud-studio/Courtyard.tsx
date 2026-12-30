@@ -87,7 +87,12 @@ export default function Courtyard({ locale, onRoom }: { locale: string; onRoom: 
   }, [attempt, locale]);
 
   function focus(zone: Zone) { setSelected(zone); api.current?.focus(zone); }
-  function switchMode(next: ExploreMode) { setMode(next); setSelected('overview'); setHovered(null); }
+  function switchMode(next: ExploreMode) {
+    if (next === mode) return focus('overview');
+    setMode(next);
+    setSelected('overview');
+    setHovered(null);
+  }
   const href = (path: string) => lighting === 'evening' ? `${path.split('#')[0]}?light=evening${path.includes('#') ? `#${path.split('#')[1]}` : ''}` : path;
   const loadingLabel = progress < 18 ? zh ? '正在打开工作室' : 'Opening the studio' : progress < 49 ? zh ? '正在构建山景与建筑' : 'Shaping the landscape' : progress < 82 ? zh ? '正在布置工作室' : 'Arranging the studio' : zh ? '正在准备光照与画面' : 'Preparing the light';
 

@@ -6,6 +6,27 @@ export function Terrace(k: Kit) {
   const group = new T.Group(); group.name = 'Terrace'; group.userData.zone = 'terrace';
   const m = k.palette;
   const furniture = new T.Group(); group.add(furniture);
+  // Leave light under the seat and between the slats. The outer dimensions
+  // match the bench footprint used by the walking controller.
+  const seat = new T.Group();
+  seat.position.set(7.6, .11, 2.68);
+  furniture.add(seat);
+  k.block(seat, [0, .33, 0], [.88, .09, 2.18], m.wood);
+  for (const side of [-1, 1]) {
+    for (const x of [-.36, .36]) {
+      const h = x > 0 ? 1.22 : .64;
+      k.block(seat, [x, h / 2, side * 1.02], [.075, h, .075], m.wood);
+      k.block(seat, [x, .065, side * 1.02], [.08, .04, .08], m.brass);
+    }
+    k.block(seat, [0, .66, side * 1.02], [.84, .065, .11], m.oak);
+    k.block(seat, [-.04, .47, side * .485], [.75, .18, .95], m.green);
+    const back = k.block(seat, [.226, .79, side * .485], [.16, .52, .91], m.linen);
+    back.rotation.z = -.13;
+  }
+  for (let i = -6; i <= 6; i++)
+    k.block(seat, [.36, .78, i * .15], [.04, .86, .067], m.wood);
+  k.block(seat, [.36, 1.22, 0], [.1, .065, 2.18], m.oak);
+  k.contact(seat, [0, .005, 0], 1.4, 2.8, .36);
   const teaChair = chair(k, furniture, [5.7, .12, 2.1], .5); teaChair.scale.y = .7;
   for (const x of [-.31,.31]) {
     k.block(teaChair,[x,.92,-.015],[.045,.045,.6],m.wood);
@@ -25,7 +46,7 @@ export function Terrace(k: Kit) {
     k.block(furniture, [x, height(.99), z], [.52 * scale, .08 * scale, .52 * scale], m.dark);
   }
   k.batch(furniture);
-  k.contact(group,[6.4,.018,-1.3],2.6,2.6,.19);
+  k.contact(group,[6.3,.116,3.2],1.85,1.6,.38);
   return {
     group,
     get teaState() { return service.teaState; },

@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { locales } from '@/i18n/config';
 import JsonLd from '@/components/JsonLd';
+import DetailTitle from '@/components/DetailTitle';
 import { articleBody, articleDestination, type ReadingSection } from '@/lib/article-reading';
 import { journalEntries } from '@/lib/journal';
 import ReadingTools, { CopyArticle } from '@/components/blog/ReadingTools';
@@ -88,7 +89,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
             <article className="reading-sheet" id="article-top">
               <header className="reading-header">
                 {post.tags.length > 0 && <div className="interior-tags">{post.tags.map(tag => <span key={tag}>{tag}</span>)}</div>}
-                <h1>{post.title}</h1>
+                <DetailTitle title={post.title} locale={locale} />
                 {post.slug === 'changzhi-small-city-ai' || post.slug === 'jindongnan-travel-notes' ? null : <p className="reading-deck">{post.description}</p>}
                 <div className="reading-byline">
                   <ArticleDate post={post} locale={locale} />

@@ -14,12 +14,14 @@ export function lakeLight(kit: Kit) {
       attribute vec4 pigment;
       varying vec3 tint;
       varying vec3 at;
+      varying float board;
       uniform float dusk;
       void main(){
         vec3 p = position;
         at = p;
         vec3 dark = pigment.rgb * vec3(.28,.365,.545) + vec3(.018,.041,.10);
-        tint = mix(pigment.rgb, mix(dark, vec3(1.,.62,.24) + .26 * pigment.rgb, pigment.w), dusk);
+        board = max(-pigment.w,0.);
+        tint = mix(pigment.rgb, mix(dark, vec3(1.,.62,.24) + .26 * pigment.rgb, max(0.,pigment.w)), dusk);
         ${mirror ? 'p.y = -1.6 - p.y;' : ''}
         vec4 view = modelViewMatrix * vec4(p, 1.);
         gl_Position = projectionMatrix * view;
@@ -27,6 +29,7 @@ export function lakeLight(kit: Kit) {
         fragmentShader: `
       varying vec3 tint;
       varying vec3 at;
+      varying float board;
       uniform float dusk, seconds;
       void main(){
         vec3 mist = mix(vec3(.99,.89,.71),vec3(.36,.50,.64),dusk);
@@ -44,6 +47,18 @@ export function lakeLight(kit: Kit) {
         if(length(q)<54.){
           color*=1.-foot*(.15+.22*(1.-shadow))*(1.-smoothstep(16.,20.,length(q)));
           color*=.91+.07*sin(q.x*1.14+q.y*.52+at.y)+.06*cos(at.z*1.32-q.x);
+          if(board>.5){
+            // Grain and light through the lattice stay attached to the timber
+            // as the visitor walks. Fade fine detail in distant views.
+            float closeUp=1.-smoothstep(7.,18.,distance(cameraPosition,at));
+            float grainPhase=q.y*83.+2.*sin(q.x*2.+q.y*5.)+.65*sin(q.x*6.);
+            vec2 edge=abs(vec2(q.x,q.y+6.9))-vec2(3.8,4.1);
+            float wall=min(max(edge.x,edge.y),max(room.x,room.y));
+            float bars=abs(fract(2.65*(q.x-.42*q.y))-.5);
+            float sun=smoothstep(.05,.14,bars)*smoothstep(-3.,-.7,wall)*(1.-smoothstep(-.1,.12,wall));
+            color*=1.-.27*smoothstep(-.68,.06,wall)+closeUp*(.022*sin(grainPhase)+.013*sin(grainPhase*2.8));
+            color+=vec3(.14,.105,.06)*sun*(1.-dusk)*closeUp;
+          }
           color+=softLight*vec3(.58,.265,.064)*(.14+dusk*.86);
           color+=.068*vec3(1.,.58,.23)*(1.-dusk)*smoothstep(1.,8.,at.y);
         }else{

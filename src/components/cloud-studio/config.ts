@@ -3,12 +3,12 @@ export type Quality = 'auto' | 'low' | 'high';
 export type Point = [number, number, number];
 
 export const VIEWS: Record<Zone, { target: Point; offset: Point }> = {
-  overview: { target: [0, -.25, -.5], offset: [29, 27, 34] },
-  agents: { target: [-.5, .92, -5.4], offset: [3.5, 3.1, 2.25] },
-  products: { target: [8.35, 1.08, -2.45], offset: [-.3, 2, 5.45] },
-  library: { target: [-8.75, .82, -1.9], offset: [1.3, 3.75, 3.6] },
-  community: { target: [.25, 1.75, -10.25], offset: [.2, .65, 4.9] },
-  terrace: { target: [8.85, .7, 8.65], offset: [.55, 2.45, 4.25] },
+  overview: { target: [-3.45, 2.95, 1.7], offset: [-9, 5.19, 40] },
+  agents: { target: [-.65, 1, -5.24], offset: [2.35, 3.45, 1.86] },
+  products: { target: [8.35, 1.14, -2.45], offset: [-1.2, 2.25, 4.05] },
+  library: { target: [-8.75, .92, -2.15], offset: [1.4, 3.15, 3.25] },
+  community: { target: [.25, 1.74, -10.45], offset: [.38, 1.4, 5.95] },
+  terrace: { target: [8.65, .78, 8.9], offset: [.9, 2.3, 3.1] },
 };
 
 export const LIMITS = { minDistance: 3.5, maxDistance: 76, minPolar: .24, maxPolar: Math.PI / 2 - .08 };

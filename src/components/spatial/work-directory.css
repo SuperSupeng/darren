@@ -363,6 +363,9 @@ body:has(.folio dialog[open]) {
 .folio .rumata {
   padding: 8% 2.4% 0;
 }
+.folio .rumata h2:lang(zh) {
+  word-break: keep-all;
+}
 .folio .ruma {
   transform: rotate(2.4deg);
   background: #fffcf1;
@@ -1340,7 +1343,8 @@ body:has(.folio dialog[open]) {
 .folio .print-rack a:first-child img {object-position:15% 50%}
 .folio .print-rack strong {display:flex;align-items:baseline;gap:8px;padding:.83em 0 .25em;
   font:530 clamp(14px,1.25vw,18px)/1.45 var(--text);overflow-wrap:anywhere}
-.folio .print-rack i {font:italic 1.05em var(--en);color:#b73a13}
+.folio .print-rack strong:lang(zh) {word-break:keep-all}
+.folio .print-rack i {font:italic 1.05em var(--en);color:#b73a13;white-space:nowrap}
 .folio .feature {position:relative}
 .folio .exhibit-anchor {position:absolute;top:0}
 .folio #selected :is(article,.exhibit-anchor) {scroll-margin-top:7vh}

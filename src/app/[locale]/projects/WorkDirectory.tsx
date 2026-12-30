@@ -76,6 +76,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
     village = find(town);
   const related = story?.related ? directory.get(story.related) : undefined;
   const byGroup = (name: Group) => entries.filter((e) => name === 'all' || e.group === name);
+  const detailPath = (item: Entry) => group === 'all' ? item.path : `${item.path}?from=${group}`;
   const intro = t('作品介绍', 'Project story');
   // Keep old studio links, deep links to archive entries and language switches working.
   useEffect(() => {
@@ -396,7 +397,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
                 className="row"
                 key={item.id}
                 id={(item.url ? 'product-' : 'case-') + item.id}
-                href={'/' + locale + item.path}
+                href={'/' + locale + detailPath(item)}
                 onClick={(e) => open(e, item)}
                 aria-haspopup="dialog"
               >
@@ -483,7 +484,7 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
                   {t('阅读完整文章', 'Read the essay')} <Arrow />
                 </Link>
               )}
-              <Link className={!story.url && story.id !== 'agent-speaking' ? 'cta' : 'line'} href={story.path}>
+              <Link className={!story.url && story.id !== 'agent-speaking' ? 'cta' : 'line'} href={detailPath(story)}>
                 {story.url ? t('独立页面', 'Project page') : story.action} <Arrow />
               </Link>
               {story.id === 'agent-speaking' && (

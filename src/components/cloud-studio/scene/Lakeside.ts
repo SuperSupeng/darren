@@ -13,8 +13,10 @@ const ink = 0x1d3234,
   paper = 0xffdfa1,
   lamp = 0xff642d;
 const soft = 0x657462,
-  stone = 0x88978c;
-const light = (color: Paint) => (color === lamp ? 0.84 : color === paper ? 0.72 : color === trim ? 0.28 : 0);
+  stone = 0x88978c,
+  boards = 0xb7845d;
+// The fourth channel distinguishes floorboards from unlit paint and glowing paper.
+const light = (color: Paint) => (color === boards ? -1 : color === lamp ? 0.84 : color === paper ? 0.72 : color === trim ? 0.28 : 0);
 const point = (x: number, y: number, z: number): Point => [x, y, z];
 
 // Build directly into flat, shaded triangles. A brush is a draw batch, never
@@ -96,8 +98,20 @@ type Brush = ReturnType<typeof brush>;
 
 function lantern(p: Brush, x: number, y: number, z: number, scale = 1) {
   p.twig([x, y + 0.22 * scale, z], [x, y + 0.82 * scale, z], 0.016, 0.016, ink);
-  p.stoneAt(x, y, z, 0.225 * scale, 0.31 * scale, 0.225 * scale, lamp);
-  for (const s of [-1, 1]) p.box(x, y + s * 0.255 * scale, z, 0.24 * scale, 0.085 * scale, 0.24 * scale, trim);
+  const ring = (i: number, h: number, radius: number): Point => [
+    x + scale * radius * Math.cos(i * tau / 12), y + h * scale, z + scale * radius * Math.sin(i * tau / 12),
+  ];
+  for (let i = 0; i < 12; i++) {
+    for (const s of [-1, 1]) {
+      const a = (j: number) => ring(j, 0, .225);
+      const b = (j: number) => ring(j, s * .16, .196);
+      const c = (j: number) => ring(j, s * .24, .105);
+      const tone = (.92 + .08 * (i % 2)) * (s > 0 ? 1.05 : .86);
+      p.quad(a(i), a(i + 1), b(i + 1), b(i), lamp, tone);
+      p.quad(b(i), b(i + 1), c(i + 1), c(i), lamp, tone * .83);
+      p.quad(c(i), c(i + 1), ring(i + 1, s * .29, .11), ring(i, s * .29, .11), trim);
+    }
+  }
   p.twig([x, y - 0.28 * scale, z], [x, y - 0.54 * scale, z], 0.018, 0.032, red);
 }
 
@@ -106,7 +120,7 @@ function roof(p: Brush, x: number, y: number, z: number, w: number, d: number, h
   const ridge = Math.max(0.18, w * 0.55);
   const at = (side: number, u: number, v: number, lift = 0): Point => {
     const a = ridge + (w - ridge) * v;
-    const corner = side % 2 ? Math.abs(u) : Math.abs(u) * v;
+    const corner = Math.abs(u) * v;
     const rise = h * (1 - v) ** 2 + h * 0.13 * (1 - v) + 0.19 * h * Math.pow(corner, 5) * v;
     const dir = side < 2 ? 1 : -1;
     return [x + (side % 2 ? a * dir : u * a), y + rise + lift, z + (side % 2 ? d * v * u : d * v * dir)];
@@ -131,7 +145,12 @@ function roof(p: Brush, x: number, y: number, z: number, w: number, d: number, h
         );
       }
       p.quad(at(side, u, 1), at(side, t, 1), at(side, t, 1, -0.19), at(side, u, 1, -0.19), ink);
-      p.quad(at(side, u, 1, -0.12), at(side, t, 1, -0.12), at(side, t, 1, -0.16), at(side, u, 1, -0.16), trim);
+      const lip = (v: number, y: number) => at(side, v, 1.006, y);
+      p.quad(lip(u, -.12), lip(t, -.12), lip(t, -.16), lip(u, -.16), trim);
+      // A scalloped drip edge follows the sweep of the roof.
+      const mid = (u + t) / 2;
+      p.face(lip(u, -.016), lip(t, -.016), lip(mid, -.098), 0x668584);
+      p.face(lip(mid - .012, -.04), lip(mid + .012, -.04), lip(mid, -.078), ink);
       if (side % 2 === 0)
         p.box(x + (u + 1 / count) * w, y - 0.2, z + (side === 0 ? 1 : -1) * (d - 0.38), 0.115, 0.15, 0.62, wood);
     }
@@ -195,15 +214,27 @@ function room(
         const n = Math.ceil((b - a) / 1.63),
           span = (b - a) / n;
         wall((a + b) / 2, 0.42, b - a, 0.84, upper ? wood : 0xc9b592);
+        wall((a + b) / 2, .105, b - a, .19, wood, .17);
+        wall((a + b) / 2, .21, b - a, .024, trim, .178);
         wall((a + b) / 2, 0.84, b - a, 0.1, wood, 0.22);
         wall((a + b) / 2, (height + 0.44) / 2, b - a, height - 1.27, paper, 0.08);
         for (let i = 0; i < n; i++) {
           const u = a + span * i;
+          // Recessed timber panels below the paper windows.
+          const center = u + span / 2;
+          wall(center, .49, span - .16, .51, 0x784630, .155);
+          wall(center, .49, span - .28, .39, 0x9e6442, .16);
           for (let j = 1; j < 4; j++)
             wall(u + (j * span) / 4, (height + 0.44) / 2, 0.04, height - 1.27, wood, 0.125);
           for (const h of [1.15, height - 0.85]) wall(u + span / 2, h, span, 0.065, wood, 0.14);
         }
-        for (let i = 0; i <= n; i++) wall(a + i * span, height / 2, 0.18, height, red, 0.215);
+        for (let i = 0; i <= n; i++) {
+          const post = a + i * span;
+          wall(post, height / 2, .18, height, red, .215);
+          wall(post, .13, .23, .26, ink, .265);
+          wall(post, height - .75, .32, .14, wood, .33);
+          wall(post, height - .65, .45, .07, trim, .39);
+        }
       }
       wall(0, height - 0.44, width * 2, 0.39, wood, 0.27);
       wall(0, height - 0.55, width * 2, 0.045, trim, 0.28);
@@ -221,7 +252,8 @@ function room(
     }
   }
   floor(p, 0.12, top, w, d);
-  p.box(x, 0.065, z, w * 2 + 0.6, 0.13, d * 2 + 0.6, 0xae7950);
+  p.box(x, .065, z, w * 2 + .6, .13, d * 2 + .6, wood);
+  floorboards(p, x, .131, z, w, d);
   if (tower) {
     roof(cap, x, top + 0.1, z, w + 1.35, d + 1.2, 1.22);
     // The upper storey belongs to the removable roof.
@@ -235,6 +267,18 @@ function room(
     floor(cap, top + 1.47, 3.08, 2.9, 2.54, true);
     roof(cap, x, top + 4.6, z, 4.55, 4.02, 2.28);
   } else roof(cap, x, top + 0.1, z, w + 0.87, d + 0.84, 1.74);
+}
+
+function floorboards(p: Brush, x: number, y: number, z: number, w: number, d: number) {
+  const count = Math.round(2 * d / .32);
+  const row = 2 * d / count;
+  for (let i = 0; i < count; i++) {
+    const back = z - d + i * row, front = back + row - .007;
+    const joint = x + w * Math.sin(i * 2.4) * .66;
+    for (const [a, b] of [[x - w, joint], [joint + .006, x + w]]) {
+      p.quad([a, y, back], [a, y, front], [b, y, front], [b, y, back], boards, .93 + .046 * Math.sin(i * 15.2 + a));
+    }
+  }
 }
 
 function maple(p: Brush, rand: () => number, x: number, z: number, h: number, pine = false, base = 0) {
@@ -266,17 +310,32 @@ function maple(p: Brush, rand: () => number, x: number, z: number, h: number, pi
         cz = c[2] + Math.sin(j * 1.4) * radius * 0.63;
       const cy = c[1] + rand() * radius * 0.49;
       const k = Math.min(3, Math.floor(i * 0.135 + rand() * 2.7));
-      p.stoneAt(cx, cy, cz, size, size * (pine ? 0.32 : 0.72), size * 0.87, colors[k], rand());
+      // Broad, irregular fans with a darker underside. Separate the silhouettes
+      // of the flat pine sprays and the more upright maple clusters.
+      const twist = rand() * tau;
+      const fan = (n: number) => {
+        const a = twist + tau * (n % 10) / 10;
+        const reach = size * (.81 + .2 * Math.sin(7 * a + twist) + .11 * Math.cos(3 * a));
+        return point(cx + reach * Math.cos(a), cy + size * (.09 * Math.cos(a * 4) + .1 * Math.sin(a)), cz + .9 * reach * Math.sin(a));
+      };
+      const crown = point(cx - size * .19, cy + size * (pine ? .27 : .56), cz + size * .13);
+      const shade = point(cx + size * .09, cy - size * (pine ? .2 : .4), cz);
+      for (let n = 0; n < 10; n++) {
+        const a = fan(n), b = fan(n + 1);
+        p.face(a, b, crown, colors[k], .85 + .15 * Math.cos(n + twist), 1.28);
+        p.face(b, a, shade, colors[k], .79, .57);
+      }
       for (let n = 0; n < 18; n++) {
         const t = rand() * tau,
-          dist = (0.52 + rand() * 0.7) * size;
+          dist = (0.31 + rand() * 0.83) * size;
         const l = cx + Math.cos(t) * dist,
           v = cz + Math.sin(t) * dist;
-        const b = cy + (0.58 - (dist / size) * 0.43 + rand() * 0.25) * size * (pine ? 0.55 : 1);
+        const b = cy + (.52 - (dist / size) * .58 + rand() * .16) * size * (pine ? .55 : 1);
+        const dx = size * Math.cos(t), dz = size * Math.sin(t);
         p.face(
-          [l, b, v],
-          [l - 0.25 * size, b - 0.12 * size, v + 0.13 * size],
-          [l + 0.13 * size, b - 0.18 * size, v + 0.18 * size],
+          [l - .3 * dx - .13 * dz, b + .11 * size, v - .3 * dz + .13 * dx],
+          [l - .25 * dx + .13 * dz, b + .08 * size, v - .25 * dz - .13 * dx],
+          [l + .12 * dx, b - .09 * size, v + .12 * dz],
           colors[Math.min(3, k + (n % 3 === 0 ? 1 : 0))],
           0.85 + rand() * 0.32,
           0.72,
@@ -435,21 +494,18 @@ export function lakeside(kit: Kit) {
       r.box(x, 0.3, z, 0.34, 0.6, 0.34, ink);
       lantern(r, x + (x < 7 ? 0.48 : -0.48), 2.47, z, 1.12);
     }
-  r.box(8.8, 0.054, 8.5, 5.6, 0.108, 5.6, 0xab7850);
+  r.box(8.8, .054, 8.5, 5.6, .108, 5.6, wood);
+  floorboards(r, 8.8, .11, 8.5, 2.8, 2.8);
   roof(upper, 8.8, 3.52, 8.49, 3.48, 3.45, 1.98);
   add(r, group, 'terrace');
   add(upper, caps, 'terrace');
   // The walkable paths continue to the waterside steps and all four doors.
   for (let i = 0; i < 5; i++)
     garden.stoneAt(-1.94 + 0.51 * i, 0.01, 9.27 + 0.44 * i, 0.82, 0.033, 0.72, 0xafa998, i);
-  // Slender deck seams, cushions, a low seat and a planter in the tea pavilion.
-  for (let i = 0; i < 17; i++) garden.box(8.8, 0.111, 5.85 + 0.33 * i, 5.59, 0.012, 0.012, 0x6a402b);
-  garden.box(9.9, 0.32, 8.38, 0.89, 0.36, 2.21, wood);
-  garden.box(9.9, 0.565, 8.38, 0.88, 0.15, 2.12, 0x6c9088);
-  garden.box(10.3, 0.92, 8.38, 0.13, 0.93, 2.22, wood);
-  garden.box(10.2, 0.95, 8.38, 0.13, 0.64, 2.05, 0xadc6ba);
-  garden.stoneAt(8.7, 0.45, 4.48, 0.65, 0.79, 0.68, 0x475d56);
-  maple(garden, rand, 8.7, 4.48, 2.5, true, 0.94);
+  // Glazed planter on a stepped stone foot.
+  for (const [y, w, h, col] of [[.08,.88,.16,stone],[.27,.65,.26,ink],[.44,.91,.08,stone],[.63,1,.3,0x40605a],[.8,1.08,.065,trim],[.84,.93,.04,0x48432b]])
+    garden.box(8.7, y, 4.48, w, h, w * .76, col);
+  maple(garden, rand, 8.7, 4.48, 2.5, true, .84);
   for (let i = 0; i < 82; i++) {
     const x = rand() * 4.65 - 2.33,
       z = rand() * 4.4 + 0.56;
@@ -469,11 +525,11 @@ export function lakeside(kit: Kit) {
   }
   for (const [x, z, h, pine] of [
     [-11, 8.3, 6.65, 0],
-    [12.3, -3, 8.6, 1],
-    [-5.1, -8, 7.5, 1],
+    [13, -3.8, 7.6, 1],
+    [-7.6, -9.5, 6.3, 1],
     [12, 4.75, 6.05, 0],
     [-12.6, -4.7, 6.55, 1],
-    [6.1, -8, 6.9, 0],
+    [7.15, -9.35, 6.35, 0],
     [1.65, 1.39, 4.6, 0],
     [-9, 12.3, 4.26, 1],
     [4.42, 12, 4.65, 1],

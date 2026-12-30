@@ -9,6 +9,7 @@ import { JSDOM } from 'jsdom';
 const require = createRequire(import.meta.url);
 const { locales, defaultLocale } = require('../src/i18n/config.ts');
 const { routing } = require('../src/i18n/routing.ts');
+const DetailTitle = require('../src/components/DetailTitle.tsx').default;
 const { getPortfolio } = require('../src/lib/portfolio/index.ts');
 const {
   siteUrl,
@@ -558,13 +559,30 @@ test('llms.txt and RSS keep visible titles, and every topic URL is in the sitema
   }
 });
 
+test('article and case titles keep their text and allow soft breaks only between terms', () => {
+  for (const locale of ['zh', 'en']) {
+    const entries = [...getAllPosts(locale), ...getPortfolio(locale).work];
+    for (const { title } of entries) {
+      const html = renderToStaticMarkup(createElement(DetailTitle, { title, locale }));
+      const heading = JSDOM.fragment(html).querySelector('h1');
+      assert.equal(heading.textContent, title);
+      assert.equal(heading.querySelector('br'), null);
+      if (locale === 'en') assert.equal(heading.querySelector('wbr'), null);
+      for (const word of ['组织', '之后', '开发者', '工坊', '时间表', '向量数据库']) {
+        if (title.includes(word)) assert.ok(heading.innerHTML.includes(word), title);
+      }
+      if (title.includes('数字组织实践')) assert.match(heading.innerHTML, /<wbr>数字组织/);
+    }
+  }
+});
+
 test('article and case pages still bind the visible title, summary, and tags', () => {
   const articlePage = fs.readFileSync(new URL('../src/app/[locale]/blog/[slug]/page.tsx', import.meta.url), 'utf8');
-  assert.match(articlePage, /<h1>\{post\.title\}<\/h1>/);
+  assert.match(articlePage, /<DetailTitle title=\{post\.title\} locale=\{locale\} \/>/);
   assert.match(articlePage, /<p className="reading-deck">\{post\.description\}<\/p>/);
   assert.match(articlePage, /post\.tags\.map\(tag =>/);
   const casePage = fs.readFileSync(new URL('../src/app/[locale]/work/[slug]/page.tsx', import.meta.url), 'utf8');
-  assert.match(casePage, /<h1>\{work\.title\}<\/h1>/);
+  assert.match(casePage, /<DetailTitle title=\{work\.title\} locale=\{locale\} \/>/);
   assert.match(casePage, /<p className="interior-lead">\{work\.summary\}<\/p>/);
 });
 

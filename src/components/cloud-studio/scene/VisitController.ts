@@ -2,6 +2,7 @@ import * as T from 'three';
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { ACTIVITIES, INITIAL_VISIT, type ActivityId, type ActivityCommand, type VisitState } from '../activities';
 import { LIMITS, type Zone } from '../config';
+import { sampleFlight } from './cameraFlight';
 import type { Kit } from './kit';
 import type { FirstPerson } from './FirstPerson';
 import type { Terrace } from './Terrace';
@@ -39,8 +40,16 @@ export function VisitController(k: Kit, camera: T.PerspectiveCamera, controls: O
   }
   function advance(dt: number) {
     if (!blend) return;
-    blend.time += dt; const t = Math.min(1, blend.time / .65), ease = t * t * (3 - 2 * t);
-    camera.position.lerpVectors(blend.from, blend.to, ease); camera.quaternion.slerpQuaternions(blend.q0, blend.q1, ease);
+    const longFlight = !options.walk() && blend.from.distanceToSquared(blend.to) > 36;
+    blend.time += dt;
+    const t = Math.min(1, blend.time / (longFlight ? 1 : .65));
+    const ease = longFlight ? sampleFlight(camera.position, blend.from, blend.to, t) : t * t * (3 - 2 * t);
+    if (!longFlight) camera.position.lerpVectors(blend.from, blend.to, ease);
+    camera.quaternion.slerpQuaternions(blend.q0, blend.q1, ease);
+    if (longFlight) {
+      const lift = camera.position.y - T.MathUtils.lerp(blend.from.y, blend.to.y, ease);
+      camera.rotateX(-Math.atan2(lift, 12) * .8);
+    }
     camera.fov = T.MathUtils.lerp(blend.f0, blend.f1, ease); camera.updateProjectionMatrix();
     if (t === 1) { const done = blend.done; blend = null; done(); }
   }

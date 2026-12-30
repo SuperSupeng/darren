@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import ContactActions from '@/components/ContactActions';
+import DetailTitle from '@/components/DetailTitle';
+import DirectoryBackLink from '../../projects/DirectoryBackLink';
 import JsonLd from '@/components/JsonLd';
 import '@/components/spatial/interiors.css';
 import { Link } from '@/i18n/navigation';
@@ -99,12 +101,12 @@ export default async function WorkCasePage({
         <div className="interior-wrap">
           <header className="case-cover">
             <div className="interior-back-link">
-              <Link href="/projects#index" className="interior-text-link">← {copy.back}</Link>
+              <DirectoryBackLink href="/projects#index" className="interior-text-link">← {copy.back}</DirectoryBackLink>
             </div>
             <div className="case-cover-grid">
               <div className="case-cover-copy">
                 <p className="interior-kicker">{work.year} · {work.location}</p>
-                <h1>{work.title}</h1>
+                <DetailTitle title={work.title} locale={locale} />
                 <p className="interior-lead">{work.summary}</p>
                 <div className="case-result-stamp"><span>{copy.result}</span><p>{work.result}</p></div>
               </div>

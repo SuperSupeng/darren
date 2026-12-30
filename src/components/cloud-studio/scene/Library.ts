@@ -76,7 +76,7 @@ export function Library(k: Kit) {
   // A low ceramic vase and a casually stacked pair of journals.
   k.mesh(group,k.geometry(new T.LatheGeometry([[.08,0],[.15,.06],[.16,.24],[.065,.33],[.06,.41]].map(([x,y])=>new T.Vector2(x,y)),24)),m.clay,[-5.7,1.87,1.1]);
   for(let i=0;i<3;i++){const journal=k.block(group,[-5.7,1.9+i*.065,-.5],[.55,.05,.42],colors[i+1]);journal.rotation.y=i*.08-.08;k.block(group,[-5.414,1.9+i*.065,-.5],[.01,.027,.36],m.paper);}
-  k.batch(group);k.contact(group,[-4.65,.143,-2.5],2.9,1.7,.2);group.scale.y=.72;
+  k.batch(group);k.contact(group,[-4.65,.19,-2.5],3.35,2.3,.35);group.scale.y=.72;
   // Add after the room batch: the sheet must remain independently deformable.
   const journal = InteractiveJournal(k); journal.group.position.set(-4.6, 1.294, -2.4); group.add(journal.group);
   return { group, turnPage: journal.turnPage, resetBook: journal.resetBook, update: journal.update,
@@ -95,5 +95,32 @@ export function CommunityWall(k: Kit) {
     k.rod(group, [-.47, y, -4.635], [.97, y, -4.635], y < 2 ? .026 : .019, m.wood);
     for (const x of [-.48, .98]) k.mesh(group, k.geometry(new T.SphereGeometry(.034, 10, 6)), m.dark, [x, y, -4.635], [1, .8, .8]);
   }
+  // The narrow console sits in the existing collision area below the scroll.
+  const table = new T.Group();
+  group.add(table);
+  table.position.set(.25, .14, -4.3);
+  k.timberTop(table, [0, .76, 0], [2.45, .08, .55], m.wood);
+  for (const s of [-1, 1]) {
+    for (const z of [-.19, .19]) k.block(table, [s * 1.08, .36, z], [.085, .72, .085], m.wood);
+    k.block(table, [s * 1.08, .23, 0], [.06, .06, .42], m.oak);
+    k.block(table, [0, .68, s * .19], [2.17, .11, .055], m.oak);
+    k.block(table, [s * 1.2, .83, 0], [.05, .085, .54], m.wood);
+  }
+  for (let i = 0; i < 3; i++) {
+    const folio = k.block(table, [.62, .832 + .064 * i, .02], [.52, .06, .34], [m.green, m.paper, m.clay][i]);
+    folio.rotation.y = .08 * (i - 1);
+  }
+  const vase = [[.085,0],[.14,.06],[.16,.21],[.14,.27],[.06,.36],[.057,.46],[.076,.48],[.045,.49],[.042,.42]];
+  k.mesh(table, k.geometry(new T.LatheGeometry(vase.map(([r,y]) => new T.Vector2(r,y)), 24)), m.ceramic, [-.85,.8,0]);
+  for (const side of [-1, 1]) {
+    const top = -.85 + side * .24;
+    k.rod(table, [-.85,1.22,0], [top,1.67 + side * .09,.05], .01);
+    for (let i = 0; i < 5; i++) {
+      const x = top - side * i * .038, y = 1.67 + side * .09 - i * .071;
+      const leaf = k.mesh(table, k.leaf, i % 2 ? m.leaf : m.lightLeaf, [x + (i % 2 ? .07 : -.07),y,.05], [.105,.024,.042]);
+      leaf.rotation.z = i % 2 ? .6 : -.6;
+    }
+  }
+  k.contact(table, [0, .003, 0], 3, 1.05, .32);
   k.batch(group); return { group };
 }

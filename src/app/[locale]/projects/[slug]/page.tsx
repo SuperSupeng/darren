@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import { Link } from '@/i18n/navigation';
+import DirectoryBackLink from '../DirectoryBackLink';
 import { isLocale } from '@/i18n/config';
 import type { ProductId } from '@/lib/portfolio/directory-types';
 import { getDirectory, productIds, townIds } from '@/lib/portfolio/directory';
@@ -51,9 +52,9 @@ export default async function ProductPage(props: Props) {
       <JsonLd data={productStructuredData(entry, locale)} />
       <main id="main-content" tabIndex={-1} className="folio">
         <article className="product-story">
-          <Link className="back" href={back}>
+          <DirectoryBackLink className="back" href={back}>
             ← {zh ? '作品与实践' : 'All work'}
-          </Link>
+          </DirectoryBackLink>
           <header>
             <h1>{entry.name}</h1>
             <p>

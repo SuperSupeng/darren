@@ -193,6 +193,7 @@
 .spatial-site .case-chapter { border-top-style:dashed; }
 .spatial-site .reading-page .reading-header { padding-bottom:52px; margin-bottom:32px; }
 .spatial-site .reading-header h1 { font-size:clamp(32px,3.5vw,48px); line-height:1.4; text-wrap:pretty; }
+.spatial-site .interior-page h1.chinese-title { word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; }
 .spatial-site .reading-page .interior-tags span { border-radius:20px; padding:6px 14px; background:var(--space-surface); color:var(--chapter-blue); border:0; }
 .spatial-site .reading-page .reading-prose h2 { position:relative; }
 .spatial-site .reading-prose h2::before { content:""; display:block; width:45px; height:5px; border-radius:70% 30%; rotate:-4deg; margin-bottom:13px; background:var(--chapter-orange); }
