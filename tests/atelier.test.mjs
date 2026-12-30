@@ -9,9 +9,9 @@ const { makeFrame } = require('../src/components/cloud-studio/scene/DeskPavilion
 const { Kit } = require('../src/components/cloud-studio/scene/kit.ts');
 const { Box3 } = require('three');
 
-test('all five desk objects and courtyard support deep links, unknown anchors are harmless', () => {
-  for (const name of [...stations,'courtyard']) assert.equal(readView('#'+name), name);
-  for (const hash of ['', '#bad', '#main-content']) assert.equal(readView(hash), 'desk');
+test('desk links open their objects and retired courtyard links land at the desk', () => {
+  for (const name of stations) assert.equal(readView('#'+name), name);
+  for (const hash of ['', '#courtyard', '#bad', '#main-content']) assert.equal(readView(hash), 'desk');
 });
 
 test('the three scenarios produce accurate plans for every allocation in both languages', () => {

@@ -211,7 +211,15 @@ export default function WorkDirectory({ locale, entries, archive }: Props) {
           <nav className="print-rack" aria-label={t('跳到精选作品', 'Jump to a highlight')}>
             {[product, find('aisleping'), festival, rumata, guan].map((item,i) => (
               <a key={item.id} href={'#'+['events','towns','festival','testing','timber'][i]}>
-                <span><Image src={item.photo ?? item.image} fill alt="" sizes="(max-width:760px) 49vw, 20vw" loading="eager" /></span>
+                <span>
+                  <Image
+                    src={item.photo ?? item.image}
+                    fill
+                    alt=""
+                    sizes={item.id === 'globaltechevents' ? '(max-width:760px) 78vw, 32vw' : '(max-width:760px) 49vw, 20vw'}
+                    loading="eager"
+                  />
+                </span>
                 <strong><i aria-hidden="true">0{i+1}</i>{i===1?t('三座像素小镇','Pixel towns'):item.name}</strong>
               </a>
             ))}

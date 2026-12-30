@@ -1338,11 +1338,14 @@ body:has(.folio dialog[open]) {
 .folio .print-rack a:nth-child(4){--tilt:6deg;--offset:1%}
 .folio .print-rack a:nth-child(5){--tilt:12deg;--offset:9%}
 .folio .print-rack a:is(:focus-visible,:hover) {z-index:1;rotate:0deg;translate:0 -10%;scale:1.1;color:#983d23}
-.folio .print-rack a span {display:block;position:relative;aspect-ratio:5/5.7;overflow:hidden;background:#f5eedf}
+.folio .print-rack a span {display:block;position:relative;aspect-ratio:5/4;overflow:hidden;background:#f5eedf}
 .folio .print-rack img {object-fit:cover}
-.folio .print-rack a:first-child img {object-position:15% 50%}
+/* Frame the centered headline below the navigation in the GlobalTechEvents screenshot. */
+.folio .print-rack a[href="#events"] img {min-height:114%;translate:0 -12%}
+.folio .print-rack a[href="#timber"] img {object-fit:contain;background:#faf9f6}
 .folio .print-rack strong {display:flex;align-items:baseline;gap:8px;padding:.83em 0 .25em;
   font:530 clamp(14px,1.25vw,18px)/1.45 var(--text);overflow-wrap:anywhere}
+.folio .print-rack a[href="#events"] strong {flex-wrap:wrap;row-gap:0}
 .folio .print-rack strong:lang(zh) {word-break:keep-all}
 .folio .print-rack i {font:italic 1.05em var(--en);color:#b73a13;white-space:nowrap}
 .folio .feature {position:relative}

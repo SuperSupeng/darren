@@ -25,7 +25,7 @@ export default function SiteChrome({ children, blogLocalesBySlug }: Props) {
       : 'I’m glad we met here.\n\nWhat I love about making things is how it starts with a thought.\nAfter countless attempts, something exists in the world that wasn’t there before.\n\nI hope you enjoy that process, too.\n\nDarren';
     console.info('%c✦  Darren Su   /   云间造物所  %c\n%s\n%s',
       'color:#fff5d8;background:#183e59;padding:5px 10px;border-radius:14px;font-weight:bold',
-      'font:14px/1.9 system-ui', note, new URL(zh ? '/zh/studio#courtyard' : '/en/studio#courtyard', location.origin).href);
+      'font:14px/1.9 system-ui', note, new URL(zh ? '/zh/studio' : '/en/studio', location.origin).href);
   }, []);
   const immersive = usePathname() === '/studio';
   return <StudioSettings>

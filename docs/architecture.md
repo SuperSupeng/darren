@@ -10,7 +10,7 @@
 | 有哪些实际项目 | `/projects` | 产品走 `/projects/[slug]`，案例走 `/work/[slug]` |
 | 具体是怎么做的 | `/blog`、`/blog/topic/[slug]` | 阅读文章、查看原始资料、前往 `/podcast` |
 | 能否一起做事 | `/collaborate` | 讨论新业务、查看 `/consulting` 费用或通过 `/services` 邀请分享 |
-| 想先体验一下 | `/studio` | 试用分工练习、浏览像素小镇或进入 `#courtyard` |
+| 想先体验一下 | `/studio` | 试用分工练习、浏览像素小镇或拆解木构 |
 
 表中的路径省略了 `/zh` 和 `/en`。默认语言是英文。缺少译文的文章只公开已有语言，语言切换不能生成一篇不存在的译文。旧的 `/work` 列表会跳转到 `/projects`，案例详情地址保持有效。
 
@@ -35,10 +35,10 @@
 3. `seo.ts` 为页面生成搜索摘要、分享卡和结构化数据。人物使用稳定的 `/#person` 标识，文章、案例和产品分别使用其规范网址加 `#article`、`#case-study`、`#project`。这些标识用于连接数据，跳转链接仍使用页面地址。
 4. `catalog.json` 的每个语言分组提供个人资料、咨询方式、栏目和专题。既有 `projects` 字段继续返回案例，产品另列在 `products`，文章位于 `articles`。三类详情都提供 `url` 和 `markdown`。引用使用 HTML，读取全文可以使用对应的 `source.md`。HTTP Link 和正文头部都标明原页。
 5. `content-source.ts` 生成 Markdown。保留文章署名、共同创作者、职责和原文链接。活动年份和产品状态不能用作文章发布日期。RSS 输出文章摘要，站点地图只在有修订依据时填写更新时间。
-6. `robots.ts` 管理公开抓取规则。`/privacy` 兼容地址用于隐私说明，不进入内容目录。站点地图收录工作室主页面，昼夜、漫游和视角状态共享同一规范地址。
+6. `robots.ts` 管理公开抓取规则。`/privacy` 兼容地址用于隐私说明，不进入内容目录。站点地图收录工作室主页面，昼夜和书桌视角共享同一规范地址。
 
 ## 互动和性能
 
-首页的 `Summit`、`StudioExperience` 与 `StudioPurpose` 负责山景和滚动故事。工作室的默认书桌提供内容入口，`?view=3d` 进入立体书桌，`#courtyard` 按需加载三维小院。普通文章和项目详情无需初始化 WebGL。
+首页的 `Summit`、`StudioExperience` 与 `StudioPurpose` 负责山景和滚动故事。工作室默认显示插画书桌，旧链接 `#courtyard` 也打开书桌。普通文章和项目详情无需初始化 WebGL。
 
-小院入口是 `cloud-studio/scene/createStudio.ts`。`Lakeside.ts` 负责建筑、山林、水面及共享几何体的倒影，`LakeLight.ts` 负责光照着色。`VisitController.ts` 管理翻书、倒茶和模型拆解。修改场景后运行 `tests/lakeside.test.mjs`，再按 [发布检查](verification.md) 验证实际互动。几何体预算只约束场景复杂度，不能预测每台设备的帧率。
+在工作室切换到 `?view=3d` 时加载立体书桌 `TimberRoom.ts`。木构拆解使用 `DeskPavilion.ts`。修改书桌交互后运行 `tests/atelier.test.mjs`，再按 [发布检查](verification.md) 验证实际互动。

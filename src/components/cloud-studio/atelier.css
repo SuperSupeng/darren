@@ -248,13 +248,11 @@
 }
 
 /* The paper plane is the route into the town collection. */
-.atelier-loading { display:grid; place-items:center; height:100dvh; color:#fff8e9; background:#183e54; letter-spacing:.35em; }
 .atelier .atelier-title { left:11.7%; top:17%; max-width:22vw; }
 .atelier .atelier-title h1 { margin-bottom:.22em; text-wrap:balance; }
 .atelier .atelier-summary { max-width:min(18em,100%); text-wrap:balance; color:#fff9e8; text-shadow:0 1px 4px #2a1506; }
 .atelier .atelier-nav .desk-mode { background:#fff6dc; color:#402818; min-height:40px; }
 .atelier .atelier-nav .desk-mode:hover { background:#ffde9f; }
-.atelier-nav #courtyard { padding:0 13px; }
 .atelier .atelier-pin[data-object=towns] span { top:calc(50% + var(--rise)); bottom:auto; background:#fff7e1; color:#49311d; box-shadow:0 5px 24px #24130040; }
 .atelier .atelier-pin[data-object=towns] span::after { top:auto; bottom:100%; }
 .atelier .atelier-pin[data-object=towns] i { background:#ffc75b; }
@@ -302,7 +300,6 @@
  .atelier .atelier-nav { left:3.5%; right:3.5%; }
  .atelier .atelier-nav nav { padding:3px; font-size:12px; }
  .atelier .atelier-nav nav > * { min-width:34px; }
- .atelier .atelier-nav #courtyard { padding:0 9px; }
  .atelier .atelier-signature svg { width:clamp(55px,18vw,85px); }
  .atelier .atelier-card[open] { width:100%; border-radius:24px 24px 0 0; }
  .atelier .atelier-rubric { padding-block:9px; }

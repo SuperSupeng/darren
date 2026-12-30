@@ -7,17 +7,12 @@ import { createEmailHref } from '@/lib/contact';
 import { contactEmail } from '@/lib/site-config';
 import Signature from '../spatial/Signature';
 import { useStudioSettings } from '../spatial/StudioSettings';
-import dynamic from 'next/dynamic';
 import TownAlbum, { type TownCard } from './TownAlbum';
 import type { StudioContent } from '../studio/types';
 import Pavilion from './Pavilion';
 import VirtualDesk from './VirtualDesk';
 import { deskCopy, division, draftLetter, readView, stations, topics, type Station, type Topic, type View } from './workbench';
 import './atelier.css';
-
-const Courtyard = dynamic(() => import('./Courtyard'), {
-  loading: () => <div role="status" className="atelier-loading">···</div>,
-});
 
 // Coordinates in the uncropped still. Markers travel with the objects, including on touch screens.
 const points: Record<Station, [number, number]> = {
@@ -55,8 +50,7 @@ function switchDesk(spatial: boolean) {
 }
 const startView = (): View => 'desk';
 function go(view: View) {
-  const from = getView();
-  if (view === 'desk' || (from !== 'desk' && from !== 'courtyard' && view !== 'courtyard')) {
+  if (view === 'desk' || getView() !== 'desk') {
     const url = new URL(window.location.href);
     url.hash = view === 'desk' ? '' : view;
     window.history.replaceState(window.history.state, '', url);
@@ -102,8 +96,7 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
   const night = lighting === 'evening';
   const view = useSyncExternalStore(subscribe, getView, startView);
   const spatial = useSyncExternalStore(subscribe, getSpatial, () => false);
-  const touring = view === 'courtyard';
-  const station = view === 'desk' || touring ? null : view;
+  const station = view === 'desk' ? null : view;
   const dialog = useRef<HTMLDialogElement>(null);
   const panorama = useRef<HTMLDivElement>(null);
   const [lift, setLift] = useState(0);
@@ -140,7 +133,7 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
     if (!el) return;
     const center = () => {
       const selected = readView(location.hash);
-      const aim = selected === 'desk' || selected === 'courtyard' ? .583 : points[selected][0] / 100;
+      const aim = selected === 'desk' ? .583 : points[selected][0] / 100;
       el.scrollLeft = el.scrollWidth * aim - el.clientWidth / 2;
     };
     center();
@@ -148,9 +141,7 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
     const resize = new ResizeObserver(center);
     resize.observe(el);
     return () => resize.disconnect();
-  }, [touring, spatial]);
-
-  if (view === 'courtyard') return <Courtyard locale={locale} onRoom={zone => go(zone === 'overview' ? 'desk' : zone)} />;
+  }, [spatial]);
 
   const model = content.build.find(item => item.id === 'guanmu');
   const compactLabels = zh ? ['分工', '木屋', '小镇', '手记', '现场', '写信'] : ['AI', 'Model', 'Towns', 'Notes', 'Visits', 'Write'];
@@ -173,7 +164,6 @@ export default function CloudStudio({ locale, content, podcast, towns }: { local
       <Link className="atelier-signature" href={href('/')} aria-label={zh ? '返回首页' : 'Home'}><Signature/><span>← {zh ? '首页' : 'Home'}</span></Link>
       <nav aria-label={zh ? '工作室设置' : 'Studio controls'}>
         <button className="desk-mode" onClick={() => switchDesk(!spatial)}><Icon name="cube"/>{spatial ? (zh ? '全景' : 'Photo') : (zh ? '3D 书桌' : '3D desk')}</button>
-        <button id="courtyard" onClick={() => go('courtyard')}>{zh ? '3D 小院' : '3D tour'}</button>
         <button onClick={() => setLighting(night ? 'day' : 'evening')} aria-label={zh ? '切换昼夜' : 'Switch day and night'} aria-pressed={night}><Icon name={night ? 'night' : 'day'}/></button>
         <button onClick={() => setStill(!still)} aria-label={zh ? still ? '播放动画' : '暂停动画' : still ? 'Play motion' : 'Pause motion'}><Icon name={still ? 'play' : 'pause'}/></button>
         <Link href={href('/studio') + (spatial ? '&view=3d' : '')} locale={zh ? 'en' : 'zh'}>{zh ? 'EN' : '中文'}</Link>

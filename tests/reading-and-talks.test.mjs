@@ -61,7 +61,7 @@ test('public talks have localized context, distinct secure sources and matching 
     const studio = studioStructuredData(lang)['@graph'].find((n) => n['@type'] === 'WebPage');
     assert.deepEqual(
       studio.significantLink.map((url) => readView(new URL(url).hash)),
-      [...stations, 'courtyard'],
+      stations,
     );
   }
   assert.equal(readView('#notes'), 'library');

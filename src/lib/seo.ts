@@ -442,7 +442,7 @@ export function studioStructuredData(locale: string) {
         '@type': 'WebPage',
         name,
         url: absoluteLocalizedUrl(locale, '/studio'),
-        significantLink: ['agents', 'products', 'towns', 'library', 'community', 'terrace', 'courtyard'].map(
+        significantLink: ['agents', 'products', 'towns', 'library', 'community', 'terrace'].map(
           station => absoluteLocalizedUrl(locale, '/studio#' + station)
         ),
         inLanguage: locale === 'zh' ? 'zh-CN' : 'en',

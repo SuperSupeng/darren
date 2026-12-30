@@ -4,7 +4,7 @@ Darren Su 的中英双语个人网站，记录项目、写作与播客，并为�
 
 正式站：[www.darren-su.com](https://www.darren-su.com)
 
-[作品与实践](https://www.darren-su.com/zh/projects) · [文章与播客](https://www.darren-su.com/zh/blog) · [与我合作](https://www.darren-su.com/zh/collaborate) · [山间小院](https://www.darren-su.com/zh/studio#courtyard)
+[作品与实践](https://www.darren-su.com/zh/projects) · [文章与播客](https://www.darren-su.com/zh/blog) · [与我合作](https://www.darren-su.com/zh/collaborate) · [云间造物所](https://www.darren-su.com/zh/studio)
 
 ## 公开数据
 
@@ -47,7 +47,7 @@ GitHub 的 Quality 检查同时执行依赖审计。发布前对照 [架构说�
 | 页面与中英路由 | `src/app/[locale]/`、`src/i18n/` |
 | 域名、联系邮箱、社交链接与导航 | `src/lib/site-config.ts` |
 | 首页山景与滚动交互 | `src/components/studio/` |
-| 云间造物所、书桌与山间小院 | `src/components/cloud-studio/` |
+| 云间造物所、书桌与木构拆解 | `src/components/cloud-studio/` |
 | 共用界面、动效与内页样式 | `src/components/spatial/` |
 | 全局配色、基础样式与通用控件 | `src/styles/` |
 | 公开目录、语言链接和结构化数据 | `src/lib/public-index.ts`、`src/lib/public-urls.ts`、`src/lib/seo.ts` |

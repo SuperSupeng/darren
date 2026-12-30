@@ -1,13 +1,12 @@
 export const stations = ['agents', 'products', 'towns', 'library', 'community', 'terrace'] as const;
 export type Station = typeof stations[number];
-export type View = Station | 'courtyard' | 'desk';
+export type View = Station | 'desk';
 
 export function readView(hash: string): View {
   const name = hash.slice(1);
   if (name === 'work') return 'community';
   if (name === 'build') return 'products';
   if (name === 'notes') return 'library';
-  if (name === 'courtyard') return name;
   return stations.find(id => id === name) ?? 'desk';
 }
 
