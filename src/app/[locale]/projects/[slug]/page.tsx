@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import { Link } from '@/i18n/navigation';
 import { isLocale } from '@/i18n/config';
+import type { ProductId } from '@/lib/portfolio/directory-types';
 import { getDirectory, productIds, townIds } from '@/lib/portfolio/directory';
 import { createPageMetadata, productStructuredData } from '@/lib/seo';
 import '@/components/spatial/work-directory.css';
@@ -18,14 +19,27 @@ async function loadProduct({ params }: Props) {
   const entries = getDirectory(locale);
   const entry = entries.find((item) => item.url && item.id === slug);
   if (!entry) notFound();
-  return { locale, entry, related: entries.find((item) => item.id === entry.related) };
+  const id = productIds.find(id => id === slug);
+  if (!id) notFound();
+  return { locale, entry, id, related: entries.find((item) => item.id === entry.related) };
 }
+// Keep the name on the page. Give search and shared links enough context
+// to distinguish products with the same name in both languages.
+const productTopics: Record<ProductId, { zh: string; en: string }> = {
+  globaltechevents: { zh: '全球科技活动日历', en: 'Global tech event calendar' },
+  aisleping: { zh: '在像素小镇逛 CES 2027', en: 'Pixel town expo guide' },
+  mushenzhen: { zh: '活动结束后还能逛的项目展', en: 'An online showcase for community projects' },
+  poptown: { zh: '在像素小镇里交朋友', en: 'A social pixel town' },
+  guanmu: { zh: '拆解山西大云院弥陀殿的木构', en: 'Explore the timber structure of Dayun Temple' },
+  'datawhale-aix-events': { zh: 'AI 社区活动日历', en: 'Community calendar for local AI events' },
+};
+
 export async function generateMetadata(props: Props) {
-  const { entry, locale } = await loadProduct(props);
+  const { entry, locale, id } = await loadProduct(props);
   const image = entry.image.endsWith('.svg')
     ? {}
     : { image: entry.image, imageAlt: entry.alt, imageWidth: entry.width, imageHeight: entry.height };
-  return createPageMetadata({ locale, path: entry.path, title: entry.name, description: entry.intro, ...image });
+  return createPageMetadata({ locale, path: entry.path, title: entry.name + ' · ' + productTopics[id][locale], description: entry.intro, ...image });
 }
 export default async function ProductPage(props: Props) {
   const { entry, locale, related } = await loadProduct(props);

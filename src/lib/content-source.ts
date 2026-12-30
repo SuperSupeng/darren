@@ -1,6 +1,8 @@
 import type { BlogPost } from './blog';
 import type { PortfolioWork } from './portfolio';
-import { absoluteLocalizedUrl } from './seo';
+import type { Entry } from './portfolio/directory-types';
+import { absoluteLocalizedUrl, hasMarkdown } from './public-urls';
+import { personDisplayName } from './site-config';
 
 function frontmatter(values: Record<string, string | string[]>) {
   return ['---', ...Object.entries(values).map(([key, value]) => `${key}: ${JSON.stringify(value)}`), '---'].join('\n');
@@ -26,7 +28,7 @@ export function absoluteMarkdownLinks(content: string, canonical: string) {
       if (part.startsWith('`')) return part;
       return part.replace(/(!?\[[^\]]*\]\()([/#][^\s)]*)(\))/g, (_, start: string, href: string, end: string) => {
         const target = new URL(href, canonical);
-        if (target.origin === new URL(canonical).origin && /^\/(?:blog|work)\/[^/.]+$|^\/(?:about|consulting|studio|services|build|blog|work|projects|podcast|field-notes)$/.test(target.pathname)) {
+        if (target.origin === new URL(canonical).origin && (hasMarkdown(target.pathname) || /^\/(?:about|consulting|collaborate|studio|services|build|blog|work|projects|podcast|field-notes|blog\/topic\/[^/.]+)$/.test(target.pathname))) {
           const locale = new URL(canonical).pathname.split('/')[1];
           target.pathname = `/${locale}${target.pathname}`;
         }
@@ -93,6 +95,23 @@ export function caseMarkdown(work: PortfolioWork, locale: string) {
       description: work.summary,
     }),
     absoluteMarkdownLinks(body, canonical),
+    '',
+  ].join('\n\n');
+}
+
+export function productMarkdown(entry: Entry, locale: string) {
+  const canonical = absoluteLocalizedUrl(locale, entry.path);
+  return [
+    frontmatter({
+      title: entry.name, author: personDisplayName, language: locale === 'zh' ? 'zh-CN' : 'en',
+      canonical, description: entry.intro, role: entry.role,
+      ...(entry.collaborator ? { collaborator: entry.collaborator } : {}),
+    }),
+    '# ' + entry.name,
+    [entry.role, entry.date].filter(Boolean).join(' · '),
+    '![' + entry.alt + '](' + new URL(entry.image, canonical).href + ')',
+    ...entry.text, entry.result,
+    ...(entry.url ? ['[' + entry.action + '](' + entry.url + ')'] : []),
     '',
   ].join('\n\n');
 }

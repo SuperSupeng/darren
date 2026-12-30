@@ -163,6 +163,7 @@ export const chinesePortfolio: PortfolioContent = {
       id: 'waic-pioneers-night',
       category: 'conference',
       title: "WAIC AI Pioneers' Night",
+      seoTitle: "WAIC AI Pioneers' Night · 上海世界人工智能大会官方夜场",
       year: '2026',
       location: '上海',
       role: '项目负责人',

@@ -1,3 +1,5 @@
+import { absoluteLocalizedUrl, hasMarkdown, languageLinks, localizedPath } from './public-urls';
+export { absoluteLocalizedUrl, localizedPath } from './public-urls';
 import { talkRecords } from './talk-records';
 import { getDirectory, type Entry } from './portfolio/directory';
 import { consultingCopy, consultingFees } from './consulting-copy';
@@ -134,37 +136,19 @@ const openGraphLocales: Record<Locale, string> = {
   zh: 'zh_CN',
 };
 
-export function localizedPath(locale: string, path = '/') {
-  const route = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
-  return `/${locale}${route}`;
-}
-
-export function absoluteLocalizedUrl(locale: string, path = '/') {
-  return `${siteUrl}${localizedPath(locale, path)}`;
-}
-
 export function buildAlternates(
   locale: string,
   path = '/',
   availableLocales: readonly string[] = locales
 ): NonNullable<Metadata['alternates']> {
-  const languages = Object.fromEntries(
-    availableLocales.map((item) => [item, localizedPath(item, path)])
-  );
-
-  if (availableLocales.length > 1) {
-    const fallbackLocale = availableLocales.includes(defaultLocale)
-      ? defaultLocale
-      : availableLocales[0];
-    languages['x-default'] = localizedPath(fallbackLocale, path);
-  }
+  const languages = languageLinks(path, availableLocales);
 
   return {
     canonical: localizedPath(locale, path),
     languages,
     types: {
       'application/rss+xml': `${siteUrl}${rssPath}`,
-      ...(/^\/(?:blog|work)\/[^/]+$/.test(path)
+      ...(hasMarkdown(path)
         ? { 'text/markdown': absoluteLocalizedUrl(locale, `${path}/source.md`) }
         : {}),
     },
@@ -241,6 +225,7 @@ export function createPageMetadata({
   const site = getSiteContent(locale);
   const commonOpenGraph = {
     locale: openGraphLocales[locale as Locale] ?? locale,
+    alternateLocale: availableLocales.filter(isLocale).filter(lang => lang !== locale).map(lang => openGraphLocales[lang]),
     url: localizedPath(locale, path),
     siteName: 'Darren Su',
     title,
@@ -378,7 +363,7 @@ export function homeStructuredData(locale: string) {
       },
       {
         '@type': 'Service',
-        '@id': `${siteUrl}/#service`,
+        '@id': absoluteLocalizedUrl(locale, '/consulting') + '#service',
         name: site.seo.home.professionalServiceName,
         url: absoluteLocalizedUrl(locale, '/consulting'),
         areaServed,
@@ -569,6 +554,7 @@ export function workStructuredData(locale: string) {
     '@graph': [
       {
         '@type': 'ItemList',
+        '@id': absoluteLocalizedUrl(locale, '/projects') + '#items',
         name,
         url: absoluteLocalizedUrl(locale, '/projects'),
         itemListElement: work.map((item, index) => ({
@@ -607,7 +593,7 @@ export function workCaseStructuredData(work: PortfolioWork, locale: string) {
         creator: { '@id': `${siteUrl}/#person` },
         contentLocation: { '@type': 'Place', name: work.location },
         inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
-        isPartOf: { '@id': `${siteUrl}/#website` },
+        isPartOf: { '@id': absoluteLocalizedUrl(locale, '/projects') + '#collection' },
         citation: work.caseStudy.materials?.map((material) => ({
           '@type': 'CreativeWork',
           name: material.title,
@@ -836,6 +822,7 @@ export function blogStructuredData(posts: BlogPost[], locale: string) {
         author: { '@id': `${siteUrl}/#person` },
         blogPost: posts.map((post) => ({
           '@type': 'BlogPosting',
+          '@id': absoluteLocalizedUrl(locale, '/blog/' + post.slug) + '#article',
           headline: post.title,
           description: post.description,
           ...(post.date ? { datePublished: post.date } : {}),
@@ -857,13 +844,15 @@ function directoryItem(entry: Entry, locale: string) {
   const author = { '@id': siteUrl + '/#person' };
   return {
     '@type': 'CreativeWork',
-    '@id': url + '#project',
+    '@id': url + (entry.group === 'products' ? '#project' : '#case-study'),
+    mainEntityOfPage: url,
+    isPartOf: { '@id': absoluteLocalizedUrl(locale, '/projects') + '#collection' },
     url,
     name: entry.name,
     description: entry.intro,
     creator: entry.collaborator ? [author, { '@type': 'Person', name: entry.collaborator }] : author,
     image: siteUrl + entry.image,
-    inLanguage: locale,
+    inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
     sameAs: entry.url,
   };
 }
@@ -875,6 +864,7 @@ export function projectsStructuredData(locale: string) {
     '@graph': [
       {
         '@type': 'ItemList',
+        '@id': absoluteLocalizedUrl(locale, '/projects') + '#items',
         name,
         url: absoluteLocalizedUrl(locale, '/projects'),
         itemListElement: getDirectory(locale).map((entry, i) => ({
@@ -882,6 +872,14 @@ export function projectsStructuredData(locale: string) {
           position: i + 1,
           item: directoryItem(entry, locale),
         })),
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': absoluteLocalizedUrl(locale, '/projects') + '#collection',
+        name, url: absoluteLocalizedUrl(locale, '/projects'),
+        inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+        isPartOf: { '@id': siteUrl + '/#website' },
+        mainEntity: { '@id': absoluteLocalizedUrl(locale, '/projects') + '#items' },
       },
       personNode(locale),
       breadcrumbNode(locale, '/projects', name),

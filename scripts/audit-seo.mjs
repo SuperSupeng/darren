@@ -5,6 +5,8 @@ import { JSDOM } from 'jsdom';
 const baseUrl = new URL(process.argv[2] ?? 'http://127.0.0.1:3100');
 const failures = [];
 const pages = new Map();
+const pageTitles = new Set();
+const pageDescriptions = new Set();
 const sources = new Map();
 const imagePaths = new Set();
 const articleImagePaths = new Set();
@@ -83,6 +85,19 @@ for (const entry of entries) {
   const languages = Object.fromEntries([...document.querySelectorAll('link[hreflang]')].map(link => [link.hreflang, link.href]));
   const sitemapLanguages = Object.fromEntries([...entry.getElementsByTagName('xhtml:link')].map(link => [link.getAttribute('hreflang'), link.getAttribute('href')]));
 
+  const lang = document.documentElement.lang;
+  for (const [field, value, seen] of [
+    ['title', document.title, pageTitles], ['description', meta('description'), pageDescriptions],
+  ]) {
+    const key = lang + ' ' + value?.trim();
+    check(!seen.has(key), label + ' duplicate ' + field + ' within ' + lang);
+    seen.add(key);
+  }
+  const ids = Array.from(document.querySelectorAll('[id]'), item => item.id);
+  check(ids.length === new Set(ids).size, label + ' duplicate HTML id');
+  const alternateLocales = Array.from(document.querySelectorAll('meta[property="og:locale:alternate"]'), tag => tag.content);
+  const equivalents = Object.keys(languages).filter(code => code !== 'x-default' && code !== path.split('/')[1]);
+  checkValues(alternateLocales.sort(), equivalents.map(code => code === 'zh' ? 'zh_CN' : 'en_US').sort(), label + ' incorrect Open Graph languages');
   check(response.status === 200, `${label} HTTP ${response.status}`);
   check(!pages.has(canonical), `${label} duplicate sitemap entry`);
   check(Boolean(document.title.trim()), `${label} missing title`);
@@ -106,7 +121,7 @@ for (const entry of entries) {
     const url = new URL(source, canonical);
     if (url.origin === new URL(canonical).origin) articleImagePaths.add(`${url.pathname}${url.search}`);
   }
-  if (/^\/(en|zh)\/(blog|work)\/[^/]+$/.test(path)) {
+  if (/^\/(en|zh)\/(blog|work|projects)\/[^/]+$/.test(path)) {
     const sourceUrl = `${canonical}/source.md`;
     check(document.head.querySelector('link[rel="alternate"][type="text/markdown"]')?.href === sourceUrl, `${label} missing canonical Markdown alternate in head`);
     // Reading pages stay focused on their content. Crawlers discover the
@@ -166,6 +181,9 @@ for (const [sourceUrl, canonical] of sources) {
   check(response.headers.get('link') === `<${canonical}>; rel="canonical"`, `${sourceUrl}: missing canonical HTTP link`);
   const fields = sourceFrontmatter(body, `${sourceUrl}:`);
   check(fields.canonical === canonical, `${sourceUrl}: source canonical differs from page`);
+  const sourceLanguage = pages.get(canonical).document.documentElement.lang;
+  check(fields.language === sourceLanguage && response.headers.get('content-language') === sourceLanguage,
+    sourceUrl + ' incorrect Markdown language');
   const article = pages.get(canonical)?.article;
   if (article) {
     checkValues(fields.authors, article.authors, `${sourceUrl}: source authors differ from page metadata`);
@@ -210,7 +228,7 @@ for (const locale of ['en', 'zh']) {
   check(document.querySelector('link[rel="canonical"]')?.href === expected, `${locale}: visual preferences changed canonical URL`);
 }
 
-for (const path of ['/zh/blog/not-a-real-article', '/en/work/not-a-real-case', '/zh/blog/not-a-real-article/source.md', '/en/work/not-a-real-case/source.md']) {
+for (const path of ['/zh/projects/not-a-real-product', '/en/projects/not-a-real-product/source.md', '/zh/blog/not-a-real-article', '/en/work/not-a-real-case', '/zh/blog/not-a-real-article/source.md', '/en/work/not-a-real-case/source.md']) {
   const response = await request(path);
   const document = new JSDOM(await response.text()).window.document;
   check(/noindex/.test(`${document.querySelector('meta[name="robots"]')?.content ?? ''} ${response.headers.get('x-robots-tag') ?? ''}`), `${path}: should be noindex`);
@@ -232,19 +250,36 @@ for (const path of ['/robots.txt', '/llms.txt', '/rss.xml', '/catalog.json']) {
   if (path === '/catalog.json') {
     const catalog = JSON.parse(body);
     const listed = new Set();
+    const catalogPages = new Set();
+    function record(url, locale) {
+      check(!catalogPages.has(url), 'Duplicate catalog URL ' + url);
+      check(pages.has(url), 'Catalog lists a non-canonical page ' + url);
+      check(new URL(url).pathname.split('/')[1] === locale, 'Catalog language mismatch ' + url);
+      catalogPages.add(url);
+    }
     for (const language of catalog.languages) {
       for (const url of [language.home, ...Object.values(language.pages), ...language.topics.map(topic => topic.url)]) {
-        check(pages.has(url), 'Catalog lists a non-canonical page ' + url);
+        record(url, language.locale);
       }
-      for (const item of [...language.articles, ...language.projects]) {
+      const about = pages.get(language.pages.about);
+      const person = about?.nodes.find(node => node['@type'] === 'Person');
+      check(person?.['@id'] === language.profile.id && person?.url === language.profile.url, 'Profile differs from About');
+      for (const offer of language.consulting) {
+        const section = pages.get(language.pages.consulting)?.document.getElementById(new URL(offer.url).hash.slice(1));
+        check(section?.textContent.includes(offer.price), 'Catalog rate differs from page ' + offer.url);
+      }
+      for (const item of [...language.articles, ...language.projects, ...language.products]) {
+        record(item.url, language.locale);
         check(sources.get(item.markdown) === item.url, 'Invalid source for ' + item.url);
         listed.add(item.markdown);
       }
     }
+    for (const page of pages.keys()) check(catalogPages.has(page), 'Missing page from catalog ' + page);
     for (const source of sources.keys()) check(listed.has(source), 'Missing from catalog ' + source);
   }
   if (path === '/llms.txt') {
     const listedUrls = new Set([...body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map(([, href]) => href));
+    for (const page of pages.keys()) check(listedUrls.has(page), 'Missing page from llms.txt ' + page);
     for (const sourceUrl of sources.keys()) {
       check(listedUrls.has(sourceUrl), `${path}: missing full-text source: ${sourceUrl}`);
     }

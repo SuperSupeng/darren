@@ -1,5 +1,5 @@
 // Public identity shared by rendered pages, contact actions, and discovery formats.
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.darren-su.com';
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.darren-su.com').replace(/\/+$/, '');
 export const contactEmail = 'supeng842499467@gmail.com';
 export const personName = 'Darren Su';
 export const personAlternateNames = ['苏鹏', 'Darren'] as const;
@@ -97,13 +97,15 @@ export const navigationLinks = [
   { href: collaborateHref, zh: '与我合作', en: 'Work with me' },
 ] as const;
 
-export const footerLinks = [
+export const publicSections = [
   ...navigationLinks,
   { href: '/studio', zh: '云间造物所', en: 'Studio' },
   { href: '/consulting', zh: '咨询与顾问', en: 'Consulting' },
   { href: '/services', zh: '讲座与交流', en: 'Talks & visits' },
   { href: '/podcast', zh: '播客', en: 'Podcast' },
 ] as const;
+
+export const footerLinks = publicSections;
 
 export const studioSummary = {
   zh: '我的线上工作室，收藏着一些已经完成的作品，以及正在进行的实验。',

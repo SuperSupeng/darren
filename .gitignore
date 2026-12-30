@@ -41,6 +41,8 @@ screenlog.*
 .env.development.local
 .env.test.local
 .env.production.local
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -58,6 +60,8 @@ next-env.d.ts
 # local planning / visual exploration artifacts
 .superpowers/
 /local-assets/
+/output/
+/sound-*/
 
 # OS
 .DS_Store
