@@ -22,10 +22,15 @@
 # production
 /build
 /dist
+# This is a route, even on machines with a global build/ exclusion.
+!/src/app/*/build/
 
 # misc
 .DS_Store
 *.pem
+*.key
+*.p12
+*.pfx
 Thumbs.db
 
 # debug
@@ -57,7 +62,17 @@ next-env.d.ts
 *.swp
 *.swo
 
-# local planning / visual exploration artifacts
+# Machine-specific settings and credentials
+/.claude/
+/.codex/
+/.agents/
+/.aws/
+CLAUDE.local.md
+
+# Local design notes and working materials
+/docs/internal/
+/docs/cloud-studio.md
+/docs/cloud-studio-*.md
 .superpowers/
 /local-assets/
 /output/
