@@ -23,13 +23,17 @@ export function StudioEffects(renderer: T.WebGLRenderer, scene: T.Scene, camera:
     try { renderAO(renderer, write, read, dt, mask); } finally { hidden.forEach(object => { object.visible = true; }); }
   };
   composer.addPass(beauty);composer.addPass(ao);composer.addPass(output);
-  let enabled = true, shadowUpdates=0;
+  let enabled = true, shadowUpdates=0, lastScale = 1;
   return {
     get shadowUpdates(){return shadowUpdates;},
     resize(width: number, height: number, low: boolean) {
       enabled = !low;
-      composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(width, height);
-      ao.setSize(Math.max(1, Math.round(width * .65)), Math.max(1, Math.round(height * .65)));
+      // No full-screen multisample or depth buffers for the direct (low) path.
+      // Release the large targets too when switching quality on a slower device.
+      const scale = enabled ? renderer.getPixelRatio() : 1;
+      if (scale !== lastScale) { composer.setPixelRatio(scale); lastScale = scale; }
+      composer.setSize(enabled ? width : 1, enabled ? height : 1);
+      if (enabled) ao.setSize(Math.max(1, Math.round(width * .65)), Math.max(1, Math.round(height * .65)));
     },
     render(updateShadows=true) {
       renderer.info.reset();

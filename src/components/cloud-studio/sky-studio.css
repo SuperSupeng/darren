@@ -175,3 +175,16 @@
   .cloud-studio .cloud-dock button { flex: 1; padding: 8px; }
   .cloud-studio[data-night] .cloud-detail { max-height: calc(100dvh - 201px - var(--inset)); }
 }
+
+.courtyard-stops { display:flex; gap:6px; margin-top:16px; pointer-events:auto; }
+.cloud-studio .courtyard-stops button { color:#fff; font:14px/1.4 var(--font-geist-sans); border:1px solid #fff6; min-height:42px; padding:6px 15px; border-radius:22px; background:#112f4d80; backdrop-filter:blur(12px); }
+.cloud-studio .courtyard-stops button:hover:not(:disabled) { color:#193147; background:#fffaf0; }
+.cloud-studio .courtyard-stops button:disabled { opacity:.56; }
+.cloud-studio[data-focused=true] .courtyard-stops,
+.cloud-studio[data-mode=walk] .courtyard-stops,
+.cloud-studio:not([data-activity=none]) .courtyard-stops { display:none; }
+@media (max-width:760px) {
+ .cloud-studio .courtyard-stops { grid-column:1 / -1; margin:0; grid-row:3; }
+ .cloud-studio .courtyard-stops button { min-height:38px; padding-inline:12px; font-size:13px; }
+}
+@media (max-height:660px) { .cloud-studio .courtyard-stops { display:none; } }

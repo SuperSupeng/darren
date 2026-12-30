@@ -1,3 +1,4 @@
+import { talkRecords } from './talk-records';
 import { getDirectory, type Entry } from './portfolio/directory';
 import { consultingCopy, consultingFees } from './consulting-copy';
 import { getAboutCopy } from './about';
@@ -456,6 +457,9 @@ export function studioStructuredData(locale: string) {
         '@type': 'WebPage',
         name,
         url: absoluteLocalizedUrl(locale, '/studio'),
+        significantLink: ['agents', 'products', 'towns', 'library', 'community', 'terrace', 'courtyard'].map(
+          station => absoluteLocalizedUrl(locale, '/studio#' + station)
+        ),
         inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
         isPartOf: { '@id': `${siteUrl}/#website` },
         creator: { '@id': `${siteUrl}/#person` },
@@ -541,6 +545,14 @@ export function servicesStructuredData(locale: string) {
             },
           },
         })),
+      },
+      {
+        '@type': 'WebPage',
+        name: pageName,
+        url: absoluteLocalizedUrl(locale, '/services'),
+        inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+        about: { '@id': siteUrl + '/#person' },
+        citation: talkRecords.flatMap(({ sources }) => sources.map(source => source.href)),
       },
       personNode(locale),
       breadcrumbNode(locale, '/services', pageName),

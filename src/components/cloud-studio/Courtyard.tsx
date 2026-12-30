@@ -114,9 +114,12 @@ export default function Courtyard({ locale, onRoom }: { locale: string; onRoom: 
 
     <section className="cloud-intro" aria-label={zh ? '工作室介绍' : 'About this studio'}>
       <p className="cloud-eyebrow">{zh ? 'THE COURTYARD' : 'DARREN SU'}</p>
-      <h1>{zh ? <>山间<span>小院<span className="cloud-title-dot">。</span></span></> : <>The<span>Courtyard.</span></>}</h1>
-      <p className="cloud-intro-copy">{zh ? <>沿着池边走，去书房翻手记，<br />也可以去茶亭坐一会儿。</> : <>Follow the pond to the study,<br />or stop for tea.</>}</p>
-      <div className="cloud-intro-line" />
+      <h1>{zh ? <>山间<span>小院<span className="cloud-title-dot">。</span></span></> : <>The{' '}<span>Courtyard.</span></>}</h1>
+      <p className="cloud-intro-copy">{zh ? '沿着池边走一圈，或选个地方坐坐。' : 'Wander around the pond, or pick a place to start.'}</p>
+      <div className="courtyard-stops" aria-label={zh ? '直达体验' : 'Quick visits'} role="group">
+        {(['tea','book','model'] as const).map((id,i)=><button key={id} disabled={!ready || visit.busy}
+          onClick={()=>api.current?.startActivity(id)}>{zh ? ['沏茶','翻手记','拆木屋'][i] : ['Tea','Journal','Model'][i]}</button>)}
+      </div>
       <button type="button" className="cloud-enter-home" disabled={!ready} onClick={() => switchMode('walk')}>{zh ? '走进小院' : 'Enter the courtyard'}</button>
     </section>
 
@@ -131,7 +134,7 @@ export default function Courtyard({ locale, onRoom }: { locale: string; onRoom: 
 
     {!ready && <div className="cloud-loading" role="status" aria-live="polite">
       <Mark />
-      {failed ? <><p>{zh ? '工作室暂时无法打开' : 'The studio could not open'}</p><span>{zh ? '可以重试，或直接浏览网站内容。' : 'Try again, or browse the site directly.'}</span><button type="button" onClick={() => { setFailed(false); setProgress(0); setSelected('overview'); setVisit(INITIAL_VISIT); setAttempt(value => value + 1); }}>{zh ? '重新打开' : 'Try again'}</button></> : <><p>{loadingLabel}<span>{progress}%</span></p><progress aria-label={zh ? '场景加载进度' : 'Scene loading progress'} value={progress} max={100} /><span>{zh ? '可以随时回到书桌。' : 'You can return to the desk at any time.'}</span></>}
+      {failed ? <><p>{zh ? '暂时无法打开 3D 小院' : 'The courtyard could not open'}</p><span>{zh ? '也可以回到书桌，继续浏览作品。' : 'You can still explore the projects at the desk.'}</span><button type="button" onClick={() => { setFailed(false); setProgress(0); setSelected('overview'); setVisit(INITIAL_VISIT); setAttempt(value => value + 1); }}>{zh ? '重新打开' : 'Try again'}</button><button type="button" onClick={()=>onRoom('overview')}>{zh ? '返回全景书桌' : 'Return to the desk'}</button></> : <><p>{loadingLabel}<span>{progress}%</span></p><progress aria-label={zh ? '场景加载进度' : 'Scene loading progress'} value={progress} max={100} /><span>{zh ? '可以随时回到书桌。' : 'You can return to the desk at any time.'}</span></>}
     </div>}
 
     {detail && ready && !visit.active && <aside className="cloud-detail" aria-labelledby="cloud-detail-title">
@@ -139,7 +142,7 @@ export default function Courtyard({ locale, onRoom }: { locale: string; onRoom: 
       <p className="cloud-eyebrow">{copy.labels[selected]}</p><h2 id="cloud-detail-title">{detail.title}</h2><p>{detail.body}</p>
       {mode === 'orbit' && detailActivity && <button type="button" className="cloud-detail-activity" disabled={visit.busy} onClick={() => api.current?.startActivity(detailActivity)}>{activityLabel(detailActivity, zh)}<span aria-hidden="true">↗</span></button>}
       <button className="cloud-detail-link" onClick={() => onRoom(selected)}>{detail.action}</button>
-      {selected === 'library' && <Link className="cloud-detail-secondary" href={href('/podcast')}>{zh ? '收听《重新组织》' : 'Listen to Reorganizing'}</Link>}
+      {selected === 'library' && <Link className="cloud-detail-secondary" href={href('/podcast')}>{zh ? '订阅《重新组织》' : 'Follow Re:Organize'}</Link>}
     </aside>}
 
     {visit.active && ready && <section className="cloud-activity-bar" aria-labelledby="cloud-activity-title">

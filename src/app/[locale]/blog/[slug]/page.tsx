@@ -6,8 +6,12 @@ import { Link } from '@/i18n/navigation';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { locales } from '@/i18n/config';
 import JsonLd from '@/components/JsonLd';
+import { articleBody, articleDestination, type ReadingSection } from '@/lib/article-reading';
+import { journalEntries } from '@/lib/journal';
+import ReadingTools, { CopyArticle } from '@/components/blog/ReadingTools';
 import ArticleDate from '@/components/blog/ArticleDate';
 import '@/components/spatial/interiors.css';
+import '@/components/blog/reader.css';
 import { absoluteLocalizedUrl, articleStructuredData, createPageMetadata, getBlogPageMetadata } from '@/lib/seo';
 import { renderMarkdown } from '@/lib/render-markdown';
 import { optimizeArticleImage } from '@/lib/optimize-article-image';
@@ -58,7 +62,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
     notFound();
   }
 
-  const renderedContent = renderMarkdown(post.content, post.title, locale, {
+  const zh = locale === 'zh';
+  const sections: ReadingSection[] = [];
+  const related = journalEntries(getAllPosts(locale), zh ? 'zh' : 'en').find(entry => entry.slug === post.slug)?.related;
+  const destination = articleDestination(post.slug, zh);
+  const renderedContent = renderMarkdown(articleBody(post.content), post.title, locale, {
+    onSection: section => sections.push(section),
     responsiveImages: true,
     optimizeImage: optimizeArticleImage,
   });
@@ -76,7 +85,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
             {post.series && <Link className="interior-text-link" href={`/blog/topic/${post.series}`}>{getSeriesCopy(post.series, locale).name}</Link>}
           </nav>
           <div className="reading-layout">
-            <article className="reading-sheet">
+            <article className="reading-sheet" id="article-top">
               <header className="reading-header">
                 {post.tags.length > 0 && <div className="interior-tags">{post.tags.map(tag => <span key={tag}>{tag}</span>)}</div>}
                 <h1>{post.title}</h1>
@@ -96,10 +105,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                   ))}</span>
                 </div>
               </header>
-              <div className="reading-prose" dangerouslySetInnerHTML={{ __html: renderedContent }} />
+              <div className="reader-body">
+                <ReadingTools key={post.slug} zh={zh} sections={sections} />
+                <div className="reading-prose" dangerouslySetInnerHTML={{ __html: renderedContent }} />
+              </div>
+              {(related || destination) && <nav className="reader-next" aria-label={zh ? '延伸阅读' : 'Further reading'}>
+                {related && <Link href={'/blog/' + related.slug}>
+                  <small>{zh ? '接着读' : 'Read next'}</small><span>{related.title} <b aria-hidden="true">→</b></span>
+                </Link>}
+                {destination && <Link href={destination.href}>{destination.title} ↗</Link>}
+              </nav>}
               <footer className="reading-footer">
                 <Link href={listHref} className="interior-text-link">← {backLabel}</Link>
-                <div className="reading-share"><span>{t('share')}</span><a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer" aria-label={locale === 'zh' ? '分享到 X' : 'Share on X'}>
+                <div className="reading-share"><CopyArticle key={shareUrl} zh={zh} url={shareUrl}/><a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer" aria-label={locale === 'zh' ? '分享到 X' : 'Share on X'}>
                   <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
                 </a></div>
               </footer>

@@ -6,11 +6,11 @@ import { stations, type Station } from '../workbench';
 import type { Point } from '../config';
 
 export const anchors: Record<Station,Point> = {
-  agents: [-.89,.284,-.31], products: [.05,.275,.029], library: [-.79,.081,.59],
+  towns: [.26,.082,.60], agents: [-.89,.284,-.31], products: [.05,.275,.029], library: [-.79,.081,.59],
   community: [1.825,.761,-.837], terrace: [1.108,.16,.085],
 };
 
-export type DeskState = { still: boolean; night: boolean; station: Station | null };
+export type DeskState = { lift?: number; still: boolean; night: boolean; station: Station | null };
 type Lens = { pan: number; pitch: number; zoom: number };
 const home: Lens = { pan: 0, pitch: 0, zoom: 1 };
 const clamp = T.MathUtils.clamp;
@@ -70,12 +70,20 @@ export function mountTimberRoom(host:HTMLElement, state:DeskState, ready:()=>voi
     map.repeat.set(.57,.57); map.offset.set(.005,.08);
     return map;
   };
-  const windows = [valley('trail'),valley('starlight')];
-  const outside = k.ownMaterial(new T.MeshBasicMaterial({map:windows[0],toneMapped:false}));
+  const windows = new Map<boolean, T.Texture>();
+  function view(night: boolean) {
+    let texture = windows.get(night);
+    if (!texture) {
+      texture = valley(night ? 'starlight' : 'trail');
+      windows.set(night, texture);
+    }
+    return texture;
+  }
+  const outside = k.ownMaterial(new T.MeshBasicMaterial({map:view(state.night),toneMapped:false}));
   const landscape=k.mesh(scene,k.geometry(new T.PlaneGeometry(15,8.44)),outside,[0,.08,-6]);
   landscape.castShadow=landscape.receiveShadow=false;
   k.prepareMaterials();
-  const {room,tea}=furnish(k,picture);
+  const {room,tea,glider,frame,roof}=furnish(k,picture);
   scene.add(room);
   const plants=Shrubbery(k,[[0,0,0,.53],[.051,.01,.02,.37],[-.06,.01,.09,.29]]);
   const herbs=Planting(k,[[0,0,0,.354],[.062,0,-.02,.28]]);
@@ -109,7 +117,7 @@ export function mountTimberRoom(host:HTMLElement, state:DeskState, ready:()=>voi
   let settings=state;
   const paused=()=>settings.still || motion.matches;
   function light(night:boolean) {
-    outside.map=windows[Number(night)];
+    outside.map=view(night);
     sun.color.set(night ? 0xa1beff : 0xffe7b5);
     sun.intensity=night ? .75 : 4.1;
     sky.color.set(night ? 0xb4d1ff : 0xf6f9ff);
@@ -122,14 +130,14 @@ export function mountTimberRoom(host:HTMLElement, state:DeskState, ready:()=>voi
   light(state.night);
   const lens={...home}, aim=new T.Vector3(0,.424,0);
   const target=new T.Vector3();
-  let hover=0, w=1, h=1;
+  let hover=0, w=1, h=1, separation=0, glide=0;
   camera.position.set(.46,1.24,3.18);
   function draw(now:number) {
     raf=0;
     if (disposed || document.hidden) return;
     const stop=paused();
     const resting=!drag && !settings.station && !stop && elapsed>1.2 && camera.position.distanceToSquared(target)<.000001;
-    if (resting && now-previous<1000/30-1) { wake(); return; }
+    if (resting && now-previous<1000/24-1) { wake(); return; }
     const dt=previous ? Math.min(.08,(now-previous)/1000) : .016;
     previous=now;
     if(!stop) elapsed+=dt;
@@ -141,7 +149,18 @@ export function mountTimberRoom(host:HTMLElement, state:DeskState, ready:()=>voi
     camera.lookAt(aim);
     camera.updateMatrixWorld();
     const pouring=tea.update(elapsed,dt,stop);
-    if(pouring) renderer.shadowMap.needsUpdate=true;
+    // Keep the full-scale desk in sync with the hand-held teaching model.
+    const lift = settings.lift ?? 0;
+    const flight = Number(settings.station === 'towns');
+    const moving = Math.abs(lift-separation) + Math.abs(flight-glide) > .001;
+    if (moving || pouring) renderer.shadowMap.needsUpdate=true;
+    separation = moving ? T.MathUtils.lerp(separation,lift,factor) : lift;
+    glide = moving ? T.MathUtils.lerp(glide,flight,factor) : flight;
+    frame.position.y = separation*.72;
+    roof.position.y = separation*1.95;
+    glider.position.y=.003+.21*glide;
+    glider.rotation.set(.13*glide,-.63-.65*glide,-.17*glide);
+    herbs.rotation.z=stop ? 0 : .045*Math.sin(elapsed*1.27+.8);
     plants.rotation.z=stop ? 0 : .032*Math.sin(elapsed*1.4);
     renderer.render(scene,camera);
     for(const {node,anchor,projected} of pins) {
@@ -158,7 +177,7 @@ export function mountTimberRoom(host:HTMLElement, state:DeskState, ready:()=>voi
       if(visible) node.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%)`;
     }
     if(first) { first=false; ready(); }
-    if(!stop && (!settings.station || pouring || camera.position.distanceToSquared(pose.eye)+aim.distanceToSquared(pose.aim)>.000001)) wake();
+    if(!stop && (!settings.station || pouring || moving || camera.position.distanceToSquared(pose.eye)+aim.distanceToSquared(pose.aim)>.000001)) wake();
   }
   function resize() {
     w=host.clientWidth || 1; h=host.clientHeight || 1;

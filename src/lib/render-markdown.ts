@@ -98,9 +98,11 @@ export function renderMarkdown(
   title: string,
   locale: string,
   {
+    onSection,
     responsiveImages = false,
     optimizeImage,
   }: {
+    onSection?: (section: { id: string; title: string }) => void;
     responsiveImages?: boolean;
     optimizeImage?: (image: { src: string; alt: string; width: number; height: number }) => MarkdownImageProps;
   } = {},
@@ -169,6 +171,10 @@ export function renderMarkdown(
       flushList();
       const level = heading[1].length;
       const { id, sectionId } = nextHeadingAnchors(heading[2]);
+      if (level === 2) onSection?.({
+        id,
+        title: heading[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*_~]/g, '').trim(),
+      });
       const anchorAttributes = `id="${escapeAttribute(id)}" data-article-section="${escapeAttribute(sectionId)}"`;
       const text = `<span id="${escapeAttribute(sectionId)}" aria-hidden="true" class="block scroll-mt-24"></span>${renderInlineMarkdown(heading[2])}`;
       if (level === 1) {

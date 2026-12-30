@@ -266,7 +266,7 @@
   [data-motion-paused="false"] .chapter-vinyl { animation:chapter-revolve 22s linear infinite; }
   [data-motion-paused="false"] .chapter-beat i { animation:chapter-pulse .65s ease-in-out infinite alternate; }
   @supports(animation-timeline:scroll()) {
-    [data-motion-paused="false"] :is(.reading-page:not(.privacy-reading),.about-reading,.case-page,.collection-notes,.consulting-reading,.collaboration-reading)::after {
+    [data-motion-paused="false"] :is(.about-reading,.case-page,.collection-notes,.consulting-reading,.collaboration-reading)::after {
       content:""; position:fixed; inset:0 0 auto; height:3px; z-index:150; background:var(--chapter-orange); pointer-events:none;
       transform-origin:left; animation:chapter-progress linear both; animation-timeline:scroll(root);
     }

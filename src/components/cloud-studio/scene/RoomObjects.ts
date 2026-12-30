@@ -107,6 +107,7 @@ function journal(k: Kit, room: T.Group) {
 
   // A single folded sheet echoes the glider that flies between chapters.
   const glider = group(room,[.26,.003,.57],-.63);
+  glider.userData.station='towns';
   const shape = k.geometry(new T.BufferGeometry());
   const vertices: number[] = [];
   for(const sign of [-1,1]){
@@ -118,7 +119,8 @@ function journal(k: Kit, room: T.Group) {
   const ivory = k.material('#fff9e6');
   ivory.side=T.DoubleSide;
   k.mesh(glider,shape,ivory,[0,0,0]);
-  k.contact(glider,[0,0,0],.4,.64,.44);
+  k.contact(room,[.26,.003,.57],.4,.64,.44);
+  return glider;
 }
 
 function lamps(k: Kit, room: T.Group) {
@@ -223,7 +225,7 @@ export function furnish(k:Kit, picture:(src:string)=>T.Texture) {
   k.block(furniture,[0,-.193,1.15],[4.61,.179,.127],m.wood);
   k.block(furniture,[0,-.81,0],[5.57,.13,5.21],m.wood);
   computer(k,furniture);
-  journal(k,furniture);
+  const glider=journal(k,furniture);
   lamps(k,furniture);
   shelving(k,furniture,picture);
   k.contact(furniture,[.05,.002,-.126],1.41,1.02,.76);
@@ -247,5 +249,5 @@ export function furnish(k:Kit, picture:(src:string)=>T.Texture) {
   tea.group.position.set(.922,.002,.215);
   tea.group.rotation.y=-.26;
   tea.group.scale.setScalar(.85);
-  return {room,tea};
+  return {room,tea,glider,frame,roof};
 }

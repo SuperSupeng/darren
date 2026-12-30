@@ -335,3 +335,34 @@
 
 .collaboration-reading-intro > p { max-width: 42em; margin-top: 24px; color: var(--space-muted); font-size: 17px; line-height: 1.9; }
 .collaboration-reading-intro > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; text-decoration: underline; text-underline-offset: 6px; }
+
+.talk-programme { margin-top: 2.5rem; }
+.talk-record { position: relative; padding: 20px 0 14px 24px; border-inline-start: 1px solid var(--space-line); }
+.talk-record::before { content: ''; position: absolute; left: -5px; top: 30px; width: 9px; height: 9px; border-radius: 50%; background: var(--chapter-orange); }
+.talk-record > div { color: var(--space-muted); font: 14px/1.8 var(--font-geist-sans); font-variant-numeric: tabular-nums; }
+.talk-record h4 { font: 500 clamp(20px, 2vw, 24px)/1.5 var(--font-noto-serif); margin: .4em 0; text-wrap: pretty; }
+.collaboration-reading :is(.talk-example, .talk-record > a, .visit-album span) { display:inline-flex; align-items:center; gap:.4em; min-height:44px; margin: 4px 18px 0 0; color:var(--chapter-blue); font-size:15px; text-decoration:underline; text-underline-offset:5px; text-decoration-color:var(--space-line); }
+.collaboration-reading :is(.talk-example:hover, .talk-record > a:hover, .visit-album:hover span) { text-decoration-color:currentColor; }
+.talk-archive { border-block:1px dashed var(--space-line); margin-top:24px; padding-block:6px; }
+.talk-archive summary { cursor:pointer; padding-block:10px; }
+.talk-archive[open] { padding-bottom:22px; }
+.visit-album { display:block; margin-block:1.8em 1em; }
+.visit-album img { width:100%; height:auto; border-radius:32px 10px 46px 10px; }
+
+.talk-print { position:absolute; width:39%; max-width:460px; right:1.5%; top:50%; translate:0 -50%; rotate:3deg; border-radius:5px 24px 5px 5px; padding:10px; background:#fffdf6; color:#284240; box-shadow:0 13px 32px #55361520,0 2px 3px #5536151a; }
+.talk-print::before { content:""; position:absolute; top:-10px; height:27px; left:35%; width:30%; background:#e4cc95b8; rotate:-6deg; }
+.talk-print img,.talk-stage img { width:100%; height:auto; }
+.talk-print img { border-radius:4px 17px 4px 4px; }
+.talk-print figcaption { text-align:center; font:500 15px/1.6 var(--font-noto-serif); padding:12px 0 3px; }
+.talk-stage { display:block; margin-top:22px; font-size:15px; }
+.talk-stage img { border-radius:16px 16px 6px 6px; margin-bottom:8px; }
+.talk-stage:hover { text-decoration:underline; }
+.talk-recent { margin-top:30px; }
+.talk-recent li { text-wrap:pretty; }
+@media (max-width:760px) {
+ .interior-services .talk-print { position:relative; max-width:380px; width:88%; top:auto; right:auto; translate:none; margin:36px auto 0; rotate:2deg; }
+ .talk-stage { max-width:390px; }
+}
+@media (max-height:715px) and (min-width:761px) {
+ .spatial-site .interior-services .collaboration-reading-direction .collaboration-reading-heading { position:static; }
+}

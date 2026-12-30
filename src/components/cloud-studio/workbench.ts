@@ -1,9 +1,12 @@
-export const stations = ['agents', 'products', 'library', 'community', 'terrace'] as const;
+export const stations = ['agents', 'products', 'towns', 'library', 'community', 'terrace'] as const;
 export type Station = typeof stations[number];
 export type View = Station | 'courtyard' | 'desk';
 
 export function readView(hash: string): View {
   const name = hash.slice(1);
+  if (name === 'work') return 'community';
+  if (name === 'build') return 'products';
+  if (name === 'notes') return 'library';
   if (name === 'courtyard') return name;
   return stations.find(id => id === name) ?? 'desk';
 }
@@ -13,8 +16,8 @@ export type Topic = typeof topics[number];
 
 export function deskCopy(zh: boolean) {
   const labels: Record<Station, string> = zh
-    ? { agents: '试试人机分工', products: '拆一座木屋', library: '文章与播客', community: '项目现场', terrace: '给我写信' }
-    : { agents: 'Work with AI', products: 'Lift the roof', library: 'Read & listen', community: 'Fieldwork', terrace: 'Write to me' };
+    ? { agents: '试试人机分工', products: '拆一座木屋', towns: '逛像素小镇', library: '文章与播客', community: '项目现场', terrace: '给我写信' }
+    : { agents: 'Work with AI', products: 'Lift the roof', towns: 'Pixel towns', library: 'Read & listen', community: 'Fieldwork', terrace: 'Write to me' };
   const topics: Record<Topic, [string, string]> = zh ? {
     division: ['人与 AI 的分工', '你实际在做哪件事？哪一步最占时间？'],
     feedback: ['产品体验会', '发来产品链接，想请哪类人试用？你最想观察他们怎么做？'],

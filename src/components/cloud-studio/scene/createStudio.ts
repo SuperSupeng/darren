@@ -1,3 +1,4 @@
+import { swifts } from './Swifts';
 import { autumn } from './Autumn';
 import * as T from 'three';
 import { summitGarden } from './SummitGarden';
@@ -36,7 +37,7 @@ export async function createStudio(host: HTMLDivElement, options: StudioOptions,
   let environment: T.WebGLRenderTarget | undefined;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   const canvas = renderer.domElement; canvas.tabIndex = 0;canvas.style.visibility='hidden';
-  canvas.setAttribute('aria-label', host.lang === 'zh' ? '3D 工作室。全景模式下方向键旋转，加减键缩放。漫游模式下 WASD 移动，拖动环顾，E 探索。' : '3D studio. Website mode: arrows orbit, plus and minus zoom. Walk mode: WASD moves, drag looks around, E explores.');
+  canvas.setAttribute('aria-label', host.lang === 'zh' ? '3D 工作室。全景模式下方向键旋转，加减键缩放。漫游模式下 WASD 移动，拖动环顾，E 探索。' : '3D studio. Overview: arrows orbit, plus and minus zoom. Walk mode: WASD moves, drag looks around, E explores.');
   canvas.setAttribute('role', 'img'); host.appendChild(canvas);
   // The far side of the sky sphere must remain visible from the largest courtyard view.
   const camera = new T.PerspectiveCamera(38, host.clientWidth / Math.max(host.clientHeight, 1), .2, 360);
@@ -54,6 +55,7 @@ export async function createStudio(host: HTMLDivElement, options: StudioOptions,
   let lastTime = 0, elapsed = 0, meterStart = 0, frames = 0, sampleCount = 0, sampleTotal = 0;
   let transition: { from: T.Vector3; targetFrom: T.Vector3; to: T.Vector3; target: T.Vector3; start: number } | null = null;
   let atmosphere: ReturnType<typeof Atmosphere> | undefined;
+  let birds: ReturnType<typeof swifts> | undefined;
   let grove: ReturnType<typeof autumn> | undefined;
   let building: ReturnType<typeof Architecture> | undefined;
   let desk: ReturnType<typeof AgentDesk> | undefined;
@@ -89,7 +91,11 @@ export async function createStudio(host: HTMLDivElement, options: StudioOptions,
     garden?.setWaterView(enclosed,settings.quality==='low'||autoLow,host.clientWidth<700);
   }
   function changeQuality() {
-    renderer.setPixelRatio(demandOnly ? .74 : pixelRatio(autoLow && settings.quality === 'auto' ? 'low' : settings.quality, window.devicePixelRatio || 1, host.clientWidth < 700));
+    const low = settings.quality === 'low' || autoLow;
+    const scale = demandOnly ? .74 : pixelRatio(low ? 'low' : settings.quality, window.devicePixelRatio || 1, host.clientWidth < 700);
+    const pixelBudget = low ? 2100000 : settings.quality === 'auto' ? 3200000 : 6400000;
+    const ratio = Math.min(scale, Math.sqrt(pixelBudget / Math.max(1, host.clientWidth * host.clientHeight)));
+    if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
     const size = demandOnly ? 512 : settings.quality === 'low' || autoLow ? 1024 : 2048;
     if (atmosphere && atmosphere.sun.shadow.mapSize.x !== size) {
       atmosphere.sun.shadow.mapSize.set(size, size); atmosphere.sun.shadow.map?.dispose(); atmosphere.sun.shadow.map = null;
@@ -179,12 +185,14 @@ export async function createStudio(host: HTMLDivElement, options: StudioOptions,
       camera.position.lerpVectors(transition.from, transition.to, eased); controls.target.lerpVectors(transition.targetFrom, transition.target, eased);
       if (t === 1) transition = null;
     }
-    const productChanging = products?.update(elapsed, false, dt, reduced.matches);
-    const teaChanging = terrace?.update(elapsed, dt, reduced.matches), bookChanging = library?.update(dt, reduced.matches);
+    const instant = settings.paused || reduced.matches;
+    const productChanging = products?.update(elapsed, false, dt, instant);
+    const teaChanging = terrace?.update(elapsed, dt, instant), bookChanging = library?.update(dt, instant);
     const visitChanging = visit?.update(dt);
     const changing = visit?.cameraOwned ? (controls.enabled && controls.update()) : settings.mode === 'orbit' ? controls.update() : walking.update(dt);
-    const lightChanging = atmosphere?.update(elapsed, settings.night, demandOnly || reduced.matches ? 10 : dt, settings.mode==='walk'||settings.roof);
+    const lightChanging = atmosphere?.update(elapsed, settings.night, demandOnly || instant ? 10 : dt, settings.mode==='walk'||settings.roof);
     if(atmosphere) host.dataset.nightMix=atmosphere.nightMix.toFixed(3);
+    birds?.update(elapsed,atmosphere?.nightMix ?? 0);
     desk?.update(elapsed);
     if (animated) { grove?.update(elapsed); garden?.setTime(elapsed); }
     if (building) {building.roof.visible = settings.mode === 'walk' || settings.roof;building.facade.visible=settings.mode === 'walk' || settings.roof;building.setLight(atmosphere?.nightMix ?? 0);}
@@ -252,6 +260,7 @@ export async function createStudio(host: HTMLDivElement, options: StudioOptions,
     environment=pmrem.fromScene(roomEnvironment,.04);scene.environment=environment.texture;scene.environmentIntensity=.32;roomEnvironment.dispose();pmrem.dispose();
     atmosphere = Atmosphere(kit, scene); scene.add(atmosphere.group);
     await checkpoint(34); building = Architecture(kit); building.roof.visible = options.mode==='walk'||options.roof;building.facade.visible=options.mode==='walk'||options.roof;
+    birds=swifts(kit); scene.add(birds.flock);
     grove=autumn(kit); scene.add(building.group, summitGarden(kit), grove.group);
     await checkpoint(49); desk = AgentDesk(kit); products = ProductLab(kit); scene.add(place(desk.group,PLACEMENT.work), place(products.group,PLACEMENT.products)); targets.push(desk.group, products.group);
     await checkpoint(65); library = Library(kit); const community = CommunityWall(kit); terrace = Terrace(kit);

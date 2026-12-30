@@ -79,6 +79,22 @@ export function summitGarden(k: Kit) {
       boulder.rotation.set(.23,a,.3);
     }
   }
+  // Trailing ground cover softens the seam between the lawn and the exposed cliff.
+  // Use the existing moss materials so the vines merge into the static batches.
+  const vineRandom = random(128);
+  for (let i=0; i<37; i++) {
+    const angle = i*2*Math.PI/37 + .09*vineRandom();
+    if (Math.abs(Math.cos(angle))<.19 && Math.sin(angle)>0) continue;
+    const length = 3 + Math.floor(9*vineRandom());
+    for (let j=0; j<length; j++) {
+      const a = angle + .016*Math.sin(j*.86+i);
+      const r = ridgeRadius(a) + .12 + .45*Math.min(1,j/3);
+      const size = .48*(1-j/length) + .09;
+      const leaf = k.mesh(group,crag,moss[(i+j)%3],
+        [Math.cos(a)*r,-.18-j*.235,Math.sin(a)*r],[size,.28,size*.79]);
+      leaf.rotation.set(vineRandom(),a,vineRandom()*.7);
+    }
+  }
   // Leave the approach open, with uneven stone steps cut into the moss.
   for(let i=0;i<7;i++) {
     k.block(group,[0,.048-Math.max(i-4,0)*.108,11.33+i*.5],[2.58+.24*Math.cos(i),.15,.55],stone[2]);

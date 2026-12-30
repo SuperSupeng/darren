@@ -11,29 +11,32 @@ type Props = DeskState & {
   leave: ()=>void;
 };
 
-export default function VirtualDesk({ zh, labels, visit, leave, still, night, station }:Props) {
+export default function VirtualDesk({ zh, labels, visit, leave, still, night, station, lift }:Props) {
   const host=useRef<HTMLDivElement>(null);
   const controller=useRef<ReturnType<typeof mountTimberRoom> | null>(null);
-  const current=useRef({still,night,station});
+  const current=useRef<DeskState>({still,night,station,lift});
   const [status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
   useEffect(()=>{
-    current.current={still,night,station};
+    current.current={still,night,station,lift};
     controller.current?.sync(current.current);
-  },[still,night,station]);
+  },[still,night,station,lift]);
   useEffect(()=>{
     let active=true;
     const failed=()=>{
       if (!active) return;
+      clearTimeout(timeout);
       active=false;
       controller.current?.dispose();
       controller.current=null;
       setStatus('error');
     };
+    const timeout = window.setTimeout(failed, 25000);
     import('./scene/TimberRoom').then(({mountTimberRoom})=>{
       if(!active || !host.current) return;
-      controller.current=mountTimberRoom(host.current,current.current,()=>setStatus('ready'),failed,visit);
+      controller.current=mountTimberRoom(host.current,current.current,()=>{ clearTimeout(timeout); if(active) setStatus('ready'); },failed,visit);
     }).catch(failed);
     return ()=>{
+      clearTimeout(timeout);
       active=false;
       controller.current?.dispose();
       controller.current=null;
@@ -48,7 +51,7 @@ export default function VirtualDesk({ zh, labels, visit, leave, still, night, st
       <i aria-hidden="true"/><span>{labels[id]}</span>
     </button>)}
     <div className="desk-controls">
-      <button onClick={leave}>← {zh?'返回全景':'Panorama'}</button>
+      {status==='error' && <button onClick={leave}>← {zh?'返回全景':'Panorama'}</button>}
       {status==='ready' && <>
         <span>{zh?'拖动环顾，点击物件':'Drag to look around · Select an object'}</span>
         <button aria-label={zh?'拉远':'Zoom out'} onClick={()=>controller.current?.zoom(.87)}>−</button>
@@ -58,7 +61,7 @@ export default function VirtualDesk({ zh, labels, visit, leave, still, night, st
     </div>
     {status!=='ready' && <p role="status">
       {status==='loading' ? (zh?'正在打开 3D 书桌…':'Opening the desk…') :
-        (zh?'暂时无法打开 3D 书桌，可以回到全景继续体验。':'3D is unavailable. All five objects are available in the panorama.')}
+        (zh?'暂时无法打开 3D 书桌，可以回到全景继续体验。':'3D is unavailable. Return to the panorama to explore all six objects.')}
     </p>}
   </section>;
 }

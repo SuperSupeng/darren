@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { cache } from 'react';
 import path from 'path';
 import { defaultLocale, isLocale, locales, type Locale } from '@/i18n/config';
 import { archivedArticleCovers } from '@/lib/blog-images';
@@ -258,7 +259,9 @@ function resolveBlogDir(locale: string): string {
   return path.join(BLOG_DIR, defaultLocale);
 }
 
-export function getAllPosts(locale: string = defaultLocale): BlogPost[] {
+// Layout, metadata, translations and the reading rail share this request's parsed posts.
+// React releases the cache after rendering, so edits stay visible in development.
+export const getAllPosts = cache(function getAllPosts(locale: string = defaultLocale): BlogPost[] {
   const blogDir = resolveBlogDir(locale);
 
   if (!fs.existsSync(blogDir)) {
@@ -283,7 +286,7 @@ export function getAllPosts(locale: string = defaultLocale): BlogPost[] {
   });
 
   return posts.sort(compareBlogPosts);
-}
+});
 
 export function getPostBySlug(slug: string, locale: string = defaultLocale): BlogPost | null {
   const posts = getAllPosts(locale);

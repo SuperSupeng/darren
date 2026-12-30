@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { mountPavilion } from './scene/DeskPavilion';
 
-export default function Pavilion({ zh, still }: { zh: boolean; still: boolean }) {
+export default function Pavilion({ zh, still, amount, onAmount }: {
+  zh: boolean; still: boolean; amount: number; onAmount: (value: number)=>void;
+}) {
   const host = useRef<HTMLElement>(null);
   const viewer = useRef<ReturnType<typeof mountPavilion> | null>(null);
-  const [amount, setAmount] = useState(0);
+  const initial = useRef(amount);
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
   useEffect(() => {
     let stopped = false;
@@ -14,12 +16,13 @@ export default function Pavilion({ zh, still }: { zh: boolean; still: boolean })
     import('./scene/DeskPavilion').then(({ mountPavilion }) => {
       if (stopped || !host.current) return;
       viewer.current = mountPavilion(host.current, fail);
+      viewer.current.separate(initial.current);
       setStatus('ready');
     }).catch(fail);
     return () => { stopped = true; viewer.current?.dispose(); viewer.current = null; };
   }, []);
   function separate(value: number, animated: boolean) {
-    setAmount(value);
+    onAmount(value);
     viewer.current?.separate(value, animated && !still && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
   return <div className="atelier-model">
@@ -35,5 +38,10 @@ export default function Pavilion({ zh, still }: { zh: boolean; still: boolean })
       <input type="range" min={0} max={1} step={.01} value={amount} disabled={status === 'loading'} aria-label={zh ? '拆开木构' : 'Separate the frame'} onChange={e => separate(e.target.valueAsNumber, false)}/>
       <button disabled={status === 'loading'} onClick={() => separate(amount > .5 ? 0 : 1,true)}>{zh ? amount > .5 ? '合起来' : '拆开看' : amount > .5 ? 'Assemble' : 'Lift roof'}</button>
     </div>
+    <p className="model-caption">{amount < .2
+      ? zh ? '拖动滑块，从屋顶往下看。' : 'Slide to lift the roof.'
+      : amount < .7
+        ? zh ? '檐下的斗拱把屋檐向外托出。' : 'The brackets extend the eaves beyond the posts.'
+        : zh ? '屋顶和梁架抬起来了。转到侧面，顺着梁找下面的柱子。' : 'Turn the model sideways to trace the beams down to the posts.'}</p>
   </div>;
 }
