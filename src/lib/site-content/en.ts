@@ -4,10 +4,10 @@ export const englishContent = {
     greeting: 'Hello, I’m Darren Su.',
     intro: [
       'I’m an entrepreneur with a background in software engineering. I lead the city ecosystem at Datawhale and co-founded AGI Villa.',
-      'I joined Datawhale in 2019 to learn about AI. As I went from studying with the community to helping build it, I became interested in how people learn to trust each other, work together, and form organizations.',
+      'In 2019, I joined Datawhale, an open-source community for learning AI. I started as a learner, then became a teaching assistant and later a community organizer. Along the way, I became interested in how people build trust, work together, and form organizations.',
       'As AI expands what one person can do, I’ve begun to wonder how that changes the value of working together in an organization.',
       'It’s a question I keep coming back to in my work.',
-      'I also spend time with people in different industries to understand where technology creates value for a business. Some of those conversations lead to new products and ventures we explore together.',
+      'AGI Villa is a community-driven, AI-native venture studio. We work with founders to build products and reach new markets overseas.',
       'Outside work, I enjoy reading, traveling, and meditation.',
     ],
     work: [

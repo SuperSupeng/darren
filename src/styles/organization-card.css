@@ -113,16 +113,24 @@
 .org-close:hover::before { background: white; }
 .org-description {
   display: block;
-  padding: 15px 20px 13px;
-  font: 500 17px/1.6 var(--font-site-serif);
+  padding: 15px 20px 0;
+  font: 560 clamp(15px, 4.7vw, 17px)/1.5 var(--font-site-serif);
 }
-/* Break at a phrase boundary, but allow reflow with enlarged text. */
+/* Keep each phrase together when possible, including "AI-native". */
 .org-description > span {
-  display: block;
+  display: inline-block;
+  max-width: 100%;
   hyphens: none;
   overflow-wrap: anywhere;
 }
-.org-description:lang(en) { font-size: 20px; line-height: 1.3; font-weight: 450; }
+.org-description:lang(en) { font-size: 20px; line-height: 1.2; font-weight: 500; }
+.org-purpose {
+  display: block;
+  padding: 5px 20px 14px;
+  font: 400 clamp(14px, 4.4vw, 15px)/1.55 var(--font-site-sans);
+  color: color-mix(in srgb, var(--space-ink) 82%, var(--org-paper));
+  text-wrap: pretty;
+}
 .org-links {
   display: flex;
   justify-content: space-between;
