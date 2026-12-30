@@ -21,8 +21,8 @@ export default function SiteChrome({ children, blogLocalesBySlug }: Props) {
     document.documentElement.dataset.summitGreeting = '1';
     const zh = document.documentElement.lang.startsWith('zh');
     const note = zh
-      ? '你找到了通向山顶的另一条路。\n做一点有意义的事，帮一些人。\n如果你也在做什么有意思的东西，欢迎来小院坐坐。'
-      : 'You found the other door to the mountain.\nDo something meaningful. Help a few people.\nBuilding something? Come sit in the courtyard.';
+      ? '很高兴在这里遇见你。\n\n我一直觉得，创造是一件很有意思的事情。\n从一个念头开始，经过无数次尝试，最终让一个原本不存在的东西，出现在这个世界上。\n\n也希望你能享受这个过程。\n\nDarren'
+      : 'I’m glad we met here.\n\nWhat I love about making things is how it starts with a thought.\nAfter countless attempts, something exists in the world that wasn’t there before.\n\nI hope you enjoy that process, too.\n\nDarren';
     console.info('%c✦  Darren Su   /   云间造物所  %c\n%s\n%s',
       'color:#fff5d8;background:#183e59;padding:5px 10px;border-radius:14px;font-weight:bold',
       'font:14px/1.9 system-ui', note, new URL(zh ? '/zh/studio#courtyard' : '/en/studio#courtyard', location.origin).href);

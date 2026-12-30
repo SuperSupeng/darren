@@ -16,8 +16,8 @@
   font: 400 clamp(36px, 4vw, 66px)/1.22 var(--font-noto-serif);
   letter-spacing: -.05em; margin: 0;
 }
-.studio-bio h2 + p { font-size: clamp(17px,1.46vw,23px); line-height: 1.9; margin-top: 26px; text-wrap: pretty; }
-.studio-bio .profile-roles { gap: 2px 20px; color: var(--space-muted); margin: 20px 0 32px; font-size: 14px; }
+.studio-introduction { font-size: clamp(16px,1.25vw,19px); line-height: 1.8; margin-block: 26px 32px; text-wrap: pretty; }
+.studio-introduction p + p { margin-top: .72em; }
 .studio-bio-actions, .studio-about-link, .studio-scene-toggle { display: flex; align-items: center; gap: 10px; }
 .studio-bio-actions { gap: 12px 26px; flex-wrap: wrap; font-size: 15px; }
 .studio-about-link { padding: 10px 21px; border-radius: 32px; background: var(--space-ink); color: var(--space-paper); }
@@ -39,9 +39,8 @@ html:has(.studio-room-panel[open]) { overflow: hidden; }
   .studio-experience { --studio-width: 88vw; }
   .studio-profile { grid-template-columns: 1fr; gap: 52px; padding-block: 76px 56px; }
   .studio-portrait { width: min(65vw, 300px); }
-  .studio-bio h2 + p { margin-top: 18px; }
+  .studio-introduction { margin-block: 18px 22px; }
   .studio-bio-actions { gap: 8px 16px; font-size: 14px; }
-  .studio-bio .profile-roles { margin-bottom: 22px; }
   .studio-room-panel { padding: 10px 12px 20px; }
 }
 .studio-room canvas { outline: none; touch-action: pan-y; }

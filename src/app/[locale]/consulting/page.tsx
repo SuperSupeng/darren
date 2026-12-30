@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: '/consulting',
     title: copy.title,
     description: copy.opening,
-    keywords: [copyFor(locale).home.label, ...copyFor(locale).directions.map(item => item.title), 'GEO', 'GTM', 'Darren Su'],
+    keywords: [copyFor(locale).home.label, ...copyFor(locale).directions.map(item => item.title), 'GTM', 'Darren Su'],
   });
 }
 

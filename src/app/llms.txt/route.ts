@@ -3,7 +3,7 @@ import { locales } from '@/i18n/config';
 import { getAllPosts, getPostsBySeries } from '@/lib/blog';
 import { seriesCatalog, seriesSlugs } from '@/lib/series';
 import { getPortfolio } from '@/lib/portfolio';
-import { homepageOneLiner, homepageServiceLine, serviceDescription, serviceOffers } from '@/lib/services-copy';
+import { serviceDescription, serviceOffers } from '@/lib/services-copy';
 import {
   contactEmail,
   getPersonJobTitle,
@@ -93,7 +93,7 @@ export function GET() {
     `- Roles (EN): ${getPersonJobTitle('en')}`,
     `- Roles (ZH): ${getPersonJobTitle('zh')}`,
     '- Podcast: 《重新组织》 / Re:Organize · Host',
-    '- Site purpose: bilingual personal site documenting AI-native organizations in public, independent consulting, writing and podcast, practical work, and about',
+    '- Site purpose: Darren Su’s bilingual personal site on people and organizations in the age of AI, with selected work, writing, a podcast, consulting, and venture partnerships',
     `Canonical website: ${siteUrl}`,
     `Primary contact: ${contactEmail}`,
     '',
@@ -113,9 +113,10 @@ export function GET() {
     `- [Podcast Re:Organize / 《重新组织》](${siteUrl}/en/podcast)`,
     `- [播客《重新组织》 / Re:Organize](${siteUrl}/zh/podcast)`,
     `- [Work and products](${siteUrl}/en/projects)`,
-    `- [案例与产品](${siteUrl}/zh/projects)`,
+    `- [作品与实践](${siteUrl}/zh/projects)`,
     `- [About Darren](${siteUrl}/en/about)`,
     `- [关于苏鹏](${siteUrl}/zh/about)`,
+    `- [Work with me](${siteUrl}/en/collaborate) · [与我合作](${siteUrl}/zh/collaborate)`,
     `- [Talks and exchanges](${siteUrl}/en/services)`,
     `- [讲座与交流](${siteUrl}/zh/services)`,
     `- [Consulting](${siteUrl}/en/consulting)`,
@@ -138,10 +139,8 @@ export function GET() {
     '',
     `- ${serviceOffers.talks.zh.title}: ${serviceDescription('talks', 'zh')}`,
     `- ${serviceOffers.visits.zh.title}`,
-    `- ${homepageServiceLine}`,
     `- ${serviceOffers.visits.en.title}`,
     `- ${serviceOffers.talks.en.title}`,
-    `- ${homepageOneLiner}`,
     `- [讲座与交流](${siteUrl}/zh/services)`,
     `- [Talks and exchanges](${siteUrl}/en/services)`,
     '',

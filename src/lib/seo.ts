@@ -6,6 +6,7 @@ import { getSeriesCopy, seriesMetaDescription, type SeriesSlug } from '@/lib/ser
 import { getPortfolio, type PortfolioWork } from '@/lib/portfolio';
 import { getSiteContent } from '@/lib/siteContent';
 import {
+  collaborateHref,
   contactEmail,
   getPersonJobTitle,
   getPersonOccupations,
@@ -378,6 +379,26 @@ export function homeStructuredData(locale: string) {
         serviceType: site.seo.home.serviceTypes,
         provider: { '@id': `${siteUrl}/#person` },
       },
+    ],
+  };
+}
+
+export function collaborationStructuredData(locale: string) {
+  const { collaboration } = getSiteContent(locale).home;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personNode(locale),
+      {
+        '@type': 'ContactPage',
+        name: collaboration.title,
+        description: collaboration.intro,
+        url: absoluteLocalizedUrl(locale, collaborateHref),
+        inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        mainEntity: { '@id': `${siteUrl}/#person` },
+      },
+      breadcrumbNode(locale, collaborateHref, collaboration.title),
     ],
   };
 }

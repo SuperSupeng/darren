@@ -20,6 +20,7 @@
 
 @media (min-width: 961px) and (max-width: 1140px) {
   .spatial-site .spatial-header-row { gap: 14px; }
+  .spatial-site .spatial-contact-trigger > span { display: none; }
   .spatial-site .spatial-desktop-nav { gap: 14px; }
   .spatial-site .spatial-header-actions { gap: 10px; }
 }

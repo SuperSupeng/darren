@@ -9,7 +9,7 @@ const { getAboutCopy } = require('../src/lib/about.ts');
 const { getExperienceArchive } = require('../src/lib/experience-archive.ts');
 const { getFeaturedWork, getPortfolio, getWorkById, getWorkCollaboration } = require('../src/lib/portfolio/index.ts');
 const { homeStructuredData } = require('../src/lib/seo.ts');
-const { homepageOneLiner, homepageServiceLine, pricingLine, serviceOffers, talkList } = require('../src/lib/services-copy.ts');
+const { pricingLine, serviceOffers, talkList } = require('../src/lib/services-copy.ts');
 const { getAboutRoles, getPersonJobTitle, getPersonOccupations, socialLinks } = require('../src/lib/site-config.ts');
 const { getSiteContent } = require('../src/lib/siteContent.ts');
 
@@ -27,7 +27,7 @@ function walk(dir, files = []) {
   return files;
 }
 
-test('homepage titles are the three approved roles, with the podcast host only on About', () => {
+test('structured data retains the three approved roles, with the podcast host only on About', () => {
   assert.deepEqual(getPersonOccupations('zh'), [
     'AGI Villa 联合创始人',
     'Datawhale 城市生态负责人',
@@ -43,10 +43,23 @@ test('homepage titles are the three approved roles, with the podcast host only o
   assert.deepEqual(getAboutRoles('zh').slice(0, 3), getPersonOccupations('zh'));
   assert.equal(getAboutRoles('zh').at(-1), '《重新组织》主持人');
   assert.equal(getAboutRoles('en').at(-1), 'Host of Re:Organize');
-  assert.match(getSiteContent('zh').home.intro, /AI 时代的人与组织/);
-  assert.equal(getSiteContent('zh').home.detail, homepageServiceLine);
-  assert.equal(getSiteContent('en').home.intro, homepageOneLiner);
-  assert.match(getSiteContent('en').home.detail, /consulting/);
+});
+
+test('both homepages link the same selected projects and localized articles', () => {
+  const { getPostBySlug } = require('../src/lib/blog.ts');
+  for (const locale of ['zh', 'en']) {
+    const { home, products } = getSiteContent(locale);
+    assert.equal(home.tagline.length, 2);
+    assert.match(home.intro[0], /Datawhale/);
+    assert.match(home.intro[0], /AGI Villa/);
+    assert.deepEqual(home.work.map(item => item.id), ['agent-speaking', 'aix-creation-festival', 'globaltechevents']);
+    assert.equal(getWorkById(locale, home.work[0].id).noteHref, '/blog/managing-31-ai-employees');
+    assert.equal(getWorkById(locale, home.work[1].id).href, '/work/aix-creation-festival');
+    assert.match(products.items.find(item => item.id === home.work[2].id).url, /^https:/);
+    assert.deepEqual(home.notes.map(note => note.slug), ['machine-time-native', 'superai-china-ecosystem-visit', 'turning-expertise-into-an-asset']);
+    for (const note of home.notes) assert.ok(getPostBySlug(note.slug, locale)?.title);
+    assert.doesNotMatch(JSON.stringify(home.collaboration), /GEO|生成式搜索/);
+  }
 });
 
 test('services are A and B in the approved order, with the eight talks and one pricing line', () => {

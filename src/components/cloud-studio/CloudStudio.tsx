@@ -7,6 +7,7 @@ import { createEmailHref } from '@/lib/contact';
 import { contactEmail } from '@/lib/site-config';
 import Signature from '../spatial/Signature';
 import { useStudioSettings } from '../spatial/StudioSettings';
+import { studioSummary } from '@/lib/site-config';
 import type { StudioContent } from '../studio/types';
 import Courtyard from './Courtyard';
 import Pavilion from './Pavilion';
@@ -83,9 +84,9 @@ function CopyText({ zh, text, mail = false }: { zh: boolean; text: string; mail?
 
 function Title({ zh }: { zh: boolean }) {
   return <div className="atelier-title">
-    <p>{zh ? 'The Mountain Studio' : 'Darren Su · Hangzhou'}</p>
+    <p>{zh ? 'The Mountain Studio' : 'Darren Su'}</p>
     <h1>{zh ? '云间造物所' : 'Mountain Studio'}</h1>
-    <span className="atelier-summary">{zh ? '试试给 AI 分配任务，拆一座木屋，或翻翻我的手记。' : 'Delegate a task to AI, explore a timber building, or browse my journal.'}</span>
+    <span className="atelier-summary">{zh ? studioSummary.zh : studioSummary.en}</span>
     <button className="enter-desk" onClick={() => switchDesk(true)}>
       <Icon name="cube"/>{zh ? '进入 3D 工作室' : 'Explore in 3D'} <b aria-hidden="true">↗</b>
     </button>

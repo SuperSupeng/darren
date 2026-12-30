@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
-import ContactActions from '@/components/ContactActions';
 import HillLife from '../studio/HillLife';
 import Signature from './Signature';
 import './home-ending.css';
@@ -26,9 +25,8 @@ export default function HomeEnding({ locale }: { locale: string }) {
       <span className="farewell-star" />
     </div>
     <div className="farewell-copy">
-      <h2>{zh ? '有空，来坐坐。' : 'Come by anytime.'}</h2>
+      <h2>{zh ? <>希望能做一点有意义的事，<br />帮助一些人。</> : <>I hope to do something meaningful<br />and help a few people along the way.</>}</h2>
       <Link href="/about" aria-label={zh ? '关于 Darren' : 'About Darren'}><Signature /></Link>
-      <ContactActions locale={locale} context="studio-footer" variant="dark" />
     </div>
     <a className="farewell-return" href="#main-content" aria-label={zh ? '回到顶部' : 'Back to top'}>
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

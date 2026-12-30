@@ -13,7 +13,7 @@ export function GET() {
     return {
       locale,
       home,
-      pages: Object.fromEntries(['about', 'projects', 'blog', 'podcast', 'studio', 'services', 'consulting']
+      pages: Object.fromEntries(['about', 'projects', 'blog', 'podcast', 'studio', 'services', 'consulting', 'collaborate']
         .map(page => [page, `${home}/${page}`])),
       topics: seriesSlugs.map(slug => ({
         slug, name: seriesCatalog[slug].name[locale], url: `${home}/blog/topic/${slug}`,

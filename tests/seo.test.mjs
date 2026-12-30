@@ -16,6 +16,7 @@ const {
   createPageMetadata,
   homeStructuredData,
   articleStructuredData,
+  collaborationStructuredData,
   servicesStructuredData,
   getPageKeywords,
   getBlogPageMetadata,
@@ -68,7 +69,7 @@ test('every crawler rule protects API routes and preserves the existing public c
 
 test('the sitemap contains every real localized page once and only advertises existing alternate URLs', () => {
   const expected = new Set();
-  const basePaths = ['', '/projects', '/services', '/consulting', '/about', '/blog', '/podcast', '/studio'];
+  const basePaths = ['', '/projects', '/services', '/consulting', '/collaborate', '/about', '/blog', '/podcast', '/studio'];
   for (const locale of locales) {
     for (const route of basePaths) expected.add(`${siteUrl}/${locale}${route}`);
     const postFiles = fs.readdirSync(new URL(`../content/blog/${locale}/`, import.meta.url))
@@ -157,6 +158,16 @@ test('homepage structured data identifies Darren as a person and the provider of
   }
 });
 
+test('collaboration pages link back to the same person and include a localized breadcrumb', () => {
+  for (const locale of ['zh', 'en']) {
+    const graph = collaborationStructuredData(locale)['@graph'];
+    const page = graph.find(node => node['@type'] === 'ContactPage');
+    assert.equal(page.url, `${siteUrl}/${locale}/collaborate`);
+    assert.equal(page.mainEntity['@id'], `${siteUrl}/#person`);
+    assert.equal(graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, page.url);
+  }
+});
+
 test('llms.txt uses the current IA, canonical identity, and confirmed public profiles', async () => {
   const body = await (await llmsGET()).text();
   assert.match(body, /^# Darren Su \/ 苏鹏/m);
@@ -175,7 +186,7 @@ test('llms.txt uses the current IA, canonical identity, and confirmed public pro
   assert.ok(!body.includes('GoChina'));
   assert.ok(!body.includes('Builder-Monk'));
   for (const locale of locales) {
-    for (const route of ['', '/blog', '/podcast', '/studio', '/projects', '/about', '/services', '/consulting']) {
+    for (const route of ['', '/blog', '/podcast', '/studio', '/projects', '/about', '/services', '/consulting', '/collaborate']) {
       assert.ok(body.includes(`${siteUrl}/${locale}${route}`), `llms.txt must list ${locale}${route || '/'}`);
     }
     assert.ok(!body.includes(`](${siteUrl}/${locale}/work)`));

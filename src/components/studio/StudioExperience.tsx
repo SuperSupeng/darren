@@ -6,7 +6,6 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { getStudioDestination, getStudioLocation } from '@/lib/studio-location';
 import Summit from './Summit';
 import { useStudioSettings } from '@/components/spatial/StudioSettings';
-import ProfileRoles from '@/components/ProfileRoles';
 import { mountStudioScroll } from './studio-scroll';
 import './studio.css';
 import './studio-scroll.css';
@@ -19,7 +18,7 @@ function subscribeMotion(callback: () => void) {
 }
 const getMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function StudioExperience({ locale, intro, roles, children }: { locale: string; intro: string; roles: string[]; children: ReactNode }) {
+export default function StudioExperience({ locale, intro, greeting, tagline, children }: { locale: string; intro: string[]; greeting: string; tagline: string[]; children: ReactNode }) {
   const zh = locale === 'zh';
   const router = useRouter();
   const { lighting, still } = useStudioSettings();
@@ -45,7 +44,7 @@ export default function StudioExperience({ locale, intro, roles, children }: { l
     const restore = requestAnimationFrame(() => {
       if (!firstVisit.current) return;
       firstVisit.current = false;
-      if (!anchor || !pageRef.current?.contains(anchor) || !anchor.matches('.studio-profile, .studio-purpose-case')) return;
+      if (!anchor || !pageRef.current?.contains(anchor) || !anchor.matches('.studio-profile, .studio-purpose-case, .studio-purpose-heading h2')) return;
       if ((performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type === 'back_forward') return;
       // The pinned hero gains height on hydration. Align only the initial link,
       // after the layout has settled and before the reader starts scrolling.
@@ -55,7 +54,7 @@ export default function StudioExperience({ locale, intro, roles, children }: { l
   }, [still, reducedMotion, locale]);
 
   return <main ref={pageRef} id="main-content" tabIndex={-1} className="studio-experience" data-lighting={lighting} lang={locale}>
-    <Summit locale={locale} />
+    <Summit locale={locale} tagline={tagline} />
     <svg className="studio-flight" aria-hidden="true" fill="none">
       <defs>
         <path id="studio-route" className="flight-route" pathLength="1" />
@@ -76,13 +75,13 @@ export default function StudioExperience({ locale, intro, roles, children }: { l
         <PortraitArt />
       </Link>
       <div className="studio-bio">
-        <p className="studio-chapter">01 &nbsp; / &nbsp; About</p>
-        <h2 id="intro-title">{zh ? '你好，我是苏鹏。' : 'Hi, I’m Darren.'}</h2>
-        <p>{intro}</p>
-        <ProfileRoles roles={roles} />
+        <p className="studio-chapter">01 &nbsp; / &nbsp; About Me</p>
+        <h2 id="intro-title">{greeting}</h2>
+        <div className="studio-introduction">
+          {intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </div>
         <div className="studio-bio-actions">
-          <Link className="studio-about-link" href={hrefFor('/about')}>{zh ? '读我的故事' : 'More about me'} <span aria-hidden="true">↗</span></Link>
-          <Link className="studio-scene-toggle" href={hrefFor('/studio') + '#agents'} prefetch={false}>{zh ? '试试把任务交给 AI' : 'Try working with AI'} <span aria-hidden="true">↗</span></Link>
+          <Link className="studio-about-link" href={hrefFor('/about')}>{zh ? '更多关于我' : 'More about me'} <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </section>

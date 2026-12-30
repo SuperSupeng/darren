@@ -34,7 +34,7 @@ export default function SpatialHeader({ blogLocalesBySlug }: { blogLocalesBySlug
     if (href === '/blog') {
       return pathname === '/blog' || pathname.startsWith('/blog/') || pathname === '/podcast';
     }
-    if (href === '/consulting') return pathname === '/consulting' || pathname === '/services';
+    if (href === '/collaborate') return ['/collaborate', '/consulting', '/services'].includes(pathname);
     if (href === '/projects') {
       return pathname === '/projects' || pathname === '/work' || pathname === '/build' || pathname.startsWith('/work/');
     }

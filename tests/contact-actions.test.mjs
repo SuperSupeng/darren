@@ -19,7 +19,7 @@ after(() => dom.window.close());
 
 test('consulting emails preserve the chosen topic and editable prompts without sending anything', () => {
   const { getConsultingInquiry, createEmailHref } = createRequire(import.meta.url)('../src/lib/contact.ts');
-  for (const [locale, topic] of [['zh', 'AI 原生组织转型'], ['en', 'AI search & answers']]) {
+  for (const [locale, topic] of [['zh', 'AI 原生组织转型'], ['en', 'Products & markets']]) {
     const inquiry = getConsultingInquiry(locale, topic);
     const url = new URL(inquiry.href);
     assert.equal(url.protocol, 'mailto:');

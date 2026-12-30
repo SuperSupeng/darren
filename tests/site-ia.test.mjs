@@ -17,10 +17,10 @@ const {
 } = require('../src/lib/site-config.ts');
 const { getAllPosts, getPostsBySection } = require('../src/lib/blog.ts');
 
-test('navigation gives consulting, writing, practice, and about clear destinations', () => {
-  assert.deepEqual(navigationLinks.map(link => link.href), ['/', '/consulting', '/projects', '/blog', '/about']);
-  assert.deepEqual(navigationLinks.map(link => link.zh), ['首页', '咨询', '案例与产品', '文章', '关于']);
-  assert.deepEqual(navigationLinks.map(link => link.en), ['Home', 'Consulting', 'Work', 'Writing', 'About']);
+test('navigation gives work, writing, about, and collaboration clear destinations', () => {
+  assert.deepEqual(navigationLinks.map(link => link.href), ['/', '/projects', '/blog', '/about', '/collaborate']);
+  assert.deepEqual(navigationLinks.map(link => link.zh), ['首页', '作品与实践', '文章与播客', '关于我', '与我合作']);
+  assert.deepEqual(navigationLinks.map(link => link.en), ['Home', 'Work', 'Writing & podcast', 'About', 'Work with me']);
   assert.ok(navigationLinks.some(link => link.href === collaborateHref));
   assert.ok(footerLinks.some(link => link.href === aboutLink.href));
   assert.ok(footerLinks.some(link => link.href === '/podcast'));
@@ -59,8 +59,8 @@ test('Writing lists every published article, including former field notes', () =
 test('footer keeps existing platform links without an Elsewhere section', () => {
   assert.deepEqual(socialLinks.map((item) => item.label), [
     'GitHub',
-    'LinkedIn',
     'X',
+    'LinkedIn',
     'Instagram',
     '小红书',
     'n8n Ambassador',

@@ -1,7 +1,64 @@
 export const englishContent = {
   home: {
-    intro: "I started in engineering. Now I build products and organize developer communities. I tried running my own work with 31 AI agents and found I was still the busiest person on the team.",
-    detail: "If AI has made your team busier, bring one recurring task. We can trace who waits for whom and which decisions need a person. I also offer consulting on AI search (GEO) and go-to-market strategy (GTM).",
+    tagline: ['People and organizations in the age of AI.', 'New possibilities in technology and business.'],
+    greeting: 'Hello, I’m Darren Su.',
+    intro: [
+      'I’m an entrepreneur with a background in software engineering. I lead the city ecosystem at Datawhale and co-founded AGI Villa.',
+      'I joined Datawhale in 2019 to learn about AI. As I went from studying with the community to helping build it, I became interested in how people learn to trust each other, work together, and form organizations.',
+      'As AI expands what one person can do, I’ve begun to wonder how that changes the value of working together in an organization.',
+      'It’s a question I keep coming back to in my work.',
+      'I also spend time with people in different industries to understand where technology creates value for a business. Some of those conversations lead to new products and ventures we explore together.',
+      'Outside work, I enjoy reading, traveling, and meditation.',
+    ],
+    work: [
+      {
+        id: 'agent-speaking', title: 'Building an AI-native team', meta: '2026 · AI-Native Organization',
+        paragraphs: [
+          'In early 2026, I set up a team of 31 AI agents to handle market research, product development, content creation, and day-to-day operations.',
+          'As the team got up to speed, tasks took less time. My own workload barely changed. More and more information came through me, and more decisions landed on my desk.',
+          'The experience made me rethink how I divide up work, delegate authority, and make decisions. It also led me to study how organizations might be designed around AI from the outset.',
+        ],
+        action: 'Read the field notes',
+      },
+      {
+        id: 'aix-creation-festival', title: 'AI+X Creation Festival', meta: '2026 · Datawhale · 40 cities across China',
+        paragraphs: [
+          'At Datawhale, I’ve always wanted people who love building things with technology to be able to find like-minded collaborators close to home, wherever they live.',
+          'In 2026, I started the AI+X Creation Festival. Together with local community organizers, we held events in 40 cities across China at the same time.',
+          'Each city has its own industries, community, and participants. We agreed on a shared direction and gave local organizers room to decide what would work in their cities.',
+          'It was a chance to put distributed collaboration into practice.',
+        ],
+        action: 'Explore the festival',
+      },
+      {
+        id: 'globaltechevents', title: 'GlobalTechEvents', meta: 'Independent project',
+        paragraphs: [
+          'A global directory of technology conferences, startup events, and community gatherings.',
+          'I built it because researching markets abroad and planning trips meant spending hours piecing together event listings scattered across different sites.',
+          'Over time, I handed the day-to-day operation of the site to AI agents. Running a live product gave me a way to test how well multiple agents could work together.',
+        ],
+        action: 'Visit the site',
+      },
+    ],
+    journal: 'Thoughts on AI, entrepreneurship, and organizations, alongside notes from my travels and everyday life.',
+    notes: [
+      { slug: 'machine-time-native', label: 'People and organizations in the AI era', summary: 'As AI takes on more of the work, which of our familiar schedules and management practices still make sense?' },
+      { slug: 'superai-china-ecosystem-visit', label: 'China AI, on the ground', summary: 'How do founders abroad see China’s AI ecosystem? Beyond the technology and products, what stories are worth sharing with the world?' },
+      { slug: 'turning-expertise-into-an-asset', label: 'Entrepreneurship in practice', summary: 'A conversation about AI agents that draw on expert knowledge led to a discussion about experience, professional skills, and the future of entrepreneurship.' },
+    ],
+    podcastLead: 'A podcast about people and organizations in the age of AI.',
+    podcastBody: 'I talk with founders, business leaders, and practitioners about how AI is changing their industries and what it means for the way they think about their work, their teams, and the businesses they run.',
+    collaboration: {
+      title: 'Work with me',
+      intro: 'I’m interested in how businesses use AI, how organizations evolve, and how people work across borders. I also help develop new products and ventures in their early stages.',
+      context: 'Over the past few years, I’ve worked with entrepreneurs, engineers, companies, and research institutions around the world. Some of the most promising opportunities emerge when people from different fields compare how they see the same problem.',
+      lead: 'There are two main ways I work with people.',
+      consulting: 'Consulting and advisory work',
+      advice: 'I advise teams on AI-native organizations, applying AI to business problems, product strategy, and commercialization. I also give talks and lead in-house training and workshops.',
+      ventures: 'Ventures and partnerships',
+      partnership: 'I work with partners who bring technical, product, or industry experience to explore opportunities, define early products, test demand, and build new ventures.',
+      invitation: 'If you have a question you’d like to explore in depth or an idea worth pursuing together over time, I’d love to hear from you.',
+    },
   },
   labels: {
     productLab: {
@@ -248,7 +305,6 @@ export const englishContent = {
       professionalServiceName: "Independent consulting with Darren Su",
       serviceTypes: [
         "AI-native organization transformation",
-        "AI search visibility (GEO)",
         "Go-to-market strategy (GTM)",
       ],
     },

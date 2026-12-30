@@ -97,7 +97,3 @@ export const talkList = {
     '2024 QCon Beijing: Thoughts and practice on vector databases and RAG in 2024',
   ],
 } as const;
-
-export const homepageServiceLine = '如果团队用了 AI，负责人却越来越忙，我们可以挑一件反复做的工作，看看谁在等谁、哪一步需要人来判断。我也提供 AI 搜索（GEO）和产品市场策略（GTM）咨询。';
-
-export const homepageOneLiner = 'I started in engineering. Now I build products and organize developer communities. I tried running my own work with 31 AI agents and found I was still the busiest person on the team.';

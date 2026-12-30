@@ -3,12 +3,12 @@ export const consultingCopy = {
   zh: {
     home: {
       label: '个人咨询', heading: '我能帮你判断什么',
-      body: '我主要做 AI 原生组织转型咨询，和你一起梳理引入 AI 后的工作与管理问题。另外两个方向是 AI 搜索（GEO）和产品市场策略（GTM），尤其是出海初期的选择。',
+      body: '我主要做 AI 原生组织转型咨询，和你一起梳理引入 AI 后的工作与管理问题。我也提供产品市场策略（GTM）咨询，尤其是出海初期的选择。',
       link: '了解咨询内容',
     },
     page: {
       title: '咨询', headline: '团队用上 AI 后，\n工作该怎么安排？',
-      opening: '我以个人名义提供付费咨询，和团队一起梳理哪些任务可以交给 AI、哪些决定需要人来做。也可以聊聊客户怎样通过 AI 搜索找到你，以及产品出海时怎样选市场、找客户。',
+      opening: '我以个人名义提供付费咨询，和团队一起梳理哪些任务可以交给 AI、哪些决定需要人来做。也可以聊聊产品出海时怎样选市场、找客户。',
       audienceLabel: '适合谁', outcomeLabel: '你会得到什么', boundaryLabel: '服务范围', focusLabel: '主要咨询方向',
       relatedLink: '我管理 31 个 Agent 时遇到过什么',
       approachTitle: '咨询怎么开展',
@@ -29,11 +29,6 @@ export const consultingCopy = {
         audience: '正在引入 AI 的传统企业，以及想从一开始就设计好人和智能助手如何协作的新团队。',
         outcome: '从一项具体工作入手，明确人和 AI 怎么分工、信息怎么传递、结果由谁检查，再选出值得先试的一处调整。',
         boundary: '我提供流程诊断和改进建议，不卖工具。系统开发和实施需另行安排。' },
-      { id: 'geo', tag: 'GEO', navLabel: 'AI 搜索', title: '在 AI 搜索里被找到',
-        question: '客户向 AI 询问产品或服务时，能不能找到你？',
-        audience: '希望潜在客户通过 AI 搜索和问答了解自己产品或服务的团队。',
-        outcome: '从客户常问的问题入手，核对 AI 回答里哪些信息缺失或有误，再列出最值得补充的产品资料。完成诊断后，如有需要，我可以协助比较和筛选供应商。',
-        boundary: '以策略和诊断为主，供应商筛选是后续支持。具体实施由谁承担，需要另行约定。' },
       { id: 'gtm', tag: 'GTM', navLabel: '市场与出海', title: '把产品推向市场',
         question: '先卖给谁，去哪个市场，怎样找到第一批客户？',
         audience: '产品还在探索市场，或者准备出海，需要先确定目标市场和客户的团队。',
@@ -45,12 +40,12 @@ export const consultingCopy = {
   en: {
     home: {
       label: 'Independent consulting', heading: 'Where I can help',
-      body: 'My main focus is how teams organize and manage work with AI. I also advise on AI search visibility (GEO) and go-to-market strategy (GTM), particularly the early choices involved in entering overseas markets.',
+      body: 'My main focus is how teams organize and manage work with AI. I also advise on go-to-market strategy (GTM), particularly the early choices involved in entering overseas markets.',
       link: 'Explore consulting',
     },
     page: {
       title: 'Consulting', headline: 'AI is joining your team.\nHow should work change?',
-      opening: 'I offer paid, independent consulting on how teams divide and manage work as they introduce AI. I also advise on AI search visibility (GEO) and go-to-market strategy (GTM), especially the choice of markets and customers when expanding overseas.',
+      opening: 'I offer paid, independent consulting on how teams divide and manage work as they introduce AI. I also advise on go-to-market strategy (GTM), especially the choice of markets and customers when expanding overseas.',
       audienceLabel: 'Who it is for', outcomeLabel: 'What we work out', boundaryLabel: 'Scope', focusLabel: 'Primary focus',
       relatedLink: 'What I learned from managing 31 agents',
       approachTitle: 'How we work together',
@@ -71,11 +66,6 @@ export const consultingCopy = {
         audience: 'Established companies introducing AI, and new teams deciding how people and agents will work together from the start.',
         outcome: 'Start with a specific piece of work. Decide how people and AI share tasks, how information moves, and who checks the results, then choose one change worth trying first.',
         boundary: 'I review your workflow and recommend changes. I don’t sell tools. Development and rollout are separate.' },
-      { id: 'geo', tag: 'GEO', navLabel: 'AI search', title: 'Being found in AI search',
-        question: 'When customers ask AI about products or services like yours, can they find you?',
-        audience: 'Teams that want potential customers to discover their products or services through AI search and answers.',
-        outcome: 'Understand how AI search presents your business, identify gaps in your existing content, and decide what to change first. After that assessment, I can help compare and evaluate vendors if needed.',
-        boundary: 'The focus is strategy and diagnosis. Vendor selection is optional follow-up support; responsibility for implementation needs a separate agreement.' },
       { id: 'gtm', tag: 'GTM', navLabel: 'Go to market', title: 'Taking a product to market',
         question: 'Who should you sell to first, in which market, and how will you reach them?',
         audience: 'Product teams still exploring their market or preparing to expand overseas, who need to choose their first customers and markets.',

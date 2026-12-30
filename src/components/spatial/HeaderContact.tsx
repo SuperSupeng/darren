@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, usePathname } from '@/i18n/navigation';
 import ContactActions from '@/components/ContactActions';
-import { consultingCopy } from '@/lib/consulting-copy';
+import { collaborateHref } from '@/lib/site-config';
 import './header-contact.css';
 
 export default function HeaderContact({ locale, menuOpen, onOpen }: { locale: string; menuOpen: boolean; onOpen: () => void }) {
@@ -11,7 +11,6 @@ export default function HeaderContact({ locale, menuOpen, onOpen }: { locale: st
   const summaryRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const zh = locale === 'zh';
-  const pointer = zh ? consultingCopy.zh.contactPointer : consultingCopy.en.contactPointer;
 
   useEffect(() => {
     detailsRef.current?.removeAttribute('open');
@@ -49,10 +48,10 @@ export default function HeaderContact({ locale, menuOpen, onOpen }: { locale: st
       <span>{zh ? '联系我' : 'Contact'}</span>
     </summary>
     <div className="spatial-contact-panel">
-      <h2>{zh ? '联系 Darren' : 'Contact Darren'}</h2>
-      <p>{zh ? '咨询、分享邀请，或是交流彼此的经历，都可以给我写信。' : 'Email me about consulting, a speaking invitation, or an experience you would like to share.'}</p>
+      <h2>{zh ? '保持联系' : 'Stay in touch'}</h2>
+      <p>{zh ? '无论是业务合作、分享邀请，还是交流彼此的经历与思考，都欢迎给我写信。' : 'You’re welcome to write to me about working together, a speaking invitation, or an experience or idea you’d like to share.'}</p>
       <ContactActions locale={locale} context="header-contact" variant="quiet" className="spatial-contact-options" />
-      <p><Link href="/consulting" onClick={() => detailsRef.current?.removeAttribute('open')}>{pointer.link} →</Link></p>
+      <p><Link href={collaborateHref} onClick={() => detailsRef.current?.removeAttribute('open')}>{zh ? '了解合作方式' : 'Ways to work together'} →</Link></p>
     </div>
   </details>;
 }

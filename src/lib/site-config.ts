@@ -71,8 +71,8 @@ export type FooterPlatform = {
 // One shared list for both locales. Entries without href render as text.
 export const socialLinks: readonly FooterPlatform[] = [
   { label: 'GitHub', href: githubProfileUrl },
-  { label: 'LinkedIn', href: linkedinProfileUrl },
   { label: 'X', href: xProfileUrl },
+  { label: 'LinkedIn', href: linkedinProfileUrl },
   { label: 'Instagram', href: instagramProfileUrl },
   { label: '小红书', href: 'https://xhslink.cn/m/1JL3lV0NGmO' },
   { label: 'n8n Ambassador', href: n8nAmbassadorProfileUrl },
@@ -87,17 +87,28 @@ export const socialLinks: readonly FooterPlatform[] = [
   { label: '视频号', detail: 'Darren 的创业田野' },
 ];
 
-export const aboutLink = { href: '/about', zh: '关于', en: 'About' } as const;
+export const aboutLink = { href: '/about', zh: '关于我', en: 'About' } as const;
+export const collaborateHref = '/collaborate';
 export const navigationLinks = [
   { href: '/', zh: '首页', en: 'Home' },
-  { href: '/consulting', zh: '咨询', en: 'Consulting' },
-  { href: '/projects', zh: '案例与产品', en: 'Work' },
-  { href: '/blog', zh: '文章', en: 'Writing' },
+  { href: '/projects', zh: '作品与实践', en: 'Work' },
+  { href: '/blog', zh: '文章与播客', en: 'Writing & podcast' },
   aboutLink,
+  { href: collaborateHref, zh: '与我合作', en: 'Work with me' },
 ] as const;
 
-export const collaborateHref = '/consulting';
-export const footerLinks = [...navigationLinks, { href: '/studio', zh: '云间造物所', en: 'Studio' }, { href: '/services', zh: '讲座与交流', en: 'Talks & visits' }, { href: '/podcast', zh: '播客', en: 'Podcast' }] as const;
+export const footerLinks = [
+  ...navigationLinks,
+  { href: '/studio', zh: '云间造物所', en: 'Studio' },
+  { href: '/consulting', zh: '咨询与顾问', en: 'Consulting' },
+  { href: '/services', zh: '讲座与交流', en: 'Talks & visits' },
+  { href: '/podcast', zh: '播客', en: 'Podcast' },
+] as const;
+
+export const studioSummary = {
+  zh: '我的线上工作室，收藏着一些已经完成的作品，以及正在进行的实验。',
+  en: 'My online studio, where I keep finished projects and experiments in progress.',
+} as const;
 
 export const studioZoneHrefs = {
   work: '/projects#work-archive',

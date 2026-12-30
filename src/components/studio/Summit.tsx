@@ -4,28 +4,9 @@ import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useStudioSettings } from '@/components/spatial/StudioSettings';
+import { studioSummary } from '@/lib/site-config';
 import HillLife from './HillLife';
 import './summit.css';
-
-const clock = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Shanghai',
-});
-
-function HangzhouTime({ zh }: { zh: boolean }) {
-  const [time, setTime] = useState('');
-  useEffect(() => {
-    const tick = () => setTime(clock.format(Date.now()));
-    tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  return <div className="summit-location">
-    <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden="true">
-      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
-    </svg>
-    {zh ? '中国 · 杭州' : 'Hangzhou, CN'}<time>{time}</time>
-  </div>;
-}
 
 function LightControls({ zh }: { zh: boolean }) {
   const { lighting, setLighting, still, setStill } = useStudioSettings();
@@ -91,7 +72,7 @@ function Air() {
   </div>;
 }
 
-export default function Summit({ locale }: { locale: string }) {
+export default function Summit({ locale, tagline }: { locale: string; tagline: string[] }) {
   const zh = locale === 'zh';
   const { lighting, still } = useStudioSettings();
   const night = lighting === 'evening';
@@ -132,6 +113,7 @@ export default function Summit({ locale }: { locale: string }) {
           <HillLife />
           <Air />
           <Link href={night ? '/studio?light=evening' : '/studio'} prefetch={false} className="summit-door"
+            title={zh ? studioSummary.zh : studioSummary.en}
             aria-label={zh ? '进入云间造物所，体验作品和人机分工' : 'Enter the Mountain Studio'}>
             <span className="summit-callout">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true">
@@ -152,20 +134,19 @@ export default function Summit({ locale }: { locale: string }) {
         <path d="M3 38C37 16 113 9 148 17Q158 20 138 23L86 30" pathLength="1" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
         <path d="M161 1Q161 14 177 15Q161 17 160 34Q158 18 145 17Q159 14 161 1" fill="currentColor" />
       </svg></em>{' '}<span className="name-seal" lang="zh-CN">苏鹏</span></h1>
-      <p>{zh ? '人与 AI，怎么一起工作？' : 'How people and AI work together'}</p>
+      <p>{tagline.map(line => <span key={line}>{line}</span>)}</p>
       <div className="summit-actions">
         <a href="#profile">{zh ? '认识我' : 'About me'}<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
-        <Link href={night ? '/projects?light=evening' : '/projects'}>{zh ? '我的项目' : 'My work'}<svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M4 16 16 4M5 4h11v11"/></svg></Link>
+        <Link href={night ? '/projects?light=evening' : '/projects'}>{zh ? '作品与实践' : 'My work'}<svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.45"><path d="M4 16 16 4M5 4h11v11"/></svg></Link>
       </div>
     </div>
     <div className="summit-foot">
-      <HangzhouTime zh={zh} />
       <a href="#profile" className="summit-scroll" aria-label={zh ? '向下探索' : 'Scroll to explore'}>
-        <span>Scroll</span>
+        <span>{zh ? '向下探索' : 'Scroll'}</span>
         <svg width="18" height="24" viewBox="0 0 18 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M9 1v20M3 15l6 6 6-6"/></svg>
       </a>
       <LightControls zh={zh} />
     </div>
-    <noscript><style>{'.glider,.summit-controls,.summit-location time,.studio-scene-toggle{display:none!important}'}</style></noscript>
+    <noscript><style>{'.glider,.summit-controls{display:none!important}'}</style></noscript>
   </header></div>;
 }

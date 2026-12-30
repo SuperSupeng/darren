@@ -61,6 +61,6 @@ export default function SpatialFooter() {
         <SocialPlatforms items={morePlatforms} />
       </details>
     </div>
-    <div className="spatial-footer-bottom"><span>© {new Date().getFullYear()} Darren Su</span><p>{zh ? '杭州 · 中国' : 'HANGZHOU, CHINA'}</p><a className="spatial-footer-feed" href="/rss.xml">{zh ? '订阅文章' : 'Subscribe to articles'}</a><button type="button" onClick={() => setLighting(lighting === 'day' ? 'evening' : 'day')}>{switchLabel}</button><button type="button" aria-pressed={still} onClick={() => setStill(!still)}>{still ? zh ? '◇ 开启动效' : '◇ Enable motion' : zh ? '◈ 静态浏览' : '◈ Still view'}</button></div>
+    <div className="spatial-footer-bottom"><span>© {new Date().getFullYear()} Darren Su</span><a className="spatial-footer-feed" href="/rss.xml">{zh ? '订阅文章' : 'Subscribe to articles'}</a><button type="button" title={switchLabel} onClick={() => setLighting(lighting === 'day' ? 'evening' : 'day')}>{home ? (zh ? '切换昼夜' : 'Switch day / night') : switchLabel}</button><button type="button" aria-pressed={still} onClick={() => setStill(!still)}>{still ? zh ? '◇ 开启动效' : '◇ Enable motion' : zh ? '◈ 静态浏览' : '◈ Still view'}</button></div>
   </footer>;
 }

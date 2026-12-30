@@ -1,12 +1,68 @@
-import { homepageServiceLine } from '@/lib/services-copy';
 import { englishContent } from './en';
 import type { LocalizedContent } from './types';
 
 export const chineseContent: LocalizedContent = {
   ...englishContent,
   home: {
-    intro: "我做产品，也组织开发者社区。我关注 AI 时代的人与组织，先拿自己的工作做实验。我试着让 31 个 AI 助手一起做调研、写内容、运营网站。结果，最忙的人还是我。",
-    detail: homepageServiceLine,
+    tagline: ['关注 AI 时代的人与组织，', '探索技术与商业的新可能。'],
+    greeting: '你好，我是苏鹏（Darren）。',
+    intro: [
+      '我是一名创业者，曾从事软件研发，目前负责 Datawhale 的城市生态，也是 AGI Villa 的联合创始人。',
+      '2019 年，我因为学习 AI 加入了 Datawhale。从最初的学习者，到后来参与社区的建设与发展，这段经历让我对人与人之间的信任、协作，以及组织的形成产生了很大的兴趣。',
+      '近年来，随着 AI 的发展，个体的能力边界正在不断拓展。我也开始思考，当一个人能够完成越来越多的事情，组织的价值又将发生怎样的变化？',
+      '这是我目前持续探索的一个课题。',
+      '与此同时，我也喜欢走进不同的行业，了解技术如何在真实的商业环境中创造价值，并与来自不同领域的伙伴共同探索新的产品和业务。',
+      '工作之外，喜欢阅读、旅行和禅修。',
+    ],
+    work: [
+      {
+        id: 'agent-speaking', title: 'AI 原生组织实验', meta: '2026 · AI-Native Organization',
+        paragraphs: [
+          '2026 年初，我尝试搭建了一套由 31 个 AI Agent 组成的数字组织，分别承担市场研究、产品开发、内容创作和日常运营等工作。',
+          '随着这套系统逐渐运转起来，我发现，执行效率的提升并没有如期减轻我的工作负担。相反，越来越多的信息和决策开始集中到我这里。',
+          '这段经历让我重新审视管理学中关于分工、授权与决策的许多问题，也促使我开始更系统地探索 AI 原生组织。',
+        ],
+        action: '阅读实践记录',
+      },
+      {
+        id: 'aix-creation-festival', title: 'AI+X 创造节', meta: '2026 · Datawhale · 全国 40 城',
+        paragraphs: [
+          '在 Datawhale 负责城市生态的过程中，我一直希望，热爱技术与创造的人，无论生活在哪座城市，都有机会在身边找到志同道合的伙伴。',
+          '2026 年，我发起了 AI+X 创造节，与各地的社区伙伴一起，在全国 40 座城市同期举办活动。',
+          '每座城市都有不同的产业基础、社区文化和参与者。我们确定共同的方向，也给当地的组织者留出充分的空间，去探索适合自己的方式。',
+          '这也是我对分布式协作的一次实践。',
+        ],
+        action: '了解 AI+X 创造节',
+      },
+      {
+        id: 'globaltechevents', title: 'GlobalTechEvents', meta: 'Independent Project · 独立产品',
+        paragraphs: [
+          '一个面向全球的科技活动索引，收录世界各地的技术会议、创业活动与社区交流。',
+          '最初做这个产品，源于我自己在海外调研和安排出行时，经常需要花费大量时间寻找分散在不同平台上的活动信息。',
+          '后来，我逐渐将网站的日常运营交给 AI，也开始借助这个产品，验证多 Agent 协作在实际业务中的可行性。',
+        ],
+        action: '访问产品',
+      },
+    ],
+    journal: '记录我对 AI、创业与组织的思考，以及一些走访和生活中的见闻。',
+    notes: [
+      { slug: 'machine-time-native', label: 'AI 时代的人与组织', summary: '当越来越多的工作由 AI 执行，过去习以为常的项目排期和管理方式，是否还有沿用的必要？' },
+      { slug: 'superai-china-ecosystem-visit', label: '中国 AI 现场', summary: '海外的创业者如何看待中国 AI 生态？在技术和产品之外，我们还有哪些值得向世界讲述的故事？' },
+      { slug: 'turning-expertise-into-an-asset', label: '创业与实践', summary: '从一次关于专家智能体的交流出发，聊聊个人经验、专业能力与未来的创业形态。' },
+    ],
+    podcastLead: '一档关于 AI 时代人与组织的播客。',
+    podcastBody: '我希望通过与创业者、企业经营者和一线实践者的对话，了解 AI 正在给不同的行业带来哪些变化，以及身处其中的人，如何重新理解自己的工作、团队与事业。',
+    collaboration: {
+      title: '与我合作',
+      intro: '我长期关注 AI 技术的产业应用、组织创新与全球化，也参与新产品和新业务的早期孵化。',
+      context: '过去几年，我有机会与不同国家和地区的创业者、技术团队、企业及科研机构交流合作。很多有价值的机会，往往就产生于不同领域的人对同一个问题的理解与碰撞。',
+      lead: '目前，我主要通过以下几种方式参与合作。',
+      consulting: '咨询与顾问',
+      advice: '围绕 AI 原生组织、企业 AI 应用、产品与商业化等议题，提供咨询与顾问支持，也接受演讲、企业内训及工作坊邀请。',
+      ventures: '创业与业务合作',
+      partnership: '与拥有技术、产品或产业经验的伙伴，共同探索新的商业机会，参与早期的产品定义、市场验证与业务孵化。',
+      invitation: '如果你有希望深入讨论的问题，或正在探索一个值得长期投入的方向，欢迎与我联系。',
+    },
   },
   labels: {
     ...englishContent.labels,
@@ -238,7 +294,6 @@ export const chineseContent: LocalizedContent = {
       professionalServiceName: "Darren Su 个人咨询",
       serviceTypes: [
         "AI 原生组织转型",
-        "AI 搜索可见性（GEO）",
         "产品进入市场（GTM）",
       ],
     },
