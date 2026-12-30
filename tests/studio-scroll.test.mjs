@@ -36,7 +36,7 @@ test('reveals never overlap a third image even when a caption is unusually short
 const require = createRequire(import.meta.url);
 const { approach, boot, stone } = require('../src/components/studio/hike.ts');
 const { flightLegs } = require('../src/components/studio/flight.ts');
-const { endingLight } = require('../src/components/studio/studio-scroll.ts');
+const { endingLight, endingScene } = require('../src/components/studio/studio-scroll.ts');
 const { openingLight } = require('../src/lib/studio-location.ts');
 
 test('unsaved homepage visits use the local clock and manual choices take priority', () => {
@@ -59,6 +59,20 @@ test('daylight passes through golden hour into night, night fades into sunrise',
       const delta = endingLight(i / 100, dawn).night - endingLight((i - 1) / 100, dawn).night;
       assert.ok(dawn ? delta <= 0 : delta >= 0);
     }
+  }
+});
+
+test('the inscription follows the mountains, the changing light and the signature in both directions', () => {
+  for (const dawn of [false, true]) {
+    const phases = [];
+    for (let i = -10; i <= 110; i++) {
+      const { inscription, night } = endingScene(i / 100, dawn);
+      if (phases.at(-1) !== inscription) phases.push(inscription);
+      if (inscription === 'worlds') assert.ok(dawn ? night <= .5 : night >= .2);
+    }
+    assert.deepEqual(phases, ['sky', 'mind', 'worlds', 'signed']);
+    assert.deepEqual([1, .7, .5, 0].map(n => endingScene(n, dawn).inscription), phases.reverse());
+    assert.equal(endingScene(.9, dawn).inscription, 'signed');
   }
 });
 

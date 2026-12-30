@@ -20,6 +20,15 @@ export function endingLight(progress: number, dawn: boolean) {
     : { golden: ramp(progress, .02, .46), night: ramp(progress, .41, .96) };
 }
 
+// Cue whole lines, so that stopping mid-scroll never leaves half a word on screen.
+export function endingScene(amount: number, dawn: boolean) {
+  const progress = ramp(amount, .1, .99);
+  const { golden, night } = endingLight(progress, dawn);
+  const lightReached = dawn ? night <= .5 : night >= .2;
+  const inscription = progress < .21 ? 'sky' : !lightReached ? 'mind' : progress < .79 ? 'worlds' : 'signed';
+  return { progress, golden, night, inscription };
+}
+
 // Pointer movement offsets only the paper layers, leaving text and hit areas fixed.
 // Scroll position and pointer offsets use different transform properties.
 function attachPaperMotion(root: HTMLElement) {
@@ -94,15 +103,15 @@ export function mountStudioScroll(root: HTMLElement) {
     const desktop = wide.matches;
     set(header, '--page-progress', clamp(window.scrollY / Math.max(1, pageHeight - vh)));
 
-    if (final) {
-      const amount = 1 - final.top / vh;
-      const progress = ramp(amount, .1, .99);
-      const { golden, night } = endingLight(progress, ending?.dataset.destination === 'dawn');
+    if (final && ending) {
+      // A collapsed mobile browser toolbar can make the viewport taller than 100svh.
+      const amount = (vh - final.top) / Math.max(1, Math.min(vh, final.height));
+      const { progress, golden, night, inscription } = endingScene(amount, ending.dataset.destination === 'dawn');
       set(ending, '--end-progress', progress);
       set(ending, '--nightfall', night);
       set(ending, '--golden', golden);
-      ending?.toggleAttribute('data-animating', amount > 0);
-      set(ending, '--end-title', ramp(amount, .3, .69));
+      ending.toggleAttribute('data-animating', amount > 0);
+      if (ending.dataset.inscription !== inscription) ending.dataset.inscription = inscription;
       set(ending, '--end-bloom', ramp(amount, -.12, .62));
     }
     if (intro && pinned) {
@@ -182,8 +191,9 @@ export function mountStudioScroll(root: HTMLElement) {
     cancelAnimationFrame(frame);
     delete root.dataset.scrollMode;
     ending?.removeAttribute('data-animating');
+    ending?.removeAttribute('data-inscription');
     for (const element of touched) {
-      for (const name of ['--shape-step', '--fill', '--open', '--release', '--leave', '--nightfall', '--golden', '--through', '--hike', '--end-progress', '--end-title', '--end-bloom', '--page-progress', '--pan', '--takeoff', '--land', '--travel', '--reveal', '--exit', '--arrive', '--pass', '--spin', '--rise-in']) {
+      for (const name of ['--shape-step', '--fill', '--open', '--release', '--leave', '--nightfall', '--golden', '--through', '--hike', '--end-progress', '--end-bloom', '--page-progress', '--pan', '--takeoff', '--land', '--travel', '--reveal', '--exit', '--arrive', '--pass', '--spin', '--rise-in']) {
         element.style.removeProperty(name);
       }
     }

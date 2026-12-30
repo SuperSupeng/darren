@@ -25,7 +25,14 @@ export default function HomeEnding({ locale }: { locale: string }) {
       <span className="farewell-star" />
     </div>
     <div className="farewell-copy">
-      <h2>{zh ? <>希望能做一点有意义的事，<br />帮助一些人。</> : <>I hope to do something meaningful<br />and help a few people along the way.</>}</h2>
+      <figure>
+        <blockquote>
+          <span>{zh ? '心如工画师，' : 'The mind is like a master painter,'}</span>
+          {zh ? null : ' '}
+          <span>{zh ? '能画诸世间。' : 'able to paint countless worlds.'}</span>
+        </blockquote>
+        <figcaption><cite>{zh ? '《华严经》' : 'The Avatamsaka Sutra'}</cite></figcaption>
+      </figure>
       <Link href="/about" aria-label={zh ? '关于 Darren' : 'About Darren'}><Signature /></Link>
     </div>
     <a className="farewell-return" href="#main-content" aria-label={zh ? '回到顶部' : 'Back to top'}>
